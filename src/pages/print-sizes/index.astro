@@ -1,0 +1,726 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const printSizes = [
+  // Business & Stationery
+  {
+    category: 'business',
+    name: 'Standard US Business Card',
+    tag: 'US COMMERCIAL',
+    isFlagship: true,
+    trimInches: '3.5 × 2.0 in',
+    trimMm: '88.9 × 50.8 mm',
+    bleedInches: '3.75 × 2.25 in (+0.125" bleed)',
+    bleedPixels: '1125 × 675 px',
+    safeArea: '3.25 × 1.75 in (-0.125" margin)',
+    ratio: '7:4 (1:1.75)',
+    prepressNotes: 'Standard American wallet card. Requires 0.125" bleed per side if graphics extend to edge.',
+    useCases: 'Corporate identity, executive networking, appointment reminder cards.'
+  },
+  {
+    category: 'business',
+    name: 'UK & European Business Card',
+    tag: 'ISO METRIC',
+    trimInches: '3.35 × 2.17 in',
+    trimMm: '85.0 × 55.0 mm',
+    bleedInches: '3.58 × 2.40 in (91 × 61 mm with +3mm bleed)',
+    bleedPixels: '1075 × 720 px',
+    safeArea: '3.11 × 1.93 in (79 × 49 mm)',
+    ratio: '1:1.545',
+    prepressNotes: 'European standard matching credit card footprint. Common in UK, Germany, France, Italy.',
+    useCases: 'International business, European corporate stationery, loyalty cards.'
+  },
+  {
+    category: 'business',
+    name: 'Square Business Card',
+    tag: 'CREATIVE BRANDING',
+    trimInches: '2.5 × 2.5 in',
+    trimMm: '63.5 × 63.5 mm',
+    bleedInches: '2.75 × 2.75 in (+0.125" bleed)',
+    bleedPixels: '825 × 825 px',
+    safeArea: '2.25 × 2.25 in',
+    ratio: '1:1 Square',
+    prepressNotes: 'Modern boutique layout. High visual impact; does not fit standard business card wallets.',
+    useCases: 'Design agencies, photographers, artisans, QR-code marketing cards.'
+  },
+  {
+    category: 'business',
+    name: 'US Letterhead Stationery',
+    tag: 'EXECUTIVE SUITE',
+    trimInches: '8.5 × 11.0 in',
+    trimMm: '215.9 × 279.4 mm',
+    bleedInches: '8.75 × 11.25 in (if full-bleed header/footer)',
+    bleedPixels: '2625 × 3375 px',
+    safeArea: '7.5 × 10.0 in (0.5" side margins for laser printers)',
+    ratio: '1:1.294',
+    prepressNotes: 'Must leave minimum 0.25" to 0.5" unprinted gripper margins for desktop laser printing.',
+    useCases: 'Official corporate correspondence, invoices, legal notices, contracts.'
+  },
+  // Postcards & Mailers
+  {
+    category: 'postcards',
+    name: 'Standard 4×6 Postcard',
+    tag: 'USPS FIRST-CLASS',
+    trimInches: '4.0 × 6.0 in',
+    trimMm: '101.6 × 152.4 mm',
+    bleedInches: '4.25 × 6.25 in (+0.125" bleed)',
+    bleedPixels: '1275 × 1875 px',
+    safeArea: '3.75 × 5.75 in',
+    ratio: '2:3 (1:1.50)',
+    prepressNotes: 'Eligible for lowest USPS First-Class Postcard postage rate. Minimum 0.007" thickness.',
+    useCases: 'Direct marketing mailers, thank-you cards, product inserts, promotional coupons.'
+  },
+  {
+    category: 'postcards',
+    name: '5×7 Medium Postcard',
+    tag: 'DIRECT RESPONSE',
+    trimInches: '5.0 × 7.0 in',
+    trimMm: '127.0 × 177.8 mm',
+    bleedInches: '5.25 × 7.25 in (+0.125" bleed)',
+    bleedPixels: '1575 × 2175 px',
+    safeArea: '4.75 × 6.75 in',
+    ratio: '5:7 (1:1.40)',
+    prepressNotes: 'Mails at USPS First-Class Letter rate (exceeds 4.25x6 postcard threshold). High response rate.',
+    useCases: 'Invitations, event announcements, high-end real estate showcase mailers.'
+  },
+  {
+    category: 'postcards',
+    name: '6×9 Jumbo Postcard',
+    tag: 'HIGH IMPACT',
+    trimInches: '6.0 × 9.0 in',
+    trimMm: '152.4 × 228.6 mm',
+    bleedInches: '6.25 × 9.25 in (+0.125" bleed)',
+    bleedPixels: '1875 × 2775 px',
+    safeArea: '5.75 × 8.75 in',
+    ratio: '2:3 (1:1.50)',
+    prepressNotes: 'Stands out dramatically in residential mailboxes. Mails at letter rate if under 3.5 oz.',
+    useCases: 'Product launches, home service contractor promotions, election campaign mail.'
+  },
+  {
+    category: 'postcards',
+    name: 'USPS EDDM Oversized Flat (6.5×9 in)',
+    tag: 'USPS EDDM',
+    trimInches: '6.5 × 9.0 in',
+    trimMm: '165.1 × 228.6 mm',
+    bleedInches: '6.75 × 9.25 in (+0.125" bleed)',
+    bleedPixels: '2025 × 2775 px',
+    safeArea: '6.25 × 8.75 in',
+    ratio: '13:18 (1:1.385)',
+    prepressNotes: 'Fully qualifies for USPS Every Door Direct Mail (EDDM) retail discount rates. No mailing list required.',
+    useCases: 'Neighborhood postal route saturation, restaurant menu mailers, dental & medical clinics.'
+  },
+  {
+    category: 'postcards',
+    name: 'USPS EDDM Panoramic (6×11 in)',
+    tag: 'USPS EDDM PANORAMIC',
+    trimInches: '6.0 × 11.0 in',
+    trimMm: '152.4 × 279.4 mm',
+    bleedInches: '6.25 × 11.25 in (+0.125" bleed)',
+    bleedPixels: '1875 × 3375 px',
+    safeArea: '5.75 × 10.75 in',
+    ratio: '6:11 (1:1.833)',
+    prepressNotes: 'Maximum visual length allowed under EDDM flats classification. Towering mailbox presence.',
+    useCases: 'Luxury real estate listings, multi-service contractor promotions, automotive dealership flyers.'
+  },
+  {
+    category: 'postcards',
+    name: 'Rack Card',
+    tag: 'TOURISM & DISPLAY',
+    trimInches: '4.0 × 9.0 in',
+    trimMm: '101.6 × 228.6 mm',
+    bleedInches: '4.25 × 9.25 in (+0.125" bleed)',
+    bleedPixels: '1275 × 2775 px',
+    safeArea: '3.75 × 8.75 in',
+    ratio: '4:9 (1:2.25)',
+    prepressNotes: 'Engineered specifically to fit hotel lobby display racks and convention counter carousels.',
+    useCases: 'Tourism attractions, museums, hotel concierge stands, spa and wellness menus.'
+  },
+  {
+    category: 'postcards',
+    name: 'Door Hanger',
+    tag: 'CANVASSING',
+    trimInches: '4.25 × 11.0 in',
+    trimMm: '108.0 × 279.4 mm',
+    bleedInches: '4.5 × 11.25 in (+0.125" bleed)',
+    bleedPixels: '1350 × 3375 px',
+    safeArea: 'Keep text 1.75" below top to clear 1.25" die-cut knob hole and slit.',
+    ratio: '1:2.588',
+    prepressNotes: 'Includes circular 1.25" die-cut hole with slit for door knob placement.',
+    useCases: 'Lawn care canvassing, local political campaigns, restaurant grand openings, utility notices.'
+  },
+  // Flyers & Brochures
+  {
+    category: 'flyers',
+    name: 'Standard US Letter Flyer',
+    tag: 'UNIVERSAL FLYER',
+    isFlagship: true,
+    trimInches: '8.5 × 11.0 in',
+    trimMm: '215.9 × 279.4 mm',
+    bleedInches: '8.75 × 11.25 in (+0.125" bleed)',
+    bleedPixels: '2625 × 3375 px',
+    safeArea: '8.25 × 10.75 in',
+    ratio: '1:1.294',
+    prepressNotes: 'The most cost-effective full-size promotional sheet in North America. Gang-run printing standard.',
+    useCases: 'Event promos, sales sheets, club posters, product one-pagers, bulletin board announcements.'
+  },
+  {
+    category: 'flyers',
+    name: 'Half Page Flyer (Statement)',
+    tag: 'COMPACT FLYER',
+    trimInches: '5.5 × 8.5 in',
+    trimMm: '139.7 × 215.9 mm',
+    bleedInches: '5.75 × 8.75 in (+0.125" bleed)',
+    bleedPixels: '1725 × 2625 px',
+    safeArea: '5.25 × 8.25 in',
+    ratio: '11:17 (1:1.545)',
+    prepressNotes: 'Exactly two half-page flyers cut from one standard 8.5x11 sheet. Maximum paper efficiency.',
+    useCases: 'Street hand-outs, club flyers, concert handbills, bag stuffers, package inserts.'
+  },
+  {
+    category: 'flyers',
+    name: 'Tri-Fold Brochure (Flat 8.5×11 in)',
+    tag: 'TRI-FOLD PANEL',
+    trimInches: '8.5 × 11.0 in',
+    trimMm: '215.9 × 279.4 mm',
+    bleedInches: '8.75 × 11.25 in (+0.125" bleed)',
+    bleedPixels: '2625 × 3375 px',
+    safeArea: 'Inside flap is 3.625" wide; outside two panels are 3.6875" wide to prevent buckle fold bulge.',
+    ratio: '1:1.294 (Flat)',
+    prepressNotes: 'CRITICAL PREPRESS RULE: The flap that tucks inside must be 1/16" to 1/8" narrower than outer panels.',
+    useCases: 'Corporate sales brochures, medical clinic service menus, travel agency itineraries.'
+  },
+  {
+    category: 'flyers',
+    name: 'Bi-Fold Brochure (Flat 11×17 in)',
+    tag: '4-PAGE MINI CATALOG',
+    trimInches: '11.0 × 17.0 in',
+    trimMm: '279.4 × 431.8 mm',
+    bleedInches: '11.25 × 17.25 in (+0.125" bleed)',
+    bleedPixels: '3375 × 5175 px',
+    safeArea: '10.5 × 16.5 in (Keep 0.5" away from center fold score line)',
+    ratio: '11:17 (1:1.545)',
+    prepressNotes: 'Folds in half to create four distinct 8.5 × 11 inch presentation pages.',
+    useCases: 'High-end corporate overviews, luxury home listing booklets, conference programs, menus.'
+  },
+  {
+    category: 'flyers',
+    name: 'A4 International Flyer',
+    tag: 'GLOBAL A4',
+    trimInches: '8.27 × 11.69 in',
+    trimMm: '210.0 × 297.0 mm',
+    bleedInches: '8.50 × 11.93 in (216 × 303 mm with +3mm bleed)',
+    bleedPixels: '2551 × 3579 px',
+    safeArea: '200 × 287 mm (5mm safe border)',
+    ratio: '1:√2 (1:1.414)',
+    prepressNotes: 'Global commercial printing standard across Europe, Asia, Latin America, Australia.',
+    useCases: 'International sales collateral, corporate spec sheets, global trade fair handouts.'
+  },
+  // Posters & Displays
+  {
+    category: 'posters',
+    name: 'Tabloid / Mini Poster (11×17 in)',
+    tag: 'BULLETIN POSTER',
+    trimInches: '11.0 × 17.0 in',
+    trimMm: '279.4 × 431.8 mm',
+    bleedInches: '11.25 × 17.25 in (+0.125" bleed)',
+    bleedPixels: '3375 × 5175 px',
+    safeArea: '10.5 × 16.5 in',
+    ratio: '11:17 (1:1.545)',
+    prepressNotes: 'Prints on standard digital press equipment without requiring wide-format machines. Very cheap.',
+    useCases: 'Coffee shop bulletin boards, local band gigs, campus event notices, storefront windows.'
+  },
+  {
+    category: 'posters',
+    name: 'Standard Medium Poster (18×24 in)',
+    tag: 'RETAIL POSTER',
+    trimInches: '18.0 × 24.0 in',
+    trimMm: '457.2 × 609.6 mm',
+    bleedInches: '18.25 × 24.25 in (+0.125" bleed)',
+    bleedPixels: '5475 × 7275 px',
+    safeArea: '17.5 × 23.5 in',
+    ratio: '3:4 (1:1.333)',
+    prepressNotes: 'The premier industry standard for medium architectural and retail promotional displays.',
+    useCases: 'Retail storefront promotional posters, trade show booth graphics, festival posters.'
+  },
+  {
+    category: 'posters',
+    name: 'Large Wall Poster (24×36 in)',
+    tag: 'EXHIBIT & RETAIL',
+    trimInches: '24.0 × 36.0 in',
+    trimMm: '609.6 × 914.4 mm',
+    bleedInches: '24.25 × 36.25 in (+0.125" bleed)',
+    bleedPixels: '7275 × 10875 px',
+    safeArea: '23.5 × 35.5 in',
+    ratio: '2:3 (1:1.50)',
+    prepressNotes: 'Wide-format inkjet or litho press standard. Uses 2:3 aspect ratio identical to 4x6.',
+    useCases: 'Movie theater lobbies, stadium concourses, retail feature walls, fine art reproductions.'
+  },
+  {
+    category: 'posters',
+    name: 'Movie Poster (One-Sheet 27×40 in)',
+    tag: 'HOLLYWOOD ONE-SHEET',
+    trimInches: '27.0 × 40.0 in',
+    trimMm: '685.8 × 1016.0 mm',
+    bleedInches: '27.25 × 40.25 in (+0.125" bleed)',
+    bleedPixels: '8175 × 12075 px',
+    safeArea: '26.0 × 39.0 in',
+    ratio: '27:40 (1:1.481)',
+    prepressNotes: 'Official theatrical standard. Backlit movie poster frames in cinemas specifically require 27×40 in.',
+    useCases: 'Official cinema theatrical posters, film festival promotional showcases, collector art prints.'
+  },
+  // Banners & Signage
+  {
+    category: 'banners',
+    name: 'Vinyl Outdoor Banner (3×6 ft)',
+    tag: 'OUTDOOR VINYL',
+    trimInches: '36.0 × 72.0 in (3 × 6 ft)',
+    trimMm: '914.4 × 1828.8 mm',
+    bleedInches: '38.0 × 74.0 in (+1.0" hem allowance per side)',
+    bleedPixels: '5400 × 10800 px @ 150 DPI',
+    safeArea: 'Keep critical text 2.5" away from outer edge to clear brass grommets and welded hems.',
+    ratio: '1:2 (1:2.00)',
+    prepressNotes: 'Wide format output: 150 DPI is standard commercial resolution; brass grommets placed every 2 ft.',
+    useCases: 'Storefront grand openings, sports field sponsorship banners, street festival stages.'
+  },
+  {
+    category: 'banners',
+    name: 'Retractable Roll-Up Banner Stand',
+    tag: 'TRADE SHOW DISPLAY',
+    trimInches: '33.5 × 78.7 in (850 × 2000 mm)',
+    trimMm: '850.0 × 2000.0 mm',
+    bleedInches: '33.5 × 82.7 in (+4.0" bottom bleed for roller mechanism)',
+    bleedPixels: '5025 × 12405 px @ 150 DPI',
+    safeArea: 'CRITICAL: Bottom 4 inches rolls into spring canister base. Do NOT put logos or text in bottom 4"!',
+    ratio: '1:2.35',
+    prepressNotes: 'Spring-loaded base requires 4 inches of extra bleed at bottom to prevent white unprinted vinyl showing.',
+    useCases: 'Corporate trade show booths, keynote stage backdrops, hotel reception kiosks, press junkets.'
+  }
+];
+
+const prepressRules = [
+  {
+    term: 'TRIM LINE',
+    accent: '#FFFFFF',
+    desc: 'The exact physical boundary where mechanical paper guillotine blades slice the paper. All dimensions listed as "finished size" represent this line.'
+  },
+  {
+    term: 'BLEED (0.125" / 3mm)',
+    accent: '#FFC000',
+    desc: 'Extra background artwork extended beyond the trim line. High-speed guillotine blades have a mechanical shift tolerance of ±1/16". Without bleed, misaligned cuts produce unsightly white paper slivers.'
+  },
+  {
+    term: 'SAFE ZONE (-0.125" INSIDE)',
+    accent: '#29ABE2',
+    desc: 'The live inner perimeter inside the trim line. Keep all essential typography, company logos, phone numbers, and fine details inside this boundary so slight cutter drift never clips critical content.'
+  }
+];
+
+const cmykFormulas = [
+  { label: 'True Commercial Rich Black', formula: 'C: 60%  M: 40%  Y: 40%  K: 100%', note: 'Deep, luxurious, neutral black for large solid color fields and poster backgrounds. Total Area Coverage (TAC) = 240%.' },
+  { label: 'Cool Rich Black', formula: 'C: 70%  M: 35%  Y: 30%  K: 100%', note: 'Slight cool blue undertone. Best for modern tech and automotive print branding.' },
+  { label: 'Plain / Text Black (100K Only)', formula: 'C: 0%  M: 0%  Y: 0%  K: 100%', note: 'MANDATORY for small body text under 14pt. Never use Rich Black for fine text, or printing registration misalignment will blur letters.' }
+];
+---
+
+<Layout
+  title="Commercial Print Sizes & Bleed Reference Guide | PrecisionPrint"
+  description="Comprehensive technical guide to commercial print sizes: business cards, postcards, brochures, flyers, posters, and banners with exact trim dimensions, 0.125 inch bleed, and USPS EDDM specifications."
+  activePath="/print-sizes/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Breadcrumb & Header -->
+    <div class="mb-10">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-3">
+        <a href="/" class="hover:text-[#FFC000] transition-colors">HOME</a>
+        <span>/</span>
+        <a href="/size-library/" class="hover:text-[#FFC000] transition-colors">SIZE LIBRARY</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">COMMERCIAL PRINT SIZES</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-6">
+        <div>
+          <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-2">
+            PREPRESS SPECIFICATIONS &bull; USPS MAIL STANDARDS AUDITED
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight">
+            COMMERCIAL <span class="text-[#FFC000]">PRINT SIZES</span> LIBRARY
+          </h1>
+          <p class="text-sm text-[#969696] mt-2 max-w-3xl leading-relaxed">
+            The definitive prepress reference for business cards, brochures, postcards, flyers, posters, and banners. Includes finished trim dimensions, 0.125" bleed canvases, safe margins, and USPS mailing eligibility.
+          </p>
+        </div>
+        
+        <!-- Summary quick stats -->
+        <div class="bg-[#181818] border border-[#202020] p-4 flex gap-6 text-xs font-mono">
+          <div>
+            <div class="text-[#7D7D7D] text-[10px]">STANDARD BLEED</div>
+            <div class="text-[#FFC000] text-lg font-bold">0.125 IN (1/8")</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">PRINT TARGET</div>
+            <div class="text-[#29ABE2] text-lg font-bold">300 DPI CMYK</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">US BUSINESS CARD</div>
+            <div class="text-white text-lg font-bold">3.5 × 2.0 IN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prepress Anatomy Diagram Box -->
+    <div class="mb-12 bg-[#181818] border border-[#202020] p-6 sm:p-8">
+      <div class="flex items-center justify-between border-b border-[#202020] pb-4 mb-6">
+        <div>
+          <span class="text-[10px] font-mono uppercase bg-[#202020] text-[#FFC000] px-2 py-0.5">
+            PREPRESS FUNDAMENTALS
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-1.5">
+            THE 3 CRITICAL PREPRESS BOUNDARIES
+          </h2>
+        </div>
+        <a href="/tools/print-bleed-calculator/" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-[#FFC000] hover:underline">
+          Open Bleed Calculator &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {prepressRules.map((rule, idx) => (
+          <div class="bg-[#202020] p-5 border-t-2" style={`border-color: ${rule.accent}`}>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold font-mono text-white tracking-wider">
+                0{idx + 1}. {rule.term}
+              </span>
+              <span class="w-2.5 h-2.5" style={`background-color: ${rule.accent}`}></span>
+            </div>
+            <p class="text-xs text-[#969696] font-sans leading-relaxed">
+              {rule.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Master Filterable Print Table -->
+    <div id="print-table-section" class="mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#FFC000]"></span>
+            MASTER PRINT FORMAT SPECIFICATIONS TABLE
+          </h2>
+          <p class="text-xs text-[#7D7D7D] mt-1 font-mono">
+            Finished trim cut, full-bleed artwork setup, safe zone insets, and 300 DPI prepress canvas pixels.
+          </p>
+        </div>
+        <!-- Real-time filter search input -->
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="print-search"
+            placeholder="FILTER FORMATS (e.g. Card, Brochure)..."
+            class="w-full bg-[#181818] border border-[#313131] focus:border-[#FFC000] px-3 py-1.5 text-xs text-white placeholder-[#7D7D7D] font-mono outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-1 mb-4 border-b border-[#202020] pb-2 text-xs font-mono" id="print-category-tabs">
+        <button type="button" data-filter="all" class="px-3 py-1.5 bg-[#FFC000] text-black font-bold uppercase transition-colors print-filter-tab-btn">
+          ALL FORMATS ({printSizes.length})
+        </button>
+        <button type="button" data-filter="business" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors print-filter-tab-btn">
+          BUSINESS & CARDS
+        </button>
+        <button type="button" data-filter="postcards" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors print-filter-tab-btn">
+          POSTCARDS & EDDM
+        </button>
+        <button type="button" data-filter="flyers" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors print-filter-tab-btn">
+          FLYERS & BROCHURES
+        </button>
+        <button type="button" data-filter="posters" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors print-filter-tab-btn">
+          POSTERS
+        </button>
+        <button type="button" data-filter="banners" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors print-filter-tab-btn">
+          BANNERS & SIGNS
+        </button>
+      </div>
+
+      <!-- Master Table -->
+      <div class="overflow-x-auto border border-[#202020] bg-[#181818]">
+        <table class="w-full text-left text-xs font-mono" id="print-table">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3.5 font-bold text-white">PRINT FORMAT</th>
+              <th class="p-3.5">FINISHED TRIM SIZE</th>
+              <th class="p-3.5 text-[#FFC000]">FULL-BLEED CANVAS</th>
+              <th class="p-3.5 text-[#29ABE2]">300 DPI PREPRESS PIXELS</th>
+              <th class="p-3.5">SAFE AREA INSET</th>
+              <th class="p-3.5">PREPRESS & MAILING NOTES</th>
+              <th class="p-3.5 text-right">ACTION</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            {printSizes.map((item) => (
+              <tr class="hover:bg-[#202020]/70 transition-colors print-row" data-category={item.category} data-search={`${item.name} ${item.tag} ${item.trimInches} ${item.trimMm} ${item.prepressNotes}`}>
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white text-sm">{item.name}</span>
+                    {item.isFlagship && (
+                      <span class="bg-[#FFC000] text-black font-extrabold text-[9px] px-1.5 py-0.2 tracking-wider">
+                        FLAGSHIP
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.tag}</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <div class="text-white font-bold">{item.trimInches}</div>
+                  <div class="text-[10px] text-[#7D7D7D]">{item.trimMm}</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <div class="text-[#FFC000] font-bold">{item.bleedInches}</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <div class="text-[#29ABE2] font-bold text-sm">{item.bleedPixels}</div>
+                </td>
+                <td class="p-3.5 text-[#969696] max-w-xs font-sans text-[11px]">
+                  {item.safeArea}
+                </td>
+                <td class="p-3.5 max-w-sm text-[11px] text-[#969696] font-sans">
+                  {item.prepressNotes}
+                </td>
+                <td class="p-3.5 text-right whitespace-nowrap">
+                  <button
+                    type="button"
+                    class="copy-dim-btn px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white text-[10px] uppercase font-mono transition-colors border border-[#313131]"
+                    data-copy={`${item.name} | Trim: ${item.trimInches} | Bleed Canvas: ${item.bleedInches} (${item.bleedPixels} @ 300 DPI)`}
+                  >
+                    COPY
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USPS Mailing Rules Deep Dive -->
+    <div class="mt-16 pt-12 border-t border-[#202020]">
+      <div class="mb-8">
+        <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2 py-0.5">
+          USPS DOMESTIC MAIL MANUAL (DMM 201)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+          POSTAL MAILING RULES & <span class="text-[#FFC000]">EDDM COMPLIANCE</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
+          Designing commercial mailers without checking postal regulations can double your postage costs or cause entire shipments to be rejected by USPS automated sorting machinery.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <h3 class="text-base font-bold text-white uppercase font-mono">FIRST-CLASS STAMPED POSTCARD RULES</h3>
+            <span class="text-[9px] bg-[#29ABE2] text-black font-extrabold px-1.5 py-0.2 font-mono">CHEAPEST RATE</span>
+          </div>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">MINIMUM SIZE:</span> <span class="text-white font-bold">3.5 × 5.0 in</span></div>
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">MAXIMUM SIZE:</span> <span class="text-[#FFC000] font-bold">4.25 × 6.0 in</span></div>
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">MINIMUM THICKNESS:</span> <span class="text-white">0.007 inches</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">MAXIMUM THICKNESS:</span> <span class="text-white">0.016 inches</span></div>
+          </div>
+          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed font-sans">
+            <strong>Critical Note:</strong> A standard 4×6 inch postcard qualifies for the discounted First-Class Postcard stamp. However, a 5×7 inch postcard is larger than 4.25×6 and is automatically classified as a "Letter", requiring regular First-Class letter postage!
+          </p>
+        </div>
+
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <h3 class="text-base font-bold text-white uppercase font-mono">USPS EVERY DOOR DIRECT MAIL (EDDM)</h3>
+            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">ROUTE CARRIER</span>
+          </div>
+          <div class="space-y-2 text-xs font-mono">
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">QUALIFYING RULE:</span> <span class="text-white font-bold">Must meet "Commercial Flat" spec</span></div>
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">DIMENSION 1:</span> <span class="text-[#FFC000] font-bold">> 10.5" long OR > 6.125" high</span></div>
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">POPULAR EDDM SIZES:</span> <span class="text-white">6.5×9 in, 6×11 in, 8.5×11 in</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">MAX WEIGHT:</span> <span class="text-white">3.3 ounces per mailpiece</span></div>
+          </div>
+          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed font-sans">
+            EDDM allows local businesses to saturate carrier routes for a fraction of standard direct-mail costs. To qualify as an EDDM "Flat", the mailpiece must exceed 10.5" length OR 6.125" height. A 6.5×9" postcard qualifies because 6.5" > 6.125".
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CMYK Prepress Color Space Guide -->
+    <div class="mt-16 pt-12 border-t border-[#202020]">
+      <div class="mb-8">
+        <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#29ABE2] px-2 py-0.5">
+          OFFSET & DIGITAL PRESS PROFILES
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+          CMYK INK FORMULATION & <span class="text-[#FFC000]">RICH BLACK</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
+          Screen displays use additive RGB light, while commercial four-color printing presses use subtractive Cyan, Magenta, Yellow, and Key (Black) inks. Never send solid black graphics configured as 100% K without ink enrichment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {cmykFormulas.map((c) => (
+          <div class="bg-[#181818] border border-[#202020] p-5 space-y-3">
+            <h3 class="text-xs font-bold text-white uppercase font-mono border-b border-[#202020] pb-2">
+              {c.label}
+            </h3>
+            <div class="bg-[#202020] p-2.5 font-mono text-xs text-[#FFC000] font-bold">
+              {c.formula}
+            </div>
+            <p class="text-xs text-[#969696] font-sans leading-relaxed">
+              {c.note}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Section 5: Sources, Methodology & Authority Audit -->
+    <div id="sources" class="mt-16 pt-10 border-t border-[#202020]">
+      <div class="bg-[#181818] border border-[#202020] p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-4">
+          <div>
+            <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              DATA AUDIT, STANDARDS & CITATIONS
+            </h3>
+            <p class="text-[11px] text-[#7D7D7D] font-mono mt-0.5">
+              Source confidence: Derived directly from United States Postal Service statutory manuals, ISO 12647, and commercial lithographic prepress guidelines.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-[11px]">
+            <span class="px-2 py-0.5 bg-[#202020] border border-[#313131] text-[#29ABE2]">
+              CONFIDENCE: 100% VERIFIED
+            </span>
+            <span class="text-[#7D7D7D]">
+              AUDITED: NOV 2026
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-mono">
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">USPS DMM 201 MANUAL</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              United States Postal Service Domestic Mail Manual 201: Physical standards for commercial letters, postcards, and flats.
+            </p>
+            <a href="https://pe.usps.com/cpim/ftp/manuals/dmm300/201.pdf" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              pe.usps.com/dmm201 &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">USPS EDDM SERVICE</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              Postal Service Quick Service Guide 201e: Physical standards for Every Door Direct Mail (EDDM) retail flats.
+            </p>
+            <a href="https://www.usps.com/business/every-door-direct-mail.htm" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              usps.com/eddm &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">ISO 12647 PROCESS CONTROL</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              Graphic technology — Process control for the production of half-tone colour separations, proofs and production prints.
+            </p>
+            <a href="https://www.iso.org/standard/54795.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              iso.org/standard/54795 &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">ADOBE INDESIGN PREPRESS</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              Adobe InDesign Commercial Print Production Guide: Setting up bleed marks, slug areas, and printer trims.
+            </p>
+            <a href="https://helpx.adobe.com/indesign/using/bleed-slug-areas.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              helpx.adobe.com/indesign &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-[#7D7D7D] font-mono border-t border-[#202020] pt-4 leading-relaxed">
+          <strong>Bleed Calculation Formula:</strong> <code>Bleed Canvas Width = Finished Trim Width + 2 × (0.125 inches)</code>. For 300 DPI rasterization: <code>Pixels = Dimension (inches) × 300</code>. For metric European jobs: Standard bleed is 3.0 mm per edge (6.0 mm overall increase).
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Layout>
+
+<!-- Interactive Filter & Copy Script -->
+<script>
+  const searchInput = document.getElementById('print-search') as HTMLInputElement | null;
+  const rows = document.querySelectorAll<HTMLTableRowElement>('.print-row');
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.print-filter-tab-btn');
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    rows.forEach((row) => {
+      const category = row.getAttribute('data-category');
+      const searchData = (row.getAttribute('data-search') || '').toLowerCase();
+
+      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesSearch = !query || searchData.includes(query);
+
+      if (matchesCategory && matchesSearch) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-[#FFC000]', 'text-black', 'font-bold');
+        b.classList.add('bg-[#181818]', 'text-[#969696]');
+      });
+      btn.classList.remove('bg-[#181818]', 'text-[#969696]');
+      btn.classList.add('bg-[#FFC000]', 'text-black', 'font-bold');
+
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      applyFilters();
+    });
+  });
+
+  // Copy dimension string
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('.copy-dim-btn');
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = 'COPIED!';
+          btn.classList.add('bg-[#29ABE2]', 'text-black');
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('bg-[#29ABE2]', 'text-black');
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>

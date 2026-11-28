@@ -21,7 +21,7 @@
             CONVERT IMAGE TO <span class="text-[#FFC000]">8X10 PHOTO SIZE</span>
           </h1>
           <p class="mt-2 text-sm sm:text-base text-[#969696] max-w-2xl">
-            Resize, crop, and frame any photo to exact 8x10 print dimensions (3000 &times; 2400 px at 300 DPI). The premier standard for wall frames, diplomas, and portrait gallery displays.
+            Resize, crop, and frame any photo to exact 8x10 print dimensions (2400 &times; 3000 px at 300 DPI). The premier standard for wall frames, diplomas, and portrait gallery displays.
           </p>
         </div>
 
@@ -33,11 +33,11 @@
           </div>
           <div class="border-r border-[#313131] pr-3">
             <span class="text-[#7D7D7D] block text-[10px]">TARGET PIXELS</span>
-            <span class="text-[#FFC000] font-bold">3000 &times; 2400 PX</span>
+            <span class="text-[#FFC000] font-bold">2400 &times; 3000 PX</span>
           </div>
           <div>
             <span class="text-[#7D7D7D] block text-[10px]">ASPECT RATIO</span>
-            <span class="text-white font-bold">5:4 (1.25:1)</span>
+            <span class="text-white font-bold">4:5 (1:1.25)</span>
           </div>
         </div>
       </div>
@@ -46,10 +46,10 @@
 
   <!-- Main Interactive Studio Interface -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8" data-studio-shell>
       
       <!-- Left Column: Controls & Configuration (5 Cols) -->
-      <div class="lg:col-span-5 space-y-6">
+      <div class="studio-col studio-left lg:col-span-5 space-y-6">
         
         <!-- Step 1: Upload / Source Selection -->
         <div class="bg-[#181818] border border-[#202020] p-5">
@@ -224,14 +224,14 @@
             <button
               type="button"
               id="orient-landscape-8x10"
-              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
             >
               <span>HORIZONTAL (10&times;8")</span>
             </button>
             <button
               type="button"
               id="orient-portrait-8x10"
-              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
             >
               <span>VERTICAL (8&times;10")</span>
             </button>
@@ -244,7 +244,7 @@
                 <input type="radio" name="dpi-preset-8x10" value="300" checked class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">300 DPI STANDARD (RECOMMENDED)</span>
-                  <span class="text-[10px] text-[#7D7D7D]">3000 &times; 2400 px &bull; Frame & gallery prints</span>
+                  <span class="text-[10px] text-[#7D7D7D]">2400 &times; 3000 px &bull; Frame & gallery prints</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#FFC000]">DEFAULT</span>
@@ -255,7 +255,7 @@
                 <input type="radio" name="dpi-preset-8x10" value="300-bleed" class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">300 DPI + 0.125" BLEED MARGIN</span>
-                  <span class="text-[10px] text-[#7D7D7D]">3075 &times; 2475 px &bull; Full-bleed lab cut (8.25 &times; 10.25")</span>
+                  <span class="text-[10px] text-[#7D7D7D]">2475 &times; 3075 px &bull; Full-bleed lab cut (8.25 &times; 10.25")</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#29ABE2]">PREPRESS</span>
@@ -266,7 +266,7 @@
                 <input type="radio" name="dpi-preset-8x10" value="600" class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">600 DPI ULTRA HIGH DEFINITION</span>
-                  <span class="text-[10px] text-[#7D7D7D]">6000 &times; 4800 px &bull; Fine-art gallery giclée</span>
+                  <span class="text-[10px] text-[#7D7D7D]">4800 &times; 6000 px &bull; Fine-art gallery giclée</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#969696]">PRO HD</span>
@@ -277,10 +277,26 @@
       </div>
 
       <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="studio-col studio-right lg:col-span-7 space-y-6">
         
         <!-- Live Preview Canvas Box -->
         <div class="bg-[#181818] border border-[#202020] p-6 relative">
+
+          <!-- Full Screen toggle (top of the print preview canvas) -->
+          <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
+            <button
+              type="button"
+              data-studio-fs-toggle
+              aria-pressed="false"
+              title="Toggle full screen (Esc to exit)"
+              class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#202020] hover:bg-[#313131] border border-[#313131] hover:border-[#FFC000] text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+              <span data-fs-label>FULL SCREEN</span>
+            </button>
+          </div>
           
           <!-- Canvas Top Meta Bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#202020]">
@@ -321,15 +337,15 @@
             <div class="flex items-center gap-4 text-[#969696]">
               <div>
                 <span class="text-[#7D7D7D]">OUTPUT: </span>
-                <span id="meta-resolution-8x10" class="text-white font-bold">3000 &times; 2400 PX</span>
+                <span id="meta-resolution-8x10" class="text-white font-bold">2400 &times; 3000 PX</span>
               </div>
               <div>
                 <span class="text-[#7D7D7D]">RATIO: </span>
-                <span class="text-white">5:4 (1.25:1)</span>
+                <span class="text-white">4:5 (1:1.25)</span>
               </div>
               <div>
                 <span class="text-[#7D7D7D]">PRINT: </span>
-                <span id="meta-print-size-8x10" class="text-white">10 &times; 8 IN</span>
+                <span id="meta-print-size-8x10" class="text-white">8 &times; 10 IN</span>
               </div>
             </div>
 
@@ -394,7 +410,7 @@
 
 <script>
   let currentImage = null;
-  let orientation = 'landscape'; // 'landscape' (10x8) or 'portrait' (8x10)
+  let orientation = 'portrait'; // 'portrait' (8x10, default) or 'landscape' (10x8)
   let fitMode = 'fill-crop';
   let borderColor = '#FFFFFF';
   let cropOffset = 0.5;
@@ -844,5 +860,5 @@
     createSampleImage(1600, 1600, '1:1 SQUARE', 'square');
   });
 
-  createSampleImage(3000, 2400, '8X10 PHOTO PRINT', 'landscape');
+  createSampleImage(2400, 3000, '8X10 PHOTO PRINT', 'landscape');
 </script>

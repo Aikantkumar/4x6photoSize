@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = '4x6 Photo Size Converter & Precision Measurement Studio',
-  description = 'Resize photos to exact 4x6 print dimensions (1800x1200 px @ 300 DPI), pixel ruler, aspect ratio calculator, DPI checker, and print bleed prepress tools. 100% private in-browser.',
+  description = 'Resize photos to exact 4x6 print dimensions (1200x1800 px @ 300 DPI), pixel ruler, aspect ratio calculator, DPI checker, and print bleed prepress tools. 100% private in-browser.',
   activePath = '/'
 } = Astro.props;
 ---
@@ -38,5 +38,8 @@ const {
       <slot />
     </main>
     <Footer />
+      <script>
+      import '../scripts/studio-layout.js';
+    </script>
   </body>
 </html>

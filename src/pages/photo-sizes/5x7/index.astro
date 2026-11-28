@@ -3,23 +3,23 @@ import Layout from '../../../layouts/Layout.astro';
 import PhotoStudio5x7 from '../../../components/PhotoStudio5x7.astro';
 
 const resolutionSpecs = [
-  { ppi: '300 DPI (Commercial Lab)', px: '2100 × 1500 px', quality: 'Standard high quality for Walgreens, CVS, Shutterfly' },
-  { ppi: '300 DPI + 0.125" Bleed', px: '2175 × 1575 px', quality: 'Full-bleed lab cut without white borders (5.25 × 7.25")' },
-  { ppi: '600 DPI (Fine Art Giclée)', px: '4200 × 3000 px', quality: 'Ultra high-definition museum archival prints' },
-  { ppi: '200 DPI (Good Draft)', px: '1400 × 1000 px', quality: 'Acceptable sharpness for home inkjets' },
-  { ppi: '150 DPI (Minimum Threshold)', px: '1050 × 750 px', quality: 'Minimum acceptable viewing resolution' },
+  { ppi: '300 DPI (Commercial Lab)', px: '1500 × 2100 px', quality: 'Standard high quality for Walgreens, CVS, Shutterfly' },
+  { ppi: '300 DPI + 0.125" Bleed', px: '1575 × 2175 px', quality: 'Full-bleed lab cut without white borders (5.25 × 7.25")' },
+  { ppi: '600 DPI (Fine Art Giclée)', px: '3000 × 4200 px', quality: 'Ultra high-definition museum archival prints' },
+  { ppi: '200 DPI (Good Draft)', px: '1000 × 1400 px', quality: 'Acceptable sharpness for home inkjets' },
+  { ppi: '150 DPI (Minimum Threshold)', px: '750 × 1050 px', quality: 'Minimum acceptable viewing resolution' },
 ];
 
 const printComparison = [
-  { size: '4 x 6 in', px: '1800 × 1200 px', ratio: '3:2 (1.50)', area: '24.0 sq in', comp: '5x7 has 45.8% more surface area' },
-  { size: '5 x 7 in', px: '2100 × 1500 px', ratio: '7:5 (1.40)', area: '35.0 sq in', comp: 'Current selection (Desk & Portrait standard)' },
-  { size: '8 x 10 in', px: '3000 × 2400 px', ratio: '5:4 (1.25)', area: '80.0 sq in', comp: '8x10 is 2.28× larger in area than 5x7' },
+  { size: '4 x 6 in', px: '1200 × 1800 px', ratio: '2:3 (0.67)', area: '24.0 sq in', comp: '5x7 has 45.8% more surface area' },
+  { size: '5 x 7 in', px: '1500 × 2100 px', ratio: '5:7 (0.71)', area: '35.0 sq in', comp: 'Current selection (Desk & Portrait standard)' },
+  { size: '8 x 10 in', px: '2400 × 3000 px', ratio: '4:5 (0.80)', area: '80.0 sq in', comp: '8x10 is 2.28× larger in area than 5x7' },
 ];
 ---
 
 <Layout
-  title="Convert Image to 5x7 Photo Size Online (2100x1500 px @ 300 DPI) | PrecisionPrint"
-  description="Resize, crop, and convert any photo to exact 5x7 print dimensions (2100x1500 px at 300 DPI). 100% private in-browser, no upload to server. Perfect for Walgreens, CVS, Shutterfly, frames."
+  title="Convert Image to 5x7 Photo Size Online (1500x2100 px @ 300 DPI) | PrecisionPrint"
+  description="Resize, crop, and convert any photo to exact 5x7 print dimensions (1500x2100 px at 300 DPI). 100% private in-browser, no upload to server. Perfect for Walgreens, CVS, Shutterfly, frames."
   activePath="/photo-sizes/5x7/"
 >
   <PhotoStudio5x7 />
@@ -60,7 +60,7 @@ const printComparison = [
           </div>
           <div class="flex justify-between items-center border-b border-[#202020] pb-2">
             <span class="text-[#7D7D7D]">ASPECT RATIO:</span>
-            <span class="text-[#FFC000] font-bold text-sm">7:5 (1.40 : 1)</span>
+            <span class="text-[#FFC000] font-bold text-sm">5:7 (1 : 1.40)</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-[#7D7D7D]">SURFACE AREA:</span>
@@ -73,7 +73,7 @@ const printComparison = [
             WHY DO PHONE AND DSLR PHOTOS GET CROPPED ON 5X7?
           </h3>
           <p class="leading-relaxed">
-            Neither smartphone cameras (which shoot at <strong>4:3</strong> or 1.33:1) nor standard DSLR/mirrorless cameras (which shoot at <strong>3:2</strong> or 1.50:1) match the <strong>7:5 (1.40:1)</strong> aspect ratio of 5x7 prints.
+            Neither smartphone cameras (which shoot at <strong>4:3</strong> or 1.33:1) nor standard DSLR/mirrorless cameras (which shoot at <strong>3:2</strong> or 1.50:1) match the <strong>5:7 (1:1.40)</strong> aspect ratio of 5x7 prints (7:5 when rotated to landscape).
           </p>
           <p class="leading-relaxed">
             When you send unadjusted camera photos to print at Walgreens or CVS, the automated kiosk software either cuts off parts of your subject or arbitrarily inserts uneven borders. Our studio lets you choose: use <em>"Crop to Fill"</em> with an interactive draggable crop, or use <em>"Fit & Border"</em> to keep 100% of your photo framed in elegant white or black matte.

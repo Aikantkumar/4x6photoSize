@@ -3,23 +3,23 @@ import Layout from '../../../layouts/Layout.astro';
 import PhotoStudio8x10 from '../../../components/PhotoStudio8x10.astro';
 
 const resolutionSpecs = [
-  { ppi: '300 DPI (Commercial Lab Quality)', px: '3000 × 2400 px', quality: 'Standard high-res for frames, Walgreens, CVS, Shutterfly' },
-  { ppi: '300 DPI + 0.125" Bleed', px: '3075 × 2475 px', quality: 'Full-bleed lab cut without white borders (8.25 × 10.25")' },
-  { ppi: '600 DPI (Fine Art Giclée)', px: '6000 × 4800 px', quality: 'Ultra high-definition gallery and museum archival prints' },
-  { ppi: '200 DPI (Good Draft)', px: '2000 × 1600 px', quality: 'Acceptable sharpness for home large-format inkjets' },
-  { ppi: '150 DPI (Minimum Threshold)', px: '1500 × 1200 px', quality: 'Minimum acceptable viewing resolution for wall hanging' },
+  { ppi: '300 DPI (Commercial Lab Quality)', px: '2400 × 3000 px', quality: 'Standard high-res for frames, Walgreens, CVS, Shutterfly' },
+  { ppi: '300 DPI + 0.125" Bleed', px: '2475 × 3075 px', quality: 'Full-bleed lab cut without white borders (8.25 × 10.25")' },
+  { ppi: '600 DPI (Fine Art Giclée)', px: '4800 × 6000 px', quality: 'Ultra high-definition gallery and museum archival prints' },
+  { ppi: '200 DPI (Good Draft)', px: '1600 × 2000 px', quality: 'Acceptable sharpness for home large-format inkjets' },
+  { ppi: '150 DPI (Minimum Threshold)', px: '1200 × 1500 px', quality: 'Minimum acceptable viewing resolution for wall hanging' },
 ];
 
 const printComparison = [
-  { size: '4 x 6 in', px: '1800 × 1200 px', ratio: '3:2 (1.50)', area: '24.0 sq in', comp: '8x10 is 3.33× larger in area than 4x6' },
-  { size: '5 x 7 in', px: '2100 × 1500 px', ratio: '7:5 (1.40)', area: '35.0 sq in', comp: '8x10 is 2.28× larger in area than 5x7' },
-  { size: '8 x 10 in', px: '3000 × 2400 px', ratio: '5:4 (1.25)', area: '80.0 sq in', comp: 'Current selection (Gallery Wall Art standard)' },
+  { size: '4 x 6 in', px: '1200 × 1800 px', ratio: '2:3 (0.67)', area: '24.0 sq in', comp: '8x10 is 3.33× larger in area than 4x6' },
+  { size: '5 x 7 in', px: '1500 × 2100 px', ratio: '5:7 (0.71)', area: '35.0 sq in', comp: '8x10 is 2.28× larger in area than 5x7' },
+  { size: '8 x 10 in', px: '2400 × 3000 px', ratio: '4:5 (0.80)', area: '80.0 sq in', comp: 'Current selection (Gallery Wall Art standard)' },
 ];
 ---
 
 <Layout
-  title="Convert Image to 8x10 Photo Size Online (3000x2400 px @ 300 DPI) | PrecisionPrint"
-  description="Resize, crop, and convert any photo to exact 8x10 print dimensions (3000x2400 px at 300 DPI). 100% private in-browser, no upload to server. Perfect for frames, wall art, diplomas, portraits."
+  title="Convert Image to 8x10 Photo Size Online (2400x3000 px @ 300 DPI) | PrecisionPrint"
+  description="Resize, crop, and convert any photo to exact 8x10 print dimensions (2400x3000 px at 300 DPI). 100% private in-browser, no upload to server. Perfect for frames, wall art, diplomas, portraits."
   activePath="/photo-sizes/8x10/"
 >
   <PhotoStudio8x10 />
@@ -60,7 +60,7 @@ const printComparison = [
           </div>
           <div class="flex justify-between items-center border-b border-[#202020] pb-2">
             <span class="text-[#7D7D7D]">ASPECT RATIO:</span>
-            <span class="text-[#FFC000] font-bold text-sm">5:4 (1.25 : 1)</span>
+            <span class="text-[#FFC000] font-bold text-sm">4:5 (1 : 1.25)</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-[#7D7D7D]">SURFACE AREA:</span>
@@ -73,7 +73,7 @@ const printComparison = [
             THE 8X10 CROP TRAP: WHY CAMERA PHOTOS GET CHOPPED
           </h3>
           <p class="leading-relaxed">
-            Standard digital cameras shoot in a <strong>3:2 aspect ratio</strong> (1.50:1). But 8x10 has a much squarer <strong>5:4 aspect ratio</strong> (1.25:1).
+            Standard digital cameras shoot in a <strong>3:2 aspect ratio</strong> (1.50:1). But 8x10 has a much squarer <strong>4:5 aspect ratio</strong> (1:1.25; 5:4 when landscape).
             When fitting a 3:2 camera shot into an 8x10 frame, <strong>16.7% of the image width must be cropped away</strong>!
           </p>
           <p class="leading-relaxed">

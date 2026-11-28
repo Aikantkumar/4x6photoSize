@@ -46,10 +46,10 @@
 
   <!-- Main Interactive Studio Interface -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8" data-studio-shell>
       
       <!-- Left Column: Controls & Biometric Alignment (5 Cols) -->
-      <div class="lg:col-span-5 space-y-6">
+      <div class="studio-col studio-left lg:col-span-5 space-y-6">
         
         <!-- Step 1: Upload / Source Selection -->
         <div class="bg-[#181818] border border-[#202020] p-5">
@@ -208,10 +208,26 @@
       </div>
 
       <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="studio-col studio-right lg:col-span-7 space-y-6">
         
         <!-- Live Preview Canvas Box -->
         <div class="bg-[#181818] border border-[#202020] p-6 relative">
+
+          <!-- Full Screen toggle (top of the print preview canvas) -->
+          <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
+            <button
+              type="button"
+              data-studio-fs-toggle
+              aria-pressed="false"
+              title="Toggle full screen (Esc to exit)"
+              class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#202020] hover:bg-[#313131] border border-[#313131] hover:border-[#FFC000] text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+              <span data-fs-label>FULL SCREEN</span>
+            </button>
+          </div>
           
           <!-- Canvas Top Meta Bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#202020]">
@@ -258,7 +274,7 @@
             <div class="flex items-center gap-4 text-[#969696]">
               <div>
                 <span class="text-[#7D7D7D]">OUTPUT: </span>
-                <span id="meta-resolution-passport" class="text-white font-bold">1800 &times; 1200 PX (6 PHOTOS)</span>
+                <span id="meta-resolution-passport" class="text-white font-bold">1800 &times; 1200 PX (6 PHOTOS, LANDSCAPE 4x6 SHEET)</span>
               </div>
               <div>
                 <span class="text-[#7D7D7D]">HEAD HEIGHT: </span>

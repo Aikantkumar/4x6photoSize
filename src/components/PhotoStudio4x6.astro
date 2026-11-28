@@ -21,7 +21,7 @@
             CONVERT IMAGE TO <span class="text-[#FFC000]">4X6 PHOTO SIZE</span>
           </h1>
           <p class="mt-2 text-sm sm:text-base text-[#969696] max-w-2xl">
-            Resize, crop, and frame any smartphone or camera photo into perfect 4x6 print dimensions (1800 &times; 1200 px at 300 DPI). 100% private in-browser client-side conversion.
+            Resize, crop, and frame any smartphone or camera photo into perfect 4x6 print dimensions (1200 &times; 1800 px at 300 DPI). 100% private in-browser client-side conversion.
           </p>
         </div>
 
@@ -33,11 +33,11 @@
           </div>
           <div class="border-r border-[#313131] pr-3">
             <span class="text-[#7D7D7D] block text-[10px]">TARGET PIXELS</span>
-            <span class="text-[#FFC000] font-bold">1800 &times; 1200 PX</span>
+            <span class="text-[#FFC000] font-bold">1200 &times; 1800 PX</span>
           </div>
           <div>
             <span class="text-[#7D7D7D] block text-[10px]">ASPECT RATIO</span>
-            <span class="text-white font-bold">3:2 (1.5:1)</span>
+            <span class="text-white font-bold">2:3 (1:1.5)</span>
           </div>
         </div>
       </div>
@@ -46,10 +46,10 @@
 
   <!-- Main Interactive Studio Interface -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8" data-studio-shell>
       
       <!-- Left Column: Controls & Configuration (5 Cols) -->
-      <div class="lg:col-span-5 space-y-6">
+      <div class="studio-col studio-left lg:col-span-5 space-y-6">
         
         <!-- Step 1: Upload / Source Selection -->
         <div class="bg-[#181818] border border-[#202020] p-5">
@@ -224,14 +224,14 @@
             <button
               type="button"
               id="orient-landscape"
-              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
             >
               <span>HORIZONTAL (6&times;4")</span>
             </button>
             <button
               type="button"
               id="orient-portrait"
-              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
             >
               <span>VERTICAL (4&times;6")</span>
             </button>
@@ -244,7 +244,7 @@
                 <input type="radio" name="dpi-preset" value="300" checked class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">300 DPI STANDARD (RECOMMENDED)</span>
-                  <span class="text-[10px] text-[#7D7D7D]">1800 &times; 1200 px &bull; Kiosks, Walgreens, CVS, Walmart</span>
+                  <span class="text-[10px] text-[#7D7D7D]">1200 &times; 1800 px &bull; Kiosks, Walgreens, CVS, Walmart</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#FFC000]">DEFAULT</span>
@@ -255,7 +255,7 @@
                 <input type="radio" name="dpi-preset" value="300-bleed" class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">300 DPI + 0.125" BLEED MARGIN</span>
-                  <span class="text-[10px] text-[#7D7D7D]">1875 &times; 1275 px &bull; Full-bleed lab printing (No white edges)</span>
+                  <span class="text-[10px] text-[#7D7D7D]">1275 &times; 1875 px &bull; Full-bleed lab printing (No white edges)</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#29ABE2]">PREPRESS</span>
@@ -266,7 +266,7 @@
                 <input type="radio" name="dpi-preset" value="600" class="accent-[#FFC000]" />
                 <div>
                   <span class="text-xs font-bold text-white block">600 DPI ULTRA HIGH DEFINITION</span>
-                  <span class="text-[10px] text-[#7D7D7D]">3600 &times; 2400 px &bull; Fine-art giclée & professional printers</span>
+                  <span class="text-[10px] text-[#7D7D7D]">2400 &times; 3600 px &bull; Fine-art giclée & professional printers</span>
                 </div>
               </div>
               <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#969696]">PRO HD</span>
@@ -277,10 +277,26 @@
       </div>
 
       <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="studio-col studio-right lg:col-span-7 space-y-6">
         
         <!-- Live Preview Canvas Box -->
         <div class="bg-[#181818] border border-[#202020] p-6 relative">
+
+          <!-- Full Screen toggle (top of the print preview canvas) -->
+          <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
+            <button
+              type="button"
+              data-studio-fs-toggle
+              aria-pressed="false"
+              title="Toggle full screen (Esc to exit)"
+              class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#202020] hover:bg-[#313131] border border-[#313131] hover:border-[#FFC000] text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              </svg>
+              <span data-fs-label>FULL SCREEN</span>
+            </button>
+          </div>
           
           <!-- Canvas Top Meta Bar -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#202020]">
@@ -327,15 +343,15 @@
             <div class="flex items-center gap-4 text-[#969696]">
               <div>
                 <span class="text-[#7D7D7D]">OUTPUT: </span>
-                <span id="meta-resolution" class="text-white font-bold">1800 &times; 1200 PX</span>
+                <span id="meta-resolution" class="text-white font-bold">1200 &times; 1800 PX</span>
               </div>
               <div>
                 <span class="text-[#7D7D7D]">RATIO: </span>
-                <span class="text-white">3:2</span>
+                <span class="text-white">2:3</span>
               </div>
               <div>
                 <span class="text-[#7D7D7D]">PRINT: </span>
-                <span id="meta-print-size" class="text-white">6 &times; 4 IN</span>
+                <span id="meta-print-size" class="text-white">4 &times; 6 IN</span>
               </div>
             </div>
 
@@ -407,11 +423,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#969696]">
             <div class="flex items-start gap-2 bg-[#202020] p-2.5">
               <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>No Head Truncation:</strong> 3:2 frame prevents the auto-crop that cuts heads when printing 4:3 phone photos.</span>
+              <span><strong>No Head Truncation:</strong> 2:3 frame prevents the auto-crop that cuts heads when printing 4:3 phone photos.</span>
             </div>
             <div class="flex items-start gap-2 bg-[#202020] p-2.5">
               <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>Full 300 DPI Sharpness:</strong> Guaranteed 1800x1200 resolution without kiosk resampling artifacts.</span>
+              <span><strong>Full 300 DPI Sharpness:</strong> Guaranteed 1200x1800 resolution without kiosk resampling artifacts.</span>
             </div>
             <div class="flex items-start gap-2 bg-[#202020] p-2.5">
               <span class="text-[#FFC000] font-bold">&check;</span>
@@ -434,7 +450,7 @@
 <script>
   // State
   let currentImage = null;
-  let orientation = 'landscape'; // 'landscape' (6x4) or 'portrait' (4x6)
+  let orientation = 'portrait'; // 'portrait' (4x6, default) or 'landscape' (6x4)
   let fitMode = 'fill-crop'; // 'fill-crop', 'fit-contain', 'multi-2up', 'multi-4up'
   let borderColor = '#FFFFFF';
   let cropOffset = 0.5; // 0.0 to 1.0
@@ -925,5 +941,5 @@
   });
 
   // Init with default demo image
-  createSampleImage(1600, 1200, 'SAMPLE PHOTO', 'portrait');
+  createSampleImage(1200, 1800, 'SAMPLE PHOTO', 'portrait');
 </script>

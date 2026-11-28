@@ -3,10 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import PhotoStudio4x6 from '../components/PhotoStudio4x6.astro';
 
 const printSizes = [
-  { size: '4 x 6 in', px300: '1800 x 1200 px', ratio: '3:2 (1.5:1)', bestFor: 'Standard snapshot prints, albums, postcards', active: true },
-  { size: '5 x 7 in', px300: '2100 x 1500 px', ratio: '7:5 (1.4:1)', bestFor: 'Desk frames, greeting cards, portraits', active: false },
-  { size: '8 x 10 in', px300: '3000 x 2400 px', ratio: '5:4 (1.25:1)', bestFor: 'Wall art, formal portraits, diploma framing', active: false },
-  { size: '2 x 3 in (Wallet)', px300: '900 x 600 px', ratio: '3:2 (1.5:1)', bestFor: 'Wallet keepsakes, mini photo gifts', active: false },
+  { size: '4 x 6 in', px300: '1200 x 1800 px', ratio: '2:3 (1:1.5)', bestFor: 'Standard snapshot prints, albums, postcards', active: true },
+  { size: '5 x 7 in', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Desk frames, greeting cards, portraits', active: false },
+  { size: '8 x 10 in', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Wall art, formal portraits, diploma framing', active: false },
+  { size: '2 x 3 in (Wallet)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Wallet keepsakes, mini photo gifts', active: false },
   { size: '11 x 14 in', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Gallery prints, medium wall displays', active: false },
 ];
 
@@ -51,8 +51,8 @@ const toolsCatalog = [
 ---
 
 <Layout
-  title="Convert Image to 4x6 Photo Size Online (1800x1200 px @ 300 DPI) | PrecisionPrint"
-  description="Easily resize and crop photos to exact 4x6 print dimensions (1800x1200 pixels at 300 DPI). 100% free, private in-browser, no upload to server. Formatted for Walgreens, CVS, Walmart, Costco."
+  title="Convert Image to 4x6 Photo Size Online (1200x1800 px @ 300 DPI) | PrecisionPrint"
+  description="Easily resize and crop photos to exact 4x6 print dimensions (1200x1800 pixels at 300 DPI). 100% free, private in-browser, no upload to server. Formatted for Walgreens, CVS, Walmart, Costco."
   activePath="/"
 >
   <!-- Flagship 4x6 Interactive Studio -->
@@ -82,19 +82,19 @@ const toolsCatalog = [
         <div class="bg-[#181818] border border-[#202020] p-5 font-mono text-xs space-y-3">
           <div class="flex justify-between items-center border-b border-[#202020] pb-2">
             <span class="text-[#7D7D7D]">300 DPI (STANDARD HIGH QUALITY):</span>
-            <span class="text-[#FFC000] font-bold text-sm">1800 &times; 1200 PX</span>
+            <span class="text-[#FFC000] font-bold text-sm">1200 &times; 1800 PX</span>
           </div>
           <div class="flex justify-between items-center border-b border-[#202020] pb-2">
             <span class="text-[#7D7D7D]">300 DPI + 0.125" BLEED (BORDERLESS LAB):</span>
-            <span class="text-[#29ABE2] font-bold text-sm">1875 &times; 1275 PX</span>
+            <span class="text-[#29ABE2] font-bold text-sm">1275 &times; 1875 PX</span>
           </div>
           <div class="flex justify-between items-center border-b border-[#202020] pb-2">
             <span class="text-[#7D7D7D]">600 DPI (FINE-ART GICLÉE PRINT):</span>
-            <span class="text-white font-bold text-sm">3600 &times; 2400 PX</span>
+            <span class="text-white font-bold text-sm">2400 &times; 3600 PX</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-[#7D7D7D]">ASPECT RATIO:</span>
-            <span class="text-white font-bold text-sm">3:2 (1.50 : 1)</span>
+            <span class="text-white font-bold text-sm">2:3 (1 : 1.50)</span>
           </div>
         </div>
 
@@ -104,7 +104,7 @@ const toolsCatalog = [
           </h3>
           <p class="leading-relaxed">
             Most modern smartphones (iPhones and Android devices) capture photos in a <strong>4:3 aspect ratio</strong>.
-            However, standard photo paper is <strong>3:2 (4x6)</strong>.
+            However, standard photo paper is <strong>2:3 (4x6)</strong>.
             When you send a 4:3 photo to print at Walgreens, CVS, or Walmart, their automated machines zoom in and slice off up to 12% of your photo—frequently cutting off foreheads, hairstyles, or feet.
           </p>
           <p class="leading-relaxed">

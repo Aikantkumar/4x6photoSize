@@ -1,9 +1,16 @@
 ---
 const photoSizesList = [
-  { name: '4x6 Photo Size Studio (1800×1200)', href: '/' },
-  { name: '5x7 Photo Size Studio (2100×1500)', href: '/photo-sizes/5x7/' },
-  { name: '8x10 Photo Size Studio (3000×2400)', href: '/photo-sizes/8x10/' },
+  { name: '4x6 Photo Size Studio (1200×1800)', href: '/' },
+  { name: '5x7 Photo Size Studio (1500×2100)', href: '/photo-sizes/5x7/' },
+  { name: '8x10 Photo Size Studio (2400×3000)', href: '/photo-sizes/8x10/' },
   { name: '2x2 Passport Photo Studio (600×600)', href: '/photo-sizes/2x2-passport/' },
+];
+
+const sizeLibraryList = [
+  { name: 'Photo Sizes Reference Guide', href: '/photo-sizes/' },
+  { name: 'Commercial Print Sizes & Bleed', href: '/print-sizes/' },
+  { name: 'Paper Sizes: ISO 216 & ANSI', href: '/paper-sizes/' },
+  { name: 'Complete Size Library Hub', href: '/size-library/' },
 ];
 
 const toolsList = [
@@ -16,9 +23,9 @@ const toolsList = [
 ];
 
 const standards = [
-  { name: '4x6 Print: 1800 × 1200 px @ 300 DPI (3:2 Ratio)' },
-  { name: '5x7 Print: 2100 × 1500 px @ 300 DPI (7:5 Ratio)' },
-  { name: '8x10 Print: 3000 × 2400 px @ 300 DPI (5:4 Ratio)' },
+  { name: '4x6 Print: 1200 × 1800 px @ 300 DPI (2:3 Ratio)' },
+  { name: '5x7 Print: 1500 × 2100 px @ 300 DPI (5:7 Ratio)' },
+  { name: '8x10 Print: 2400 × 3000 px @ 300 DPI (4:5 Ratio)' },
   { name: '2x2 Passport: 600 × 600 px @ 300 DPI (1:1 Ratio)' },
   { name: '0.125" (1/8 in) Prepress Full-Bleed Margin' },
 ];
@@ -26,9 +33,9 @@ const standards = [
 
 <footer class="bg-[#000000] border-t border-[#202020] text-[#7D7D7D] text-xs mt-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
       <!-- Col 1: Brand & Philosophy -->
-      <div class="space-y-4">
+      <div class="space-y-4 lg:col-span-1">
         <div class="flex items-center gap-3">
           <div class="w-7 h-7 bg-[#FFC000] text-black font-black flex items-center justify-center text-xs tracking-tighter">
             4X6
@@ -46,10 +53,10 @@ const standards = [
         </div>
       </div>
 
-      <!-- Col 2: Photo Sizes Navigation -->
+      <!-- Col 2: Photo Resizers -->
       <div>
         <h3 class="text-white font-bold tracking-widest text-xs uppercase mb-4 border-b border-[#202020] pb-2">
-          PHOTO SIZES
+          PHOTO STUDIOS
         </h3>
         <ul class="space-y-2">
           {photoSizesList.map(t => (
@@ -62,7 +69,23 @@ const standards = [
         </ul>
       </div>
 
-      <!-- Col 3: Tools Navigation -->
+      <!-- Col 3: Size Library (Reference) -->
+      <div>
+        <h3 class="text-white font-bold tracking-widest text-xs uppercase mb-4 border-b border-[#202020] pb-2">
+          SIZE LIBRARY
+        </h3>
+        <ul class="space-y-2">
+          {sizeLibraryList.map(t => (
+            <li>
+              <a href={t.href} class="text-[#969696] hover:text-[#FFC000] transition-colors block py-0.5">
+                {t.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Col 4: Tools Navigation -->
       <div>
         <h3 class="text-white font-bold tracking-widest text-xs uppercase mb-4 border-b border-[#202020] pb-2">
           TOOLS & CALCULATORS
@@ -78,7 +101,7 @@ const standards = [
         </ul>
       </div>
 
-      <!-- Col 4: Prepress Standards & Guarantee -->
+      <!-- Col 5: Prepress Standards & Guarantee -->
       <div class="bg-[#181818] border border-[#202020] p-4 space-y-3">
         <h4 class="text-white text-xs font-bold tracking-wider uppercase flex items-center gap-2">
           <span class="w-2 h-2 bg-[#FFC000]"></span>

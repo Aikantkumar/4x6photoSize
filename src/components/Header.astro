@@ -10,21 +10,21 @@ const photoSizes = [
     name: '4X6 PHOTO PRINT',
     href: '/',
     badge: 'FLAGSHIP',
-    specs: '1800 × 1200 px • 3:2 Ratio',
+    specs: '1200 × 1800 px • 2:3 Ratio',
     desc: 'Standard snapshot & album prints'
   },
   {
     name: '5X7 PHOTO PRINT',
     href: '/photo-sizes/5x7/',
     badge: 'POPULAR',
-    specs: '2100 × 1500 px • 7:5 Ratio',
+    specs: '1500 × 2100 px • 5:7 Ratio',
     desc: 'Desk frames, greeting cards & portraits'
   },
   {
     name: '8X10 PHOTO PRINT',
     href: '/photo-sizes/8x10/',
     badge: 'WALL ART',
-    specs: '3000 × 2400 px • 5:4 Ratio',
+    specs: '2400 × 3000 px • 4:5 Ratio',
     desc: 'Wall displays, diplomas & formal portraits'
   },
   {
@@ -33,6 +33,30 @@ const photoSizes = [
     badge: 'BIOMETRIC',
     specs: '600 × 600 px • 1:1 Ratio (or 6-up on 4x6)',
     desc: 'US & global passport / visa photos'
+  },
+];
+
+const sizeLibrary = [
+  {
+    name: 'PHOTO SIZES',
+    href: '/photo-sizes/',
+    badge: 'REFERENCE',
+    specs: 'Standard Prints • Sensor Ratios • Lab PPI',
+    desc: '4x6, 5x7, 8x10, Wallets, Fine-Art, Panoramas & Global Passports'
+  },
+  {
+    name: 'PRINT SIZES',
+    href: '/print-sizes/',
+    badge: 'PREPRESS',
+    specs: 'Commercial • Bleed Specs • Safe Margins',
+    desc: 'Business cards, postcards, flyers, brochures, posters, banners & EDDM'
+  },
+  {
+    name: 'PAPER SIZES',
+    href: '/paper-sizes/',
+    badge: 'STANDARDS',
+    specs: 'ISO 216 • ANSI / ASME • ARCH • Envelopes',
+    desc: 'A-Series (A0–A10), B-Series, US Letter, Legal, Tabloid & C-Envelopes'
   },
 ];
 
@@ -69,7 +93,8 @@ const tools = [
   },
 ];
 
-const isPhotoActive = activePath === '/' || activePath.startsWith('/photo-sizes');
+const isPhotoActive = (activePath === '/' || activePath.startsWith('/photo-sizes')) && activePath !== '/photo-sizes/';
+const isSizeLibraryActive = activePath.startsWith('/size-library') || activePath === '/photo-sizes/' || activePath.startsWith('/print-sizes') || activePath.startsWith('/paper-sizes');
 const isToolsActive = activePath.startsWith('/tools');
 ---
 
@@ -90,10 +115,10 @@ const isToolsActive = activePath.startsWith('/tools');
       </div>
     </a>
 
-    <!-- Desktop Navigation: Two Clean Dropdowns -->
-    <nav class="hidden md:flex items-center gap-4">
+    <!-- Desktop Navigation: Dropdowns -->
+    <nav class="hidden md:flex items-center gap-2 lg:gap-4">
       
-      <!-- Dropdown 1: PHOTO SIZES -->
+      <!-- Dropdown 1: PHOTO SIZES (Resizer Studios) -->
       <div class="relative group" id="photo-sizes-dropdown-wrapper">
         <button
           type="button"
@@ -113,7 +138,7 @@ const isToolsActive = activePath.startsWith('/tools');
         <!-- Dropdown Menu -->
         <div class="absolute left-0 top-full mt-0 w-80 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
           <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1">
-            STANDARD PHOTO PRINT SIZES
+            PHOTO RESIZING STUDIOS
           </div>
           {photoSizes.map((item) => {
             const isCurrent = activePath === item.href;
@@ -142,7 +167,61 @@ const isToolsActive = activePath.startsWith('/tools');
         </div>
       </div>
 
-      <!-- Dropdown 2: TOOLS & CALCULATORS -->
+      <!-- Dropdown 2: SIZE LIBRARY (New Reference Guides) -->
+      <div class="relative group" id="size-library-dropdown-wrapper">
+        <button
+          type="button"
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+            isSizeLibraryActive
+              ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
+              : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
+          }`}
+          aria-expanded="false"
+        >
+          <span>SIZE LIBRARY</span>
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div class="absolute left-0 top-full mt-0 w-88 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+          <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1 flex items-center justify-between">
+            <span>DIMENSIONAL REFERENCE LIBRARY</span>
+            <span class="text-[#FFC000]">AUDITED</span>
+          </div>
+          {sizeLibrary.map((item) => {
+            const isCurrent = activePath === item.href || (item.href === '/photo-sizes/' && activePath === '/photo-sizes/');
+            return (
+              <a
+                href={item.href}
+                class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
+                  isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
+                }`}
+              >
+                <div class="flex items-center justify-between">
+                  <span class={`text-xs font-bold uppercase tracking-wider ${isCurrent ? 'text-[#FFC000]' : 'text-white'}`}>
+                    {item.name}
+                  </span>
+                  <span class="text-[9px] bg-[#202020] border border-[#313131] text-[#29ABE2] px-1.5 py-0.2 tracking-normal font-mono">
+                    {item.badge}
+                  </span>
+                </div>
+                <div class="text-[10px] font-mono text-[#FFC000] mt-0.5">{item.specs}</div>
+                <div class="text-[10px] text-[#7D7D7D] mt-0.5 leading-tight">{item.desc}</div>
+              </a>
+            );
+          })}
+          <a
+            href="/size-library/"
+            class="block mt-1 text-center py-2 text-[10px] font-mono font-bold uppercase text-[#FFC000] hover:text-black hover:bg-[#FFC000] bg-[#202020] transition-colors border border-[#313131]"
+          >
+            EXPLORE FULL SIZE LIBRARY HUB &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Dropdown 3: TOOLS & CALCULATORS -->
       <div class="relative group" id="tools-dropdown-wrapper">
         <button
           type="button"
@@ -216,9 +295,10 @@ const isToolsActive = activePath.startsWith('/tools');
 
   <!-- Mobile Dropdown Accordion -->
   <div id="mobile-menu" class="hidden md:hidden bg-[#000000] border-b border-[#202020] px-4 py-4 space-y-4">
+    <!-- Mobile Section 1: Photo Sizes -->
     <div>
       <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
-        PHOTO SIZES
+        PHOTO RESIZING STUDIOS
       </div>
       <div class="space-y-1">
         {photoSizes.map((item) => (
@@ -233,6 +313,29 @@ const isToolsActive = activePath.startsWith('/tools');
       </div>
     </div>
 
+    <!-- Mobile Section 2: Size Library -->
+    <div>
+      <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1 flex justify-between items-center">
+        <span>SIZE LIBRARY (REFERENCE)</span>
+        <a href="/size-library/" class="text-[9px] text-[#29ABE2] hover:underline">VIEW HUB &rarr;</a>
+      </div>
+      <div class="space-y-1">
+        {sizeLibrary.map((item) => (
+          <a
+            href={item.href}
+            class="block px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
+          >
+            <div class="flex items-center justify-between">
+              <span>{item.name}</span>
+              <span class="text-[9px] font-mono text-[#29ABE2]">{item.badge}</span>
+            </div>
+            <div class="text-[10px] text-[#7D7D7D] font-mono mt-0.5">{item.specs}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Mobile Section 3: Tools & Calculators -->
     <div>
       <div class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
         TOOLS & CALCULATORS

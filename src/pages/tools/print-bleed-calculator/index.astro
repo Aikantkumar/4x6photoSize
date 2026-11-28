@@ -42,11 +42,11 @@ import Layout from '../../../layouts/Layout.astro';
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="text-[#7D7D7D] block mb-1">TRIM WIDTH (IN)</label>
-              <input type="number" step="0.1" id="trim-w" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+              <input type="number" step="0.1" id="trim-w" value="4.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
             </div>
             <div>
               <label class="text-[#7D7D7D] block mb-1">TRIM HEIGHT (IN)</label>
-              <input type="number" step="0.1" id="trim-h" value="4.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+              <input type="number" step="0.1" id="trim-h" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
             </div>
           </div>
 
@@ -54,9 +54,9 @@ import Layout from '../../../layouts/Layout.astro';
           <div>
             <span class="text-[10px] text-[#7D7D7D] uppercase block mb-1.5">POPULAR TRIM PRESETS:</span>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-w="6.0" data-h="4.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">4x6 Photo Print</button>
-              <button type="button" data-w="7.0" data-h="5.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">5x7 Greeting Card</button>
-              <button type="button" data-w="10.0" data-h="8.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">8x10 Art Print</button>
+              <button type="button" data-w="4.0" data-h="6.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">4x6 Photo Print</button>
+              <button type="button" data-w="5.0" data-h="7.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">5x7 Greeting Card</button>
+              <button type="button" data-w="8.0" data-h="10.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">8x10 Art Print</button>
               <button type="button" data-w="3.5" data-h="2.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">Business Card</button>
             </div>
           </div>
@@ -97,13 +97,13 @@ import Layout from '../../../layouts/Layout.astro';
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">OVERALL SIZE WITH BLEED</span>
-              <span id="out-overall-in" class="text-xl text-white font-bold">6.25 &times; 4.25 in</span>
+              <span id="out-overall-in" class="text-xl text-white font-bold">4.25 &times; 6.25 in</span>
               <span id="out-overall-mm" class="text-[10px] text-[#7D7D7D] block mt-1">158.8 &times; 108.0 mm</span>
             </div>
 
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">CANVAS PIXELS @ 300 DPI</span>
-              <span id="out-overall-px" class="text-xl text-[#FFC000] font-bold">1875 &times; 1275 px</span>
+              <span id="out-overall-px" class="text-xl text-[#FFC000] font-bold">1275 &times; 1875 px</span>
               <span class="text-[10px] text-[#29ABE2] block mt-1">Photoshop / Canva canvas setup</span>
             </div>
           </div>
@@ -112,13 +112,13 @@ import Layout from '../../../layouts/Layout.astro';
           <div class="bg-[#000000] border border-[#313131] p-6 flex items-center justify-center min-h-[220px]">
             <div class="border-2 border-dashed border-[#FFC000] bg-[#FFC000]/10 p-6 relative flex flex-col items-center justify-center">
               <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#FFC000] uppercase font-bold">
-                BLEED BOX: <span id="diag-bleed-text">6.25" &times; 4.25"</span>
+                BLEED BOX: <span id="diag-bleed-text">4.25" &times; 6.25"</span>
               </span>
 
               <!-- Trim Box -->
               <div class="border-2 border-[#29ABE2] bg-[#29ABE2]/15 p-6 relative flex flex-col items-center justify-center">
                 <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#29ABE2] uppercase font-bold">
-                  TRIM LINE (CUT HERE): <span id="diag-trim-text">6.00" &times; 4.00"</span>
+                  TRIM LINE (CUT HERE): <span id="diag-trim-text">4.00" &times; 6.00"</span>
                 </span>
 
                 <!-- Safe Area Box -->

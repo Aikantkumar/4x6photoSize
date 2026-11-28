@@ -60,3 +60,51 @@ body {
   background-color: #FFC000;
   color: #000000;
 }
+
+/* === studio-scroll-fullscreen === */
+:root { --studio-top: calc(4.5rem + 1px + 1rem); } /* site header (h-18) + gap */
+
+.studio-col {
+  scrollbar-width: thin;
+  scrollbar-color: #494949 #181818;
+}
+.studio-col::-webkit-scrollbar { width: 8px; }
+.studio-col::-webkit-scrollbar-track { background: #181818; }
+.studio-col::-webkit-scrollbar-thumb { background: #494949; }
+.studio-col::-webkit-scrollbar-thumb:hover { background: #FFC000; }
+
+/* Desktop: two independent scroll panes, each as tall as the visible screen */
+@media (min-width: 1024px) {
+  .studio-shell { align-items: start; }
+  .studio-col {
+    max-height: calc(100vh - var(--studio-top) - 1rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Full screen (native Fullscreen API, or CSS fallback on iOS Safari) */
+.studio-shell.studio-fs {
+  background: #000;
+  padding: 1rem;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;          /* mobile: whole shell scrolls */
+  overscroll-behavior: contain;
+}
+.studio-shell.studio-fs-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+@media (min-width: 1024px) {
+  .studio-shell.studio-fs { overflow: hidden; align-items: stretch; }
+  .studio-shell.studio-fs .studio-col {
+    height: calc(100vh - 2rem);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;  /* each pane scrolls on its own */
+  }
+}

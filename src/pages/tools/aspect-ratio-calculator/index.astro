@@ -2,12 +2,15 @@
 import Layout from '../../../layouts/Layout.astro';
 
 const standardRatios = [
-  { ratio: '3:2', decimal: '1.50', name: 'Standard 4x6 Photo Print, 35mm Film, DSLR Sensors' },
+  { ratio: '2:3', decimal: '0.67', name: 'Portrait 4x6 in Photo Print (1200 x 1800 px @ 300 DPI)' },
+  { ratio: '3:2', decimal: '1.50', name: 'Landscape 6x4 in Print, 35mm Film, DSLR Sensors' },
   { ratio: '4:3', decimal: '1.33', name: 'Smartphone Default (iPhone/Android), Micro Four Thirds' },
   { ratio: '16:9', decimal: '1.78', name: 'High-Definition Video, 1080p, 4K TV, YouTube' },
   { ratio: '1:1', decimal: '1.00', name: 'Square, Instagram Post, Profile Avatars' },
-  { ratio: '5:4', decimal: '1.25', name: '8x10 in Photo Prints, Large Format Photography' },
-  { ratio: '7:5', decimal: '1.40', name: '5x7 in Photo Prints, Greeting Cards' },
+  { ratio: '4:5', decimal: '0.80', name: '8x10 in Photo Prints (2400 x 3000 px @ 300 DPI)' },
+  { ratio: '5:4', decimal: '1.25', name: 'Landscape 10x8 in Prints, Large Format Photography' },
+  { ratio: '5:7', decimal: '0.71', name: '5x7 in Photo Prints (1500 x 2100 px @ 300 DPI)' },
+  { ratio: '7:5', decimal: '1.40', name: 'Landscape 7x5 in Prints, Greeting Cards' },
 ];
 ---
 
@@ -55,7 +58,7 @@ const standardRatios = [
               <input
                 type="number"
                 id="calc-w"
-                value="1800"
+                value="1200"
                 min="1"
                 class="w-full bg-[#202020] border border-[#313131] focus:border-[#FFC000] text-white p-2.5 font-bold"
               />
@@ -65,7 +68,7 @@ const standardRatios = [
               <input
                 type="number"
                 id="calc-h"
-                value="1200"
+                value="1800"
                 min="1"
                 class="w-full bg-[#202020] border border-[#313131] focus:border-[#FFC000] text-white p-2.5 font-bold"
               />
@@ -76,7 +79,7 @@ const standardRatios = [
           <div>
             <span class="text-[10px] font-mono text-[#7D7D7D] uppercase block mb-1.5">SAMPLE RESOLUTIONS:</span>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" data-w="1800" data-h="1200" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">4x6 (1800x1200)</button>
+              <button type="button" data-w="1200" data-h="1800" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">4x6 (1200x1800)</button>
               <button type="button" data-w="1920" data-h="1080" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">1080p (1920x1080)</button>
               <button type="button" data-w="3840" data-h="2160" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">4K (3840x2160)</button>
               <button type="button" data-w="4032" data-h="3024" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">iPhone 4:3 (4032x3024)</button>
@@ -132,12 +135,12 @@ const standardRatios = [
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-center">
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">REDUCED RATIO</span>
-              <span id="output-ratio" class="text-2xl text-[#FFC000] font-black">3:2</span>
+              <span id="output-ratio" class="text-2xl text-[#FFC000] font-black">2:3</span>
             </div>
 
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">DECIMAL RATIO</span>
-              <span id="output-decimal" class="text-2xl text-[#29ABE2] font-black">1.50</span>
+              <span id="output-decimal" class="text-2xl text-[#29ABE2] font-black">0.67</span>
             </div>
 
             <div class="bg-[#202020] p-4">
@@ -151,9 +154,9 @@ const standardRatios = [
             <div
               id="ratio-preview-box"
               class="border-2 border-[#FFC000] bg-[#FFC000]/15 flex items-center justify-center transition-all shadow-xl"
-              style="width: 240px; height: 160px;"
+              style="width: 160px; height: 240px;"
             >
-              <span id="ratio-box-label" class="text-xs font-bold text-white font-mono">3:2 (4x6)</span>
+              <span id="ratio-box-label" class="text-xs font-bold text-white font-mono">2:3 (4x6)</span>
             </div>
           </div>
         </div>
