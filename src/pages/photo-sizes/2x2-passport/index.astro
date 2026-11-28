@@ -1,0 +1,121 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PhotoStudioPassport from '../../../components/PhotoStudioPassport.astro';
+
+const internationalStandards = [
+  { country: 'United States', dimensions: '2.0 × 2.0 in (51 × 51 mm)', ratio: '1:1 Square', pixels300: '600 × 600 px', notes: 'Passport, Visa, Green Card, Naturalization' },
+  { country: 'India', dimensions: '2.0 × 2.0 in (51 × 51 mm)', ratio: '1:1 Square', pixels300: '600 × 600 px', notes: 'Passport, OCI Card, Visa' },
+  { country: 'United Kingdom', dimensions: '35 × 45 mm (1.38 × 1.77 in)', ratio: '7:9', pixels300: '413 × 531 px', notes: 'HM Passport Office, British Visa' },
+  { country: 'Schengen Area (EU)', dimensions: '35 × 45 mm (1.38 × 1.77 in)', ratio: '7:9', pixels300: '413 × 531 px', notes: 'France, Germany, Italy, Spain, Netherlands' },
+  { country: 'Canada', dimensions: '50 × 70 mm (1.97 × 2.76 in)', ratio: '5:7', pixels300: '591 × 827 px', notes: 'Passport Canada, PR Card' },
+  { country: 'Australia', dimensions: '35 × 45 mm (1.38 × 1.77 in)', ratio: '7:9', pixels300: '413 × 531 px', notes: 'Australian Passport Office' },
+];
+
+const biometricRules = [
+  { rule: 'Head Size Ratio', desc: 'The head must measure between 1.0 inch and 1.375 inches (25 mm to 35 mm) from the bottom of the chin to the top of the head (50% to 69% of image height).' },
+  { rule: 'Eye Level Height', desc: 'Eyes must be positioned between 1.125 inches and 1.375 inches (28 mm to 35 mm) from the bottom edge of the photo.' },
+  { rule: 'Plain White Background', desc: 'Background must be plain white or off-white with zero shadows, patterns, or objects visible.' },
+  { rule: 'No Eyeglasses (US Rule)', desc: 'Eyeglasses are not permitted in US passport photos unless accompanied by a signed medical waiver.' },
+];
+---
+
+<Layout
+  title="2x2 Passport Photo Size Maker & 4x6 Print Sheet (600x600 px) | PrecisionPrint"
+  description="Create official 2x2 inch passport photos (600x600 px at 300 DPI). Align face with biometric head guide, export single photo or 6-up on 4x6 sheet to print for $0.39 at Walgreens or CVS."
+  activePath="/photo-sizes/2x2-passport/"
+>
+  <PhotoStudioPassport />
+
+  <!-- Biometric Guidelines & Reference -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-[#202020]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- Left Column: Guidelines & Print Hack -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+            OFFICIAL US STATE DEPT & ICAO STANDARDS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            2X2 INCH (51X51 MM) PASSPORT PHOTO REQUIREMENTS
+          </h2>
+        </div>
+
+        <p class="text-sm text-[#969696] leading-relaxed">
+          The standard US passport photo measures exactly <strong>2.0 &times; 2.0 inches</strong> (or <strong>51 &times; 51 mm</strong>).
+          In digital submissions (such as the US State Dept online portal or diversity visa), the required digital resolution is <strong>600 &times; 600 pixels</strong> at 300 DPI, or up to <strong>1200 &times; 1200 pixels</strong> at 600 DPI.
+        </p>
+
+        <!-- Money-Saving Kiosk Tip Card -->
+        <div class="bg-[#181818] border border-[#FFC000] p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#FFC000] inline-block"></span>
+            <span class="text-xs font-bold text-white uppercase tracking-wider">
+              HOW TO GET PASSPORT PHOTOS FOR $0.39 INSTEAD OF $16.99
+            </span>
+          </div>
+          <p class="text-xs text-[#969696] leading-relaxed">
+            Pharmacy photo desks (Walgreens, CVS, Walmart) charge <strong>$16.99 to $17.99</strong> if you ask for "Passport Photos".
+            However, they charge only <strong>$0.39 to $0.45</strong> for a standard 4x6 photo print!
+          </p>
+          <p class="text-xs text-[#969696] leading-relaxed">
+            By choosing <strong>"6-UP ON 4X6 SHEET"</strong> in our studio above, you download an exact 1800 &times; 1200 px image containing six perfectly measured 2x2 photos with cut lines. Order it as a regular 4x6 print and cut them out at home—saving over 95%!
+          </p>
+        </div>
+
+        <!-- Biometric Rules Checklist -->
+        <div class="space-y-3">
+          <h3 class="text-white text-base font-bold uppercase tracking-wider">
+            CRITICAL BIOMETRIC COMPLIANCE RULES
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {biometricRules.map(b => (
+              <div class="bg-[#181818] border border-[#202020] p-3.5 space-y-1">
+                <span class="text-[#FFC000] font-bold block">{b.rule}</span>
+                <p class="text-[#7D7D7D] text-[11px] leading-relaxed">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: International Country Comparison Table -->
+      <div class="lg:col-span-5 space-y-4">
+        <div>
+          <span class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest block mb-1">
+            GLOBAL COMPARISON TABLE
+          </span>
+          <h2 class="text-xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            PASSPORT SIZES BY COUNTRY
+          </h2>
+        </div>
+
+        <div class="bg-[#181818] border border-[#202020] divide-y divide-[#202020]">
+          {internationalStandards.map((item) => (
+            <div class="p-3.5 hover:bg-[#1f1f1f] transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">{item.country}</span>
+                <span class="text-[10px] font-mono bg-[#000000] px-2 py-0.5 text-[#FFC000]">
+                  {item.pixels300}
+                </span>
+              </div>
+              <div class="text-[11px] text-[#29ABE2] font-mono">{item.dimensions} ({item.ratio})</div>
+              <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.notes}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="p-4 bg-[#181818] border border-[#202020] flex items-center justify-between">
+          <span class="text-xs text-[#969696]">Print your passport sheet on standard 4x6 paper:</span>
+          <a
+            href="/"
+            class="text-xs font-bold text-[#FFC000] hover:text-[#FFCE3E] uppercase tracking-wider flex items-center gap-1"
+          >
+            4X6 STUDIO &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</Layout>

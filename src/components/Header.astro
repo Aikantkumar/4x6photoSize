@@ -5,15 +5,72 @@ interface Props {
 
 const { activePath = '/' } = Astro.props;
 
-const tools = [
-  { name: '4X6 PHOTO STUDIO', href: '/', badge: 'FLAGSHIP' },
-  { name: 'PIXEL RULER', href: '/tools/pixel-ruler/' },
-  { name: 'COMPARE SIZES', href: '/tools/compare-sizes/' },
-  { name: 'ASPECT RATIO', href: '/tools/aspect-ratio-calculator/' },
-  { name: 'DPI CALCULATOR', href: '/tools/dpi-calculator/' },
-  { name: 'PRINT BLEED', href: '/tools/print-bleed-calculator/' },
-  { name: 'KDP COVER', href: '/tools/kdp-cover-calculator/' },
+const photoSizes = [
+  {
+    name: '4X6 PHOTO PRINT',
+    href: '/',
+    badge: 'FLAGSHIP',
+    specs: '1800 × 1200 px • 3:2 Ratio',
+    desc: 'Standard snapshot & album prints'
+  },
+  {
+    name: '5X7 PHOTO PRINT',
+    href: '/photo-sizes/5x7/',
+    badge: 'POPULAR',
+    specs: '2100 × 1500 px • 7:5 Ratio',
+    desc: 'Desk frames, greeting cards & portraits'
+  },
+  {
+    name: '8X10 PHOTO PRINT',
+    href: '/photo-sizes/8x10/',
+    badge: 'WALL ART',
+    specs: '3000 × 2400 px • 5:4 Ratio',
+    desc: 'Wall displays, diplomas & formal portraits'
+  },
+  {
+    name: '2X2 PASSPORT SIZE',
+    href: '/photo-sizes/2x2-passport/',
+    badge: 'BIOMETRIC',
+    specs: '600 × 600 px • 1:1 Ratio (or 6-up on 4x6)',
+    desc: 'US & global passport / visa photos'
+  },
 ];
+
+const tools = [
+  {
+    name: 'PIXEL RULER',
+    href: '/tools/pixel-ruler/',
+    desc: 'Measure distances, boxes, and calibrate real units'
+  },
+  {
+    name: 'COMPARE SIZES',
+    href: '/tools/compare-sizes/',
+    desc: 'Side-by-side visual & area scale comparator'
+  },
+  {
+    name: 'ASPECT RATIO CALCULATOR',
+    href: '/tools/aspect-ratio-calculator/',
+    desc: 'Euclidean GCD reduction & dimensional ratio lock'
+  },
+  {
+    name: 'DPI / PPI CALCULATOR',
+    href: '/tools/dpi-calculator/',
+    desc: 'Tri-directional print resolution & sharpness solver'
+  },
+  {
+    name: 'PRINT BLEED CALCULATOR',
+    href: '/tools/print-bleed-calculator/',
+    desc: 'Trim boundaries, 0.125" bleed & prepress pixels'
+  },
+  {
+    name: 'KDP COVER CALCULATOR',
+    href: '/tools/kdp-cover-calculator/',
+    desc: 'Amazon KDP paperback & hardcover cover generator'
+  },
+];
+
+const isPhotoActive = activePath === '/' || activePath.startsWith('/photo-sizes');
+const isToolsActive = activePath.startsWith('/tools');
 ---
 
 <header class="sticky top-0 z-50 bg-[#000000]/95 backdrop-blur-md border-b border-[#202020] transition-colors">
@@ -33,28 +90,101 @@ const tools = [
       </div>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-1">
-      {tools.map((item) => {
-        const isActive = activePath === item.href || (item.href !== '/' && activePath.startsWith(item.href));
-        return (
-          <a
-            href={item.href}
-            class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${
-              isActive
-                ? 'text-[#FFC000] border-b-2 border-[#FFC000] bg-[#181818]'
-                : 'text-[#969696] hover:text-white hover:bg-[#181818]'
-            }`}
-          >
-            {item.name}
-            {item.badge && (
-              <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1 py-0.5 tracking-normal">
-                {item.badge}
-              </span>
-            )}
-          </a>
-        );
-      })}
+    <!-- Desktop Navigation: Two Clean Dropdowns -->
+    <nav class="hidden md:flex items-center gap-4">
+      
+      <!-- Dropdown 1: PHOTO SIZES -->
+      <div class="relative group" id="photo-sizes-dropdown-wrapper">
+        <button
+          type="button"
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+            isPhotoActive
+              ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
+              : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
+          }`}
+          aria-expanded="false"
+        >
+          <span>PHOTO SIZES</span>
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div class="absolute left-0 top-full mt-0 w-80 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+          <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1">
+            STANDARD PHOTO PRINT SIZES
+          </div>
+          {photoSizes.map((item) => {
+            const isCurrent = activePath === item.href;
+            return (
+              <a
+                href={item.href}
+                class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
+                  isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
+                }`}
+              >
+                <div class="flex items-center justify-between">
+                  <span class={`text-xs font-bold uppercase tracking-wider ${isCurrent ? 'text-[#FFC000]' : 'text-white'}`}>
+                    {item.name}
+                  </span>
+                  {item.badge && (
+                    <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 tracking-normal font-mono">
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+                <div class="text-[10px] font-mono text-[#29ABE2] mt-0.5">{item.specs}</div>
+                <div class="text-[10px] text-[#7D7D7D] mt-0.5 leading-tight">{item.desc}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Dropdown 2: TOOLS & CALCULATORS -->
+      <div class="relative group" id="tools-dropdown-wrapper">
+        <button
+          type="button"
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+            isToolsActive
+              ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
+              : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
+          }`}
+          aria-expanded="false"
+        >
+          <span>TOOLS & CALCULATORS</span>
+          <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div class="absolute left-0 top-full mt-0 w-84 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+          <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1">
+            PREPRESS & PRECISION INSTRUMENTS
+          </div>
+          {tools.map((item) => {
+            const isCurrent = activePath === item.href;
+            return (
+              <a
+                href={item.href}
+                class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
+                  isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
+                }`}
+              >
+                <div class="flex items-center justify-between">
+                  <span class={`text-xs font-bold uppercase tracking-wider ${isCurrent ? 'text-[#FFC000]' : 'text-white'}`}>
+                    {item.name}
+                  </span>
+                </div>
+                <div class="text-[10px] text-[#7D7D7D] mt-0.5 leading-tight">{item.desc}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
     </nav>
 
     <!-- Right Side CTA / Badge -->
@@ -84,16 +214,40 @@ const tools = [
     </button>
   </div>
 
-  <!-- Mobile Dropdown -->
-  <div id="mobile-menu" class="hidden md:hidden bg-[#000000] border-b border-[#202020] px-4 py-4 space-y-2">
-    {tools.map((item) => (
-      <a
-        href={item.href}
-        class="block px-3 py-2 text-xs font-bold tracking-wider uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818] border-l-2 border-transparent hover:border-[#FFC000]"
-      >
-        {item.name} {item.badge && `[${item.badge}]`}
-      </a>
-    ))}
+  <!-- Mobile Dropdown Accordion -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#000000] border-b border-[#202020] px-4 py-4 space-y-4">
+    <div>
+      <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
+        PHOTO SIZES
+      </div>
+      <div class="space-y-1">
+        {photoSizes.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center justify-between px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
+          >
+            <span>{item.name}</span>
+            <span class="text-[9px] font-mono text-[#7D7D7D]">{item.specs.split('•')[0]}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <div class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
+        TOOLS & CALCULATORS
+      </div>
+      <div class="space-y-1">
+        {tools.map((item) => (
+          <a
+            href={item.href}
+            class="block px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </header>
 

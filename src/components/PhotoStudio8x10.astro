@@ -1,0 +1,848 @@
+---
+// 8x10 Photo Size Studio Component
+---
+
+<div class="relative bg-[#000000] text-white">
+  <!-- Studio Header / Hero Banner -->
+  <div class="border-b border-[#202020] bg-gradient-to-b from-[#181818]/60 to-[#000000] py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="bg-[#FFC000] text-black text-[10px] font-black px-2 py-0.5 tracking-widest uppercase">
+              GALLERY GRADE
+            </span>
+            <span class="text-[#29ABE2] font-mono text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 bg-[#29ABE2] animate-pulse"></span>
+              300 DPI PREPRESS ENGINE
+            </span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-['Chakra_Petch',sans-serif]">
+            CONVERT IMAGE TO <span class="text-[#FFC000]">8X10 PHOTO SIZE</span>
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-[#969696] max-w-2xl">
+            Resize, crop, and frame any photo to exact 8x10 print dimensions (3000 &times; 2400 px at 300 DPI). The premier standard for wall frames, diplomas, and portrait gallery displays.
+          </p>
+        </div>
+
+        <!-- Quick Stats Pill -->
+        <div class="flex items-center gap-3 bg-[#181818] border border-[#202020] p-3 text-xs font-mono">
+          <div class="border-r border-[#313131] pr-3">
+            <span class="text-[#7D7D7D] block text-[10px]">PRINT SIZE</span>
+            <span class="text-white font-bold">8.0 &times; 10.0 IN</span>
+          </div>
+          <div class="border-r border-[#313131] pr-3">
+            <span class="text-[#7D7D7D] block text-[10px]">TARGET PIXELS</span>
+            <span class="text-[#FFC000] font-bold">3000 &times; 2400 PX</span>
+          </div>
+          <div>
+            <span class="text-[#7D7D7D] block text-[10px]">ASPECT RATIO</span>
+            <span class="text-white font-bold">5:4 (1.25:1)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Interactive Studio Interface -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Column: Controls & Configuration (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Step 1: Upload / Source Selection -->
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              1. SELECT PHOTO
+            </h2>
+            <span class="text-[10px] font-mono text-[#7D7D7D]">JPEG &bull; PNG &bull; WEBP</span>
+          </div>
+
+          <!-- Drag and drop zone -->
+          <div
+            id="drop-zone-8x10"
+            class="border-2 border-dashed border-[#313131] hover:border-[#FFC000] bg-[#000000] p-6 text-center cursor-pointer transition-colors group relative"
+          >
+            <input type="file" id="file-input-8x10" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+            <div class="space-y-2 pointer-events-none">
+              <div class="w-10 h-10 mx-auto text-[#7D7D7D] group-hover:text-[#FFC000] transition-colors flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="square" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+              </div>
+              <p class="text-xs font-bold text-white uppercase tracking-wider">
+                DROP IMAGE HERE OR <span class="text-[#FFC000]">BROWSE FILE</span>
+              </p>
+              <p class="text-[10px] text-[#7D7D7D]">Never uploaded to any server. Processed 100% locally.</p>
+            </div>
+          </div>
+
+          <!-- Sample Photo Quick-Loads -->
+          <div class="mt-4 pt-3 border-t border-[#202020]">
+            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">OR TRY SAMPLE IMAGES:</span>
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                id="sample-portrait-8x10"
+                class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
+              >
+                <span class="text-white block font-bold">Portrait (4:3)</span>
+                <span class="text-[9px] text-[#7D7D7D]">Phone Photo</span>
+              </button>
+              <button
+                type="button"
+                id="sample-landscape-8x10"
+                class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
+              >
+                <span class="text-white block font-bold">Landscape</span>
+                <span class="text-[9px] text-[#7D7D7D]">10x8 Wall Art</span>
+              </button>
+              <button
+                type="button"
+                id="sample-square-8x10"
+                class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
+              >
+                <span class="text-white block font-bold">Square (1:1)</span>
+                <span class="text-[9px] text-[#7D7D7D]">Instagram</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Framing & Layout Mode -->
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              2. FRAMING & FIT MODE
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-4" id="fit-mode-selector-8x10">
+            <button
+              type="button"
+              data-mode="fill-crop"
+              class="fit-mode-btn-8x10 bg-[#202020] border-2 border-[#FFC000] text-left p-3 transition-colors active"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">CROP TO FILL</span>
+                <span class="w-2 h-2 bg-[#FFC000]"></span>
+              </div>
+              <p class="text-[10px] text-[#969696] leading-tight">Fills whole 8x10. No white borders. Adjustable crop.</p>
+            </button>
+
+            <button
+              type="button"
+              data-mode="fit-contain"
+              class="fit-mode-btn-8x10 bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">FIT & BORDER</span>
+                <span class="w-2 h-2 bg-transparent"></span>
+              </div>
+              <p class="text-[10px] text-[#969696] leading-tight">No crop. Keeps full photo with letterbox border.</p>
+            </button>
+
+            <button
+              type="button"
+              data-mode="multi-2up"
+              class="fit-mode-btn-8x10 bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">2-UP (TWO 5X7)</span>
+                <span class="w-2 h-2 bg-transparent"></span>
+              </div>
+              <p class="text-[10px] text-[#969696] leading-tight">Prints two 5x7 photos on one 8x10 sheet.</p>
+            </button>
+
+            <button
+              type="button"
+              data-mode="multi-4up"
+              class="fit-mode-btn-8x10 bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">4-UP (FOUR 4X5)</span>
+                <span class="w-2 h-2 bg-transparent"></span>
+              </div>
+              <p class="text-[10px] text-[#969696] leading-tight">Prints four 4x5 snapshots on one 8x10 sheet.</p>
+            </button>
+          </div>
+
+          <!-- Border Color Sub-options -->
+          <div id="border-color-options-8x10" class="hidden border-t border-[#202020] pt-3">
+            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">LETTERBOX BORDER COLOR:</span>
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-2 cursor-pointer text-xs">
+                <input type="radio" name="border-color-8x10" value="#FFFFFF" checked class="accent-[#FFC000]" />
+                <span class="w-4 h-4 bg-white border border-[#494949] inline-block"></span>
+                <span>White Classic</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-xs">
+                <input type="radio" name="border-color-8x10" value="#000000" class="accent-[#FFC000]" />
+                <span class="w-4 h-4 bg-black border border-[#494949] inline-block"></span>
+                <span>Pitch Black</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-xs">
+                <input type="radio" name="border-color-8x10" value="#F5F5F5" class="accent-[#FFC000]" />
+                <span class="w-4 h-4 bg-[#F5F5F5] border border-[#494949] inline-block"></span>
+                <span>Off-White Matte</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Crop Slider Sub-options -->
+          <div id="crop-slider-options-8x10" class="border-t border-[#202020] pt-3">
+            <div class="flex justify-between text-[10px] font-mono text-[#7D7D7D] mb-1">
+              <span>CROP OFFSET POSITION</span>
+              <span id="crop-offset-val-8x10">50% (CENTER)</span>
+            </div>
+            <input
+              type="range"
+              id="crop-slider-8x10"
+              min="0"
+              max="100"
+              value="50"
+              class="w-full accent-[#FFC000] bg-[#202020] h-2"
+            />
+          </div>
+        </div>
+
+        <!-- Step 3: Resolution & Orientation -->
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              3. RESOLUTION & ORIENTATION
+            </h2>
+          </div>
+
+          <!-- Orientation Toggle -->
+          <div class="flex gap-2 mb-4">
+            <button
+              type="button"
+              id="orient-landscape-8x10"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
+            >
+              <span>HORIZONTAL (10&times;8")</span>
+            </button>
+            <button
+              type="button"
+              id="orient-portrait-8x10"
+              class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
+            >
+              <span>VERTICAL (8&times;10")</span>
+            </button>
+          </div>
+
+          <!-- DPI Presets -->
+          <div class="space-y-2">
+            <label class="flex items-center justify-between p-2.5 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000] transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="dpi-preset-8x10" value="300" checked class="accent-[#FFC000]" />
+                <div>
+                  <span class="text-xs font-bold text-white block">300 DPI STANDARD (RECOMMENDED)</span>
+                  <span class="text-[10px] text-[#7D7D7D]">3000 &times; 2400 px &bull; Frame & gallery prints</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#FFC000]">DEFAULT</span>
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000] transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="dpi-preset-8x10" value="300-bleed" class="accent-[#FFC000]" />
+                <div>
+                  <span class="text-xs font-bold text-white block">300 DPI + 0.125" BLEED MARGIN</span>
+                  <span class="text-[10px] text-[#7D7D7D]">3075 &times; 2475 px &bull; Full-bleed lab cut (8.25 &times; 10.25")</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#29ABE2]">PREPRESS</span>
+            </label>
+
+            <label class="flex items-center justify-between p-2.5 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000] transition-colors">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="dpi-preset-8x10" value="600" class="accent-[#FFC000]" />
+                <div>
+                  <span class="text-xs font-bold text-white block">600 DPI ULTRA HIGH DEFINITION</span>
+                  <span class="text-[10px] text-[#7D7D7D]">6000 &times; 4800 px &bull; Fine-art gallery giclée</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#969696]">PRO HD</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Live Preview Canvas Box -->
+        <div class="bg-[#181818] border border-[#202020] p-6 relative">
+          
+          <!-- Canvas Top Meta Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#202020]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 bg-[#FFC000] inline-block"></span>
+              <span class="text-xs font-bold text-white tracking-widest uppercase">8X10 PRINT PREVIEW CANVAS</span>
+            </div>
+            
+            <div id="sharpness-indicator-8x10" class="flex items-center gap-2 px-2.5 py-1 bg-[#000000] border border-[#313131] text-[11px] font-mono">
+              <span class="text-[#7D7D7D]">QUALITY:</span>
+              <span id="sharpness-status-8x10" class="text-[#29ABE2] font-bold">READY (DEMO)</span>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="relative w-full aspect-[5/4] bg-[#000000] border border-[#313131] overflow-hidden flex items-center justify-center group" id="canvas-wrapper-8x10">
+            <canvas id="export-canvas-8x10" class="hidden"></canvas>
+            <canvas id="preview-canvas-8x10" class="max-w-full max-h-full object-contain shadow-2xl cursor-grab"></canvas>
+
+            <div id="safe-guide-overlay-8x10" class="absolute inset-0 pointer-events-none border border-[#FFC000]/30 hidden">
+              <div class="w-full h-full border-4 border-dashed border-[#FFC000]/20 flex items-center justify-center">
+                <span class="text-[10px] font-mono text-[#FFC000]/60 uppercase tracking-widest bg-black/70 px-2 py-1">
+                  0.125" BLEED SAFE ZONE
+                </span>
+              </div>
+            </div>
+
+            <div id="canvas-loader-8x10" class="hidden absolute inset-0 bg-black/80 flex items-center justify-center">
+              <div class="text-center space-y-2">
+                <div class="w-8 h-8 border-2 border-[#FFC000] border-t-transparent animate-spin mx-auto"></div>
+                <span class="text-xs font-mono text-white uppercase tracking-wider block">PROCESSING LOCALLY...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Controls & Stats Strip -->
+          <div class="mt-4 pt-3 border-t border-[#202020] flex flex-wrap items-center justify-between text-xs font-mono gap-3">
+            <div class="flex items-center gap-4 text-[#969696]">
+              <div>
+                <span class="text-[#7D7D7D]">OUTPUT: </span>
+                <span id="meta-resolution-8x10" class="text-white font-bold">3000 &times; 2400 PX</span>
+              </div>
+              <div>
+                <span class="text-[#7D7D7D]">RATIO: </span>
+                <span class="text-white">5:4 (1.25:1)</span>
+              </div>
+              <div>
+                <span class="text-[#7D7D7D]">PRINT: </span>
+                <span id="meta-print-size-8x10" class="text-white">10 &times; 8 IN</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="toggle-safe-zone-8x10"
+              class="text-[11px] uppercase tracking-wider text-[#969696] hover:text-[#FFC000] transition-colors flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" stroke-width="2" />
+              </svg>
+              <span>TOGGLE SAFE GUIDES</span>
+            </button>
+          </div>
+
+          <!-- Export Buttons -->
+          <div class="mt-6 pt-5 border-t border-[#202020] space-y-4">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                id="btn-download-jpg-8x10"
+                class="flex-1 bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-6 transition-colors flex items-center justify-center gap-2 shadow-lg"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>DOWNLOAD 8X10 PRINT (JPG)</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-download-png-8x10"
+                class="bg-transparent hover:bg-[#1EAEDB] text-white hover:text-black font-bold uppercase text-xs tracking-wider py-4 px-5 border border-white/50 hover:border-transparent transition-all flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>LOSSLESS PNG</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between text-[11px] text-[#7D7D7D] font-mono">
+              <div class="flex items-center gap-2">
+                <span>JPEG QUALITY:</span>
+                <select id="jpeg-quality-8x10" class="bg-[#202020] border border-[#313131] text-white px-2 py-0.5 text-xs">
+                  <option value="1.0" selected>100% MAXIMUM (LAB SPEC)</option>
+                  <option value="0.95">95% HIGH (BALANCED FILE)</option>
+                  <option value="0.90">90% STANDARD</option>
+                </select>
+              </div>
+              <span class="text-[#29ABE2]">READY FOR 8X10 FRAMES & MATTED WALL PRINTS</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentImage = null;
+  let orientation = 'landscape'; // 'landscape' (10x8) or 'portrait' (8x10)
+  let fitMode = 'fill-crop';
+  let borderColor = '#FFFFFF';
+  let cropOffset = 0.5;
+  let targetDPI = 300;
+  let hasBleed = false;
+  let showSafeZone = false;
+  let isDragging = false;
+  let dragStartY = 0;
+  let dragStartX = 0;
+
+  const dropZone = document.getElementById('drop-zone-8x10');
+  const fileInput = document.getElementById('file-input-8x10');
+  const previewCanvas = document.getElementById('preview-canvas-8x10');
+  const exportCanvas = document.getElementById('export-canvas-8x10');
+  const canvasLoader = document.getElementById('canvas-loader-8x10');
+  const sharpnessStatus = document.getElementById('sharpness-status-8x10');
+  const metaResolution = document.getElementById('meta-resolution-8x10');
+  const metaPrintSize = document.getElementById('meta-print-size-8x10');
+  const cropSlider = document.getElementById('crop-slider-8x10');
+  const cropOffsetVal = document.getElementById('crop-offset-val-8x10');
+  const cropSliderOptions = document.getElementById('crop-slider-options-8x10');
+  const borderColorOptions = document.getElementById('border-color-options-8x10');
+  const safeGuideOverlay = document.getElementById('safe-guide-overlay-8x10');
+  const toggleSafeBtn = document.getElementById('toggle-safe-zone-8x10');
+  const canvasWrapper = document.getElementById('canvas-wrapper-8x10');
+
+  const fitModeBtns = document.querySelectorAll('.fit-mode-btn-8x10');
+  const orientLandscapeBtn = document.getElementById('orient-landscape-8x10');
+  const orientPortraitBtn = document.getElementById('orient-portrait-8x10');
+  const dpiRadios = document.querySelectorAll('input[name="dpi-preset-8x10"]');
+  const borderColorRadios = document.querySelectorAll('input[name="border-color-8x10"]');
+  const btnDownloadJpg = document.getElementById('btn-download-jpg-8x10');
+  const btnDownloadPng = document.getElementById('btn-download-png-8x10');
+  const jpegQualitySelect = document.getElementById('jpeg-quality-8x10');
+
+  const samplePortraitBtn = document.getElementById('sample-portrait-8x10');
+  const sampleLandscapeBtn = document.getElementById('sample-landscape-8x10');
+  const sampleSquareBtn = document.getElementById('sample-square-8x10');
+
+  function getDimensions() {
+    let w, h;
+    if (targetDPI === 600) {
+      w = orientation === 'landscape' ? 6000 : 4800;
+      h = orientation === 'landscape' ? 4800 : 6000;
+    } else {
+      if (hasBleed) {
+        w = orientation === 'landscape' ? 3075 : 2475;
+        h = orientation === 'landscape' ? 2475 : 3075;
+      } else {
+        w = orientation === 'landscape' ? 3000 : 2400;
+        h = orientation === 'landscape' ? 2400 : 3000;
+      }
+    }
+    return { width: w, height: h };
+  }
+
+  function createSampleImage(w, h, label, bgGradient) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    if (bgGradient === 'portrait') {
+      grad.addColorStop(0, '#151515');
+      grad.addColorStop(0.5, '#352500');
+      grad.addColorStop(1, '#FFC000');
+    } else if (bgGradient === 'landscape') {
+      grad.addColorStop(0, '#02151c');
+      grad.addColorStop(0.5, '#043542');
+      grad.addColorStop(1, '#29ABE2');
+    } else {
+      grad.addColorStop(0, '#151515');
+      grad.addColorStop(0.5, '#2e2e2e');
+      grad.addColorStop(1, '#7D7D7D');
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.8);
+    ctx.lineTo(w * 0.38, h * 0.35);
+    ctx.lineTo(w * 0.72, h * 0.35);
+    ctx.lineTo(w, h * 0.85);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2 - 50, Math.min(w, h) * 0.16, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#000000';
+    ctx.font = `bold ${Math.round(Math.min(w, h) * 0.05)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText('SUBJECT', w / 2, h / 2 - 45);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `bold ${Math.round(Math.min(w, h) * 0.07)}px sans-serif`;
+    ctx.fillText(label, w / 2, h / 2 + 90);
+
+    ctx.font = `${Math.round(Math.min(w, h) * 0.04)}px monospace`;
+    ctx.fillStyle = '#FFC000';
+    ctx.fillText(`${w} × ${h} px`, w / 2, h / 2 + 150);
+
+    const img = new Image();
+    img.onload = () => {
+      currentImage = img;
+      render();
+    };
+    img.src = canvas.toDataURL('image/jpeg', 0.95);
+  }
+
+  function render() {
+    if (!currentImage) return;
+
+    const { width: targetW, height: targetH } = getDimensions();
+
+    metaResolution.textContent = `${targetW} × ${targetH} PX`;
+    metaPrintSize.textContent = orientation === 'landscape' ? '10 × 8 IN' : '8 × 10 IN';
+    canvasWrapper.style.aspectRatio = `${targetW} / ${targetH}`;
+
+    const minDimUploaded = Math.min(currentImage.naturalWidth, currentImage.naturalHeight);
+    const minDimTarget = Math.min(targetW, targetH);
+    if (minDimUploaded >= minDimTarget) {
+      sharpnessStatus.textContent = 'EXCELLENT 300+ DPI';
+      sharpnessStatus.className = 'text-[#29ABE2] font-bold';
+    } else if (minDimUploaded >= minDimTarget * 0.7) {
+      sharpnessStatus.textContent = 'GOOD 200+ DPI';
+      sharpnessStatus.className = 'text-[#FFCE3E] font-bold';
+    } else {
+      sharpnessStatus.textContent = 'LOW RES (<150 DPI)';
+      sharpnessStatus.className = 'text-red-400 font-bold';
+    }
+
+    const previewScale = Math.min(900 / targetW, 600 / targetH, 1);
+    const pW = Math.round(targetW * previewScale);
+    const pH = Math.round(targetH * previewScale);
+    previewCanvas.width = pW;
+    previewCanvas.height = pH;
+
+    const pCtx = previewCanvas.getContext('2d');
+    drawToContext(pCtx, pW, pH);
+
+    exportCanvas.width = targetW;
+    exportCanvas.height = targetH;
+    const eCtx = exportCanvas.getContext('2d');
+    drawToContext(eCtx, targetW, targetH);
+  }
+
+  function drawToContext(ctx, canvasW, canvasH) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    const imgW = currentImage.naturalWidth;
+    const imgH = currentImage.naturalHeight;
+
+    if (fitMode === 'fill-crop') {
+      const scale = Math.max(canvasW / imgW, canvasH / imgH);
+      const scaledW = imgW * scale;
+      const scaledH = imgH * scale;
+
+      let offsetX = 0;
+      let offsetY = 0;
+
+      if (scaledW > canvasW) {
+        offsetX = -(scaledW - canvasW) * cropOffset;
+      } else if (scaledH > canvasH) {
+        offsetY = -(scaledH - canvasH) * cropOffset;
+      }
+
+      ctx.drawImage(currentImage, offsetX, offsetY, scaledW, scaledH);
+
+    } else if (fitMode === 'fit-contain') {
+      ctx.fillStyle = borderColor;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const scale = Math.min(canvasW / imgW, canvasH / imgH);
+      const scaledW = imgW * scale;
+      const scaledH = imgH * scale;
+      const offsetX = (canvasW - scaledW) / 2;
+      const offsetY = (canvasH - scaledH) / 2;
+
+      ctx.drawImage(currentImage, offsetX, offsetY, scaledW, scaledH);
+
+    } else if (fitMode === 'multi-2up') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const isLand = canvasW > canvasH;
+      const slotW = isLand ? canvasW / 2 : canvasW;
+      const slotH = isLand ? canvasH : canvasH / 2;
+
+      for (let i = 0; i < 2; i++) {
+        const xOffset = isLand ? i * slotW : 0;
+        const yOffset = isLand ? 0 : i * slotH;
+
+        const scale = Math.min((slotW - 24) / imgW, (slotH - 24) / imgH);
+        const sW = imgW * scale;
+        const sH = imgH * scale;
+        const px = xOffset + (slotW - sW) / 2;
+        const py = yOffset + (slotH - sH) / 2;
+
+        ctx.drawImage(currentImage, px, py, sW, sH);
+
+        ctx.strokeStyle = '#DDDDDD';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(px, py, sW, sH);
+      }
+
+      ctx.strokeStyle = '#AAAAAA';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      if (isLand) {
+        ctx.moveTo(canvasW / 2, 0);
+        ctx.lineTo(canvasW / 2, canvasH);
+      } else {
+        ctx.moveTo(0, canvasH / 2);
+        ctx.lineTo(canvasW, canvasH / 2);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+    } else if (fitMode === 'multi-4up') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvasW, canvasH);
+
+      const slotW = canvasW / 2;
+      const slotH = canvasH / 2;
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 2; c++) {
+          const xOffset = c * slotW;
+          const yOffset = r * slotH;
+
+          const scale = Math.min((slotW - 20) / imgW, (slotH - 20) / imgH);
+          const sW = imgW * scale;
+          const sH = imgH * scale;
+          const px = xOffset + (slotW - sW) / 2;
+          const py = yOffset + (slotH - sH) / 2;
+
+          ctx.drawImage(currentImage, px, py, sW, sH);
+
+          ctx.strokeStyle = '#E0E0E0';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px, py, sW, sH);
+        }
+      }
+
+      ctx.strokeStyle = '#AAAAAA';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(canvasW / 2, 0);
+      ctx.lineTo(canvasW / 2, canvasH);
+      ctx.moveTo(0, canvasH / 2);
+      ctx.lineTo(canvasW, canvasH / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  function handleFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    canvasLoader.classList.remove('hidden');
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        currentImage = img;
+        canvasLoader.classList.add('hidden');
+        render();
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) {
+      handleFile(e.target.files[0]);
+    }
+  });
+
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('border-[#FFC000]');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-[#FFC000]');
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-[#FFC000]');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  fitModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      fitModeBtns.forEach((b) => {
+        b.classList.remove('border-[#FFC000]', 'active');
+        b.classList.add('border-transparent');
+        const indicator = b.querySelector('.w-2.h-2');
+        if (indicator) indicator.className = 'w-2 h-2 bg-transparent';
+      });
+
+      btn.classList.remove('border-transparent');
+      btn.classList.add('border-[#FFC000]', 'active');
+      const indicator = btn.querySelector('.w-2.h-2');
+      if (indicator) indicator.className = 'w-2 h-2 bg-[#FFC000]';
+
+      fitMode = btn.getAttribute('data-mode');
+
+      if (fitMode === 'fit-contain') {
+        borderColorOptions.classList.remove('hidden');
+        cropSliderOptions.classList.add('hidden');
+      } else if (fitMode === 'fill-crop') {
+        borderColorOptions.classList.add('hidden');
+        cropSliderOptions.classList.remove('hidden');
+      } else {
+        borderColorOptions.classList.add('hidden');
+        cropSliderOptions.classList.add('hidden');
+      }
+
+      render();
+    });
+  });
+
+  cropSlider.addEventListener('input', (e) => {
+    cropOffset = e.target.value / 100;
+    cropOffsetVal.textContent = `${e.target.value}%`;
+    render();
+  });
+
+  borderColorRadios.forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      borderColor = e.target.value;
+      render();
+    });
+  });
+
+  orientLandscapeBtn.addEventListener('click', () => {
+    orientation = 'landscape';
+    orientLandscapeBtn.classList.add('border-[#FFC000]', 'text-white');
+    orientLandscapeBtn.classList.remove('border-transparent', 'text-[#969696]');
+    orientPortraitBtn.classList.remove('border-[#FFC000]', 'text-white');
+    orientPortraitBtn.classList.add('border-transparent', 'text-[#969696]');
+    render();
+  });
+
+  orientPortraitBtn.addEventListener('click', () => {
+    orientation = 'portrait';
+    orientPortraitBtn.classList.add('border-[#FFC000]', 'text-white');
+    orientPortraitBtn.classList.remove('border-transparent', 'text-[#969696]');
+    orientLandscapeBtn.classList.remove('border-[#FFC000]', 'text-white');
+    orientLandscapeBtn.classList.add('border-transparent', 'text-[#969696]');
+    render();
+  });
+
+  dpiRadios.forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === '600') {
+        targetDPI = 600;
+        hasBleed = false;
+      } else if (val === '300-bleed') {
+        targetDPI = 300;
+        hasBleed = true;
+      } else {
+        targetDPI = 300;
+        hasBleed = false;
+      }
+      render();
+    });
+  });
+
+  toggleSafeBtn.addEventListener('click', () => {
+    showSafeZone = !showSafeZone;
+    if (showSafeZone) {
+      safeGuideOverlay.classList.remove('hidden');
+      toggleSafeBtn.classList.add('text-[#FFC000]');
+    } else {
+      safeGuideOverlay.classList.add('hidden');
+      toggleSafeBtn.classList.remove('text-[#FFC000]');
+    }
+  });
+
+  previewCanvas.addEventListener('mousedown', (e) => {
+    if (fitMode !== 'fill-crop') return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    previewCanvas.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const deltaY = e.clientY - dragStartY;
+    const deltaX = e.clientX - dragStartX;
+
+    const delta = (deltaX - deltaY) * 0.003;
+    cropOffset = Math.max(0, Math.min(1, cropOffset + delta));
+    cropSlider.value = Math.round(cropOffset * 100);
+    cropOffsetVal.textContent = `${cropSlider.value}%`;
+
+    dragStartX = e.clientX;
+    dragStartY = e.clientY;
+    render();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isDragging) {
+      isDragging = false;
+      previewCanvas.style.cursor = 'grab';
+    }
+  });
+
+  btnDownloadJpg.addEventListener('click', () => {
+    if (!currentImage) return;
+    const quality = parseFloat(jpegQualitySelect.value) || 1.0;
+    const link = document.createElement('a');
+    link.download = `8x10-print-photo-${orientation}-${targetDPI}dpi.jpg`;
+    link.href = exportCanvas.toDataURL('image/jpeg', quality);
+    link.click();
+  });
+
+  btnDownloadPng.addEventListener('click', () => {
+    if (!currentImage) return;
+    const link = document.createElement('a');
+    link.download = `8x10-print-photo-${orientation}-${targetDPI}dpi.png`;
+    link.href = exportCanvas.toDataURL('image/png');
+    link.click();
+  });
+
+  samplePortraitBtn.addEventListener('click', () => {
+    createSampleImage(1200, 1600, 'PORTRAIT PHOTO', 'portrait');
+  });
+
+  sampleLandscapeBtn.addEventListener('click', () => {
+    createSampleImage(3000, 2400, '8X10 WALL ART', 'landscape');
+  });
+
+  sampleSquareBtn.addEventListener('click', () => {
+    createSampleImage(1600, 1600, '1:1 SQUARE', 'square');
+  });
+
+  createSampleImage(3000, 2400, '8X10 PHOTO PRINT', 'landscape');
+</script>

@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const photoCatalog = [
+  {
+    title: '4X6 PHOTO SIZE (FLAGSHIP)',
+    href: '/',
+    badge: 'FLAGSHIP',
+    dimensions: '4.0 × 6.0 in (101.6 × 152.4 mm)',
+    ratio: '3:2 (1.50 : 1)',
+    pixels: '1800 × 1200 px @ 300 DPI',
+    desc: 'The ubiquitous global standard for snapshot prints, family albums, and postcards. Supported by every pharmacy kiosk and lab.'
+  },
+  {
+    title: '5X7 PHOTO SIZE',
+    href: '/photo-sizes/5x7/',
+    badge: 'POPULAR',
+    dimensions: '5.0 × 7.0 in (127.0 × 177.8 mm)',
+    ratio: '7:5 (1.40 : 1)',
+    pixels: '2100 × 1500 px @ 300 DPI',
+    desc: 'The gold standard for desk picture frames, greeting cards, holiday cards, and wedding invitations. 45% larger than 4x6.'
+  },
+  {
+    title: '8X10 PHOTO SIZE',
+    href: '/photo-sizes/8x10/',
+    badge: 'WALL ART',
+    dimensions: '8.0 × 10.0 in (203.2 × 254.0 mm)',
+    ratio: '5:4 (1.25 : 1)',
+    pixels: '3000 × 2400 px @ 300 DPI',
+    desc: 'The classic large-format size for gallery displays, formal family portraits, and diplomas. Over 3.3× the surface area of 4x6.'
+  },
+  {
+    title: '2X2 PASSPORT SIZE',
+    href: '/photo-sizes/2x2-passport/',
+    badge: 'BIOMETRIC',
+    dimensions: '2.0 × 2.0 in (51.0 × 51.0 mm)',
+    ratio: '1:1 Square',
+    pixels: '600 × 600 px @ 300 DPI',
+    desc: 'Official biometric specifications for US passports, Green Cards, visas, and citizenship. Includes 6-up print sheet generator.'
+  },
+];
+---
+
+<Layout
+  title="Photo Sizes: Dimensions, Pixels & Aspect Ratios | PrecisionPrint"
+  description="Complete guide and resizing tools for standard photographic print sizes: 4x6, 5x7, 8x10, and 2x2 passport photos. 100% private in-browser."
+  activePath="/photo-sizes/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <!-- Header -->
+    <div class="mb-12">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">REFERENCE</span>
+        <span>/</span>
+        <span class="text-white">PHOTO SIZES</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        STANDARD <span class="text-[#FFC000]">PHOTO SIZES</span> CATALOG
+      </h1>
+      <p class="text-sm text-[#969696] mt-2 max-w-2xl">
+        Dimensional benchmarks, aspect ratios, and instant client-side photo resizing studios for all standard photographic print formats.
+      </p>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {photoCatalog.map((item) => (
+        <a
+          href={item.href}
+          class="bg-[#181818] border border-[#202020] hover:border-[#FFC000] p-6 transition-all group block relative"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-white group-hover:text-[#FFC000] uppercase tracking-wider transition-colors">
+              {item.title}
+            </h2>
+            <span class="text-[10px] font-mono bg-[#FFC000] text-black font-extrabold px-2 py-0.5">
+              {item.badge}
+            </span>
+          </div>
+
+          <div class="bg-[#202020] p-3 font-mono text-xs space-y-1 mb-4">
+            <div class="flex justify-between">
+              <span class="text-[#7D7D7D]">DIMENSIONS:</span>
+              <span class="text-white">{item.dimensions}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#7D7D7D]">ASPECT RATIO:</span>
+              <span class="text-[#FFC000] font-bold">{item.ratio}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#7D7D7D]">300 DPI PIXELS:</span>
+              <span class="text-[#29ABE2] font-bold">{item.pixels}</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-[#969696] leading-relaxed mb-4">
+            {item.desc}
+          </p>
+
+          <div class="pt-3 border-t border-[#202020] flex items-center justify-between text-xs font-mono text-[#FFC000] group-hover:text-white">
+            <span>LAUNCH RESIZE STUDIO</span>
+            <span>&rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
