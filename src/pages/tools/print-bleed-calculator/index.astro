@@ -1,0 +1,190 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Print Bleed Calculator: Trim, Bleed & Canvas Pixels | PrecisionPrint"
+  description="Add 0.125 inch bleed to 4x6, 5x7, or custom print sizes. Computes final physical dimensions, trim safe-zone, and canvas pixel requirements."
+  activePath="/tools/print-bleed-calculator/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">PRINT BLEED CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        PRINT BLEED <span class="text-[#FFC000]">CALCULATOR</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Calculate full prepress canvas size including trim borders, bleed allowance (standard 0.125"), and pixel dimensions at 300 DPI.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Inputs (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Trim Size Inputs -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              FINISHED TRIM SIZE (CUT SIZE)
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TRIM WIDTH (IN)</label>
+              <input type="number" step="0.1" id="trim-w" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TRIM HEIGHT (IN)</label>
+              <input type="number" step="0.1" id="trim-h" value="4.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div>
+            <span class="text-[10px] text-[#7D7D7D] uppercase block mb-1.5">POPULAR TRIM PRESETS:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-w="6.0" data-h="4.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">4x6 Photo Print</button>
+              <button type="button" data-w="7.0" data-h="5.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">5x7 Greeting Card</button>
+              <button type="button" data-w="10.0" data-h="8.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">8x10 Art Print</button>
+              <button type="button" data-w="3.5" data-h="2.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">Business Card</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bleed Allowance & DPI -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#29ABE2]"></span>
+            BLEED ALLOWANCE & RESOLUTION
+          </h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">BLEED PER SIDE (IN)</label>
+              <input type="number" step="0.025" id="bleed-side" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TARGET RESOLUTION (DPI)</label>
+              <input type="number" id="bleed-dpi" value="300" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+          </div>
+          <p class="text-[10px] text-[#7D7D7D]">Standard commercial bleed is 0.125 inches (1/8") on all four outer margins.</p>
+        </div>
+
+      </div>
+
+      <!-- Live Diagram & Calculated Prepress Specs (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Results Card -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <span class="text-white font-bold uppercase">FINAL CANVAS REQUIREMENTS</span>
+            <span class="text-[#FFC000]">FULL BLEED READY</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">OVERALL SIZE WITH BLEED</span>
+              <span id="out-overall-in" class="text-xl text-white font-bold">6.25 &times; 4.25 in</span>
+              <span id="out-overall-mm" class="text-[10px] text-[#7D7D7D] block mt-1">158.8 &times; 108.0 mm</span>
+            </div>
+
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">CANVAS PIXELS @ 300 DPI</span>
+              <span id="out-overall-px" class="text-xl text-[#FFC000] font-bold">1875 &times; 1275 px</span>
+              <span class="text-[10px] text-[#29ABE2] block mt-1">Photoshop / Canva canvas setup</span>
+            </div>
+          </div>
+
+          <!-- Prepress Diagram Visualization -->
+          <div class="bg-[#000000] border border-[#313131] p-6 flex items-center justify-center min-h-[220px]">
+            <div class="border-2 border-dashed border-[#FFC000] bg-[#FFC000]/10 p-6 relative flex flex-col items-center justify-center">
+              <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#FFC000] uppercase font-bold">
+                BLEED BOX: <span id="diag-bleed-text">6.25" &times; 4.25"</span>
+              </span>
+
+              <!-- Trim Box -->
+              <div class="border-2 border-[#29ABE2] bg-[#29ABE2]/15 p-6 relative flex flex-col items-center justify-center">
+                <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#29ABE2] uppercase font-bold">
+                  TRIM LINE (CUT HERE): <span id="diag-trim-text">6.00" &times; 4.00"</span>
+                </span>
+
+                <!-- Safe Area Box -->
+                <div class="border border-white/50 p-4 text-center">
+                  <span class="text-[10px] text-white block font-bold">SAFE CONTENT ZONE</span>
+                  <span class="text-[9px] text-[#969696] block">Keep critical text & heads inside this area</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const trimW = document.getElementById('trim-w');
+  const trimH = document.getElementById('trim-h');
+  const bleedSide = document.getElementById('bleed-side');
+  const bleedDpi = document.getElementById('bleed-dpi');
+
+  const outOverallIn = document.getElementById('out-overall-in');
+  const outOverallMm = document.getElementById('out-overall-mm');
+  const outOverallPx = document.getElementById('out-overall-px');
+  const diagBleedText = document.getElementById('diag-bleed-text');
+  const diagTrimText = document.getElementById('diag-trim-text');
+  const presets = document.querySelectorAll('.bleed-preset');
+
+  function update() {
+    const tw = parseFloat(trimW.value) || 0;
+    const th = parseFloat(trimH.value) || 0;
+    const b = parseFloat(bleedSide.value) || 0;
+    const dpi = parseFloat(bleedDpi.value) || 300;
+
+    const totalW = tw + (b * 2);
+    const totalH = th + (b * 2);
+
+    const pxW = Math.round(totalW * dpi);
+    const pxH = Math.round(totalH * dpi);
+
+    const mmW = (totalW * 25.4).toFixed(1);
+    const mmH = (totalH * 25.4).toFixed(1);
+
+    outOverallIn.textContent = `${totalW.toFixed(3)}" × ${totalH.toFixed(3)}"`;
+    outOverallMm.textContent = `${mmW} × ${mmH} mm`;
+    outOverallPx.textContent = `${pxW} × ${pxH} px`;
+
+    diagBleedText.textContent = `${totalW.toFixed(2)}" × ${totalH.toFixed(2)}"`;
+    diagTrimText.textContent = `${tw.toFixed(2)}" × ${th.toFixed(2)}"`;
+  }
+
+  trimW.addEventListener('input', update);
+  trimH.addEventListener('input', update);
+  bleedSide.addEventListener('input', update);
+  bleedDpi.addEventListener('input', update);
+
+  presets.forEach(p => {
+    p.addEventListener('click', () => {
+      trimW.value = p.getAttribute('data-w');
+      trimH.value = p.getAttribute('data-h');
+      update();
+    });
+  });
+
+  update();
+</script>

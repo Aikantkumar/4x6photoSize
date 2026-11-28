@@ -1,0 +1,358 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const defaultPresets = [
+  { id: 'photo-4x6', name: '4x6 in Photo Print', width: 4.0, height: 6.0, unit: 'in', category: 'Photo' },
+  { id: 'photo-5x7', name: '5x7 in Photo Print', width: 5.0, height: 7.0, unit: 'in', category: 'Photo' },
+  { id: 'photo-8x10', name: '8x10 in Photo Print', width: 8.0, height: 10.0, unit: 'in', category: 'Photo' },
+  { id: 'photo-wallet', name: '2x3 in Wallet Photo', width: 2.0, height: 3.0, unit: 'in', category: 'Photo' },
+  { id: 'paper-a4', name: 'A4 Document (ISO 216)', width: 8.27, height: 11.69, unit: 'in', category: 'Paper' },
+  { id: 'paper-us-letter', name: 'US Letter Document', width: 8.5, height: 11.0, unit: 'in', category: 'Paper' },
+  { id: 'screen-iphone', name: 'Smartphone Screen (6.1")', width: 2.8, height: 5.8, unit: 'in', category: 'Screen' },
+  { id: 'ad-instagram-post', name: 'Instagram Square (1080px)', width: 3.6, height: 3.6, unit: 'in', category: 'Digital' },
+];
+---
+
+<Layout
+  title="Compare Sizes: Side by Side Dimensions & Area Difference | PrecisionPrint"
+  description="Compare 4x6 photo prints against 5x7, 8x10, A4 paper, and phone screens. Visual overlay, square area delta, and aspect ratio comparison."
+  activePath="/tools/compare-sizes/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">COMPARE SIZES</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        COMPARE <span class="text-[#FFC000]">SIZES</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Proportionally compare two physical formats or digital canvases side by side. See area ratios, visual overlap, and dimensional differences.
+      </p>
+    </div>
+
+    <!-- Comparison Controller & Preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Selection Controls (4 cols) -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Item A Selection -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-[#FFC000] uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              ITEM A (PRIMARY)
+            </h2>
+            <button type="button" id="rotate-a" class="text-[10px] font-mono text-[#7D7D7D] hover:text-white">
+              ROTATE 90°
+            </button>
+          </div>
+
+          <div>
+            <label class="text-[10px] font-mono text-[#7D7D7D] block mb-1">SELECT PRESET</label>
+            <select id="preset-a" class="w-full bg-[#202020] border border-[#313131] text-white text-xs p-2.5">
+              {defaultPresets.map((p, idx) => (
+                <option value={idx} selected={p.id === 'photo-4x6'}>
+                  [{p.category}] {p.name} ({p.width}" &times; {p.height}")
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div>
+              <span class="text-[#7D7D7D] block text-[10px]">WIDTH (IN)</span>
+              <input type="number" step="0.1" id="width-a" class="w-full bg-[#202020] border border-[#313131] text-white p-2" value="4.0" />
+            </div>
+            <div>
+              <span class="text-[#7D7D7D] block text-[10px]">HEIGHT (IN)</span>
+              <input type="number" step="0.1" id="height-a" class="w-full bg-[#202020] border border-[#313131] text-white p-2" value="6.0" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Item B Selection -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-[#29ABE2] uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#29ABE2]"></span>
+              ITEM B (COMPARISON)
+            </h2>
+            <button type="button" id="rotate-b" class="text-[10px] font-mono text-[#7D7D7D] hover:text-white">
+              ROTATE 90°
+            </button>
+          </div>
+
+          <div>
+            <label class="text-[10px] font-mono text-[#7D7D7D] block mb-1">SELECT PRESET</label>
+            <select id="preset-b" class="w-full bg-[#202020] border border-[#313131] text-white text-xs p-2.5">
+              {defaultPresets.map((p, idx) => (
+                <option value={idx} selected={p.id === 'photo-5x7'}>
+                  [{p.category}] {p.name} ({p.width}" &times; {p.height}")
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+            <div>
+              <span class="text-[#7D7D7D] block text-[10px]">WIDTH (IN)</span>
+              <input type="number" step="0.1" id="width-b" class="w-full bg-[#202020] border border-[#313131] text-white p-2" value="5.0" />
+            </div>
+            <div>
+              <span class="text-[#7D7D7D] block text-[10px]">HEIGHT (IN)</span>
+              <input type="number" step="0.1" id="height-b" class="w-full bg-[#202020] border border-[#313131] text-white p-2" value="7.0" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Display Mode Toggle -->
+        <div class="bg-[#181818] border border-[#202020] p-4 flex gap-2">
+          <button
+            type="button"
+            id="view-side"
+            class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white transition-colors"
+          >
+            SIDE BY SIDE
+          </button>
+          <button
+            type="button"
+            id="view-overlay"
+            class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white transition-colors"
+          >
+            OVERLAY MODE
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Comparison Visualizer & Stats (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- Live Visual Stage -->
+        <div class="bg-[#181818] border border-[#202020] p-6">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-[#202020] text-xs font-mono">
+            <span class="text-white font-bold uppercase">PROPORTIONAL SCALE STAGE</span>
+            <span class="text-[#7D7D7D]">100% SCALE TO FIT</span>
+          </div>
+
+          <div
+            id="comparison-stage"
+            class="w-full h-[400px] bg-[#000000] border border-[#313131] flex items-center justify-center p-8 relative overflow-hidden"
+          >
+            <div id="render-container" class="relative flex items-center justify-center gap-8 w-full h-full">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparative Mathematical Matrix -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4 font-mono text-xs">
+          <h3 class="text-xs font-bold uppercase text-white tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#FFC000]"></span>
+            MATHEMATICAL COMPARISON MATRIX
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-[#202020] p-4 space-y-1">
+              <span class="text-[#7D7D7D] block text-[10px]">SURFACE AREA (ITEM A)</span>
+              <span id="stat-area-a" class="text-base text-[#FFC000] font-bold">24.0 sq in</span>
+              <span id="stat-px-a" class="text-[10px] text-[#7D7D7D] block">1800 &times; 1200 px @ 300 DPI</span>
+            </div>
+
+            <div class="bg-[#202020] p-4 space-y-1">
+              <span class="text-[#7D7D7D] block text-[10px]">SURFACE AREA (ITEM B)</span>
+              <span id="stat-area-b" class="text-base text-[#29ABE2] font-bold">35.0 sq in</span>
+              <span id="stat-px-b" class="text-[10px] text-[#7D7D7D] block">2100 &times; 1500 px @ 300 DPI</span>
+            </div>
+
+            <div class="bg-[#202020] p-4 space-y-1">
+              <span class="text-[#7D7D7D] block text-[10px]">AREA DIFFERENCE</span>
+              <span id="stat-diff" class="text-base text-white font-bold">+45.8%</span>
+              <span id="stat-multiplier" class="text-[10px] text-[#FFCE3E] block">B is 1.46x size of A</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-[#000000] border border-[#202020] text-[#969696] text-[11px] leading-relaxed">
+            <strong class="text-white">Verdict: </strong>
+            <span id="stat-verdict">Item B is 45.8% larger than Item A.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script define:vars={{ defaultPresets }}>
+  let a = { width: 4.0, height: 6.0, name: '4x6 in Photo' };
+  let b = { width: 5.0, height: 7.0, name: '5x7 in Photo' };
+  let isOverlay = false;
+
+  const presetA = document.getElementById('preset-a');
+  const presetB = document.getElementById('preset-b');
+  const widthA = document.getElementById('width-a');
+  const heightA = document.getElementById('height-a');
+  const widthB = document.getElementById('width-b');
+  const heightB = document.getElementById('height-b');
+  const rotateABtn = document.getElementById('rotate-a');
+  const rotateBBtn = document.getElementById('rotate-b');
+  const viewSideBtn = document.getElementById('view-side');
+  const viewOverlayBtn = document.getElementById('view-overlay');
+  const renderContainer = document.getElementById('render-container');
+
+  const statAreaA = document.getElementById('stat-area-a');
+  const statAreaB = document.getElementById('stat-area-b');
+  const statPxA = document.getElementById('stat-px-a');
+  const statPxB = document.getElementById('stat-px-b');
+  const statDiff = document.getElementById('stat-diff');
+  const statMultiplier = document.getElementById('stat-multiplier');
+  const statVerdict = document.getElementById('stat-verdict');
+
+  function update() {
+    const areaA = a.width * a.height;
+    const areaB = b.width * b.height;
+    const pxW_A = Math.round(a.width * 300);
+    const pxH_A = Math.round(a.height * 300);
+    const pxW_B = Math.round(b.width * 300);
+    const pxH_B = Math.round(b.height * 300);
+
+    statAreaA.textContent = `${areaA.toFixed(1)} sq in`;
+    statAreaB.textContent = `${areaB.toFixed(1)} sq in`;
+    statPxA.textContent = `${pxW_A} × ${pxH_A} px @ 300 DPI`;
+    statPxB.textContent = `${pxW_B} × ${pxH_B} px @ 300 DPI`;
+
+    const diffPct = ((areaB - areaA) / areaA) * 100;
+    const mult = (areaB / areaA).toFixed(2);
+
+    if (diffPct >= 0) {
+      statDiff.textContent = `+${diffPct.toFixed(1)}%`;
+      statDiff.className = 'text-base text-[#29ABE2] font-bold';
+      statMultiplier.textContent = `B is ${mult}x size of A`;
+      statVerdict.textContent = `Item B has ${Math.round(diffPct)}% more printable area than Item A.`;
+    } else {
+      statDiff.textContent = `${diffPct.toFixed(1)}%`;
+      statDiff.className = 'text-base text-red-400 font-bold';
+      statMultiplier.textContent = `B is ${(areaA / areaB).toFixed(2)}x smaller than A`;
+      statVerdict.textContent = `Item B is ${Math.abs(Math.round(diffPct))}% smaller in printable area than Item A.`;
+    }
+
+    // Render Box Graphics
+    renderContainer.innerHTML = '';
+
+    const maxDim = Math.max(a.width, a.height, b.width, b.height);
+    const stageH = 320;
+    const scale = stageH / maxDim;
+
+    const scaledW_A = a.width * scale * 0.7;
+    const scaledH_A = a.height * scale * 0.7;
+    const scaledW_B = b.width * scale * 0.7;
+    const scaledH_B = b.height * scale * 0.7;
+
+    if (!isOverlay) {
+      renderContainer.className = 'relative flex items-center justify-center gap-12 w-full h-full';
+
+      // Box A
+      const boxA = document.createElement('div');
+      boxA.className = 'border-2 border-[#FFC000] bg-[#FFC000]/10 flex flex-col items-center justify-center p-2 relative transition-all shadow-xl';
+      boxA.style.width = `${scaledW_A}px`;
+      boxA.style.height = `${scaledH_A}px`;
+      boxA.innerHTML = `
+        <span class="text-xs font-bold text-[#FFC000] font-mono text-center">${a.name}</span>
+        <span class="text-[10px] text-white font-mono">${a.width}" × ${a.height}"</span>
+      `;
+
+      // Box B
+      const boxB = document.createElement('div');
+      boxB.className = 'border-2 border-[#29ABE2] bg-[#29ABE2]/10 flex flex-col items-center justify-center p-2 relative transition-all shadow-xl';
+      boxB.style.width = `${scaledW_B}px`;
+      boxB.style.height = `${scaledH_B}px`;
+      boxB.innerHTML = `
+        <span class="text-xs font-bold text-[#29ABE2] font-mono text-center">${b.name}</span>
+        <span class="text-[10px] text-white font-mono">${b.width}" × ${b.height}"</span>
+      `;
+
+      renderContainer.appendChild(boxA);
+      renderContainer.appendChild(boxB);
+    } else {
+      renderContainer.className = 'relative flex items-center justify-center w-full h-full';
+
+      // Overlap box wrapper
+      const boxB = document.createElement('div');
+      boxB.className = 'border-2 border-[#29ABE2] bg-[#29ABE2]/20 absolute flex items-start justify-end p-2 transition-all';
+      boxB.style.width = `${scaledW_B}px`;
+      boxB.style.height = `${scaledH_B}px`;
+      boxB.innerHTML = `<span class="text-[10px] text-[#29ABE2] font-bold font-mono">ITEM B (${b.width}" × ${b.height}")</span>`;
+
+      const boxA = document.createElement('div');
+      boxA.className = 'border-2 border-[#FFC000] bg-[#FFC000]/30 absolute flex items-end justify-start p-2 transition-all';
+      boxA.style.width = `${scaledW_A}px`;
+      boxA.style.height = `${scaledH_A}px`;
+      boxA.innerHTML = `<span class="text-[10px] text-[#FFC000] font-bold font-mono">ITEM A (${a.width}" × ${a.height}")</span>`;
+
+      renderContainer.appendChild(boxB);
+      renderContainer.appendChild(boxA);
+    }
+  }
+
+  presetA.addEventListener('change', (e) => {
+    const p = defaultPresets[e.target.value];
+    a = { width: p.width, height: p.height, name: p.name };
+    widthA.value = p.width;
+    heightA.value = p.height;
+    update();
+  });
+
+  presetB.addEventListener('change', (e) => {
+    const p = defaultPresets[e.target.value];
+    b = { width: p.width, height: p.height, name: p.name };
+    widthB.value = p.width;
+    heightB.value = p.height;
+    update();
+  });
+
+  widthA.addEventListener('input', (e) => { a.width = parseFloat(e.target.value) || 1; update(); });
+  heightA.addEventListener('input', (e) => { a.height = parseFloat(e.target.value) || 1; update(); });
+  widthB.addEventListener('input', (e) => { b.width = parseFloat(e.target.value) || 1; update(); });
+  heightB.addEventListener('input', (e) => { b.height = parseFloat(e.target.value) || 1; update(); });
+
+  rotateABtn.addEventListener('click', () => {
+    const temp = a.width; a.width = a.height; a.height = temp;
+    widthA.value = a.width; heightA.value = a.height;
+    update();
+  });
+
+  rotateBBtn.addEventListener('click', () => {
+    const temp = b.width; b.width = b.height; b.height = temp;
+    widthB.value = b.width; heightB.value = b.height;
+    update();
+  });
+
+  viewSideBtn.addEventListener('click', () => {
+    isOverlay = false;
+    viewSideBtn.classList.add('border-[#FFC000]', 'text-white');
+    viewSideBtn.classList.remove('border-transparent', 'text-[#969696]');
+    viewOverlayBtn.classList.remove('border-[#FFC000]', 'text-white');
+    viewOverlayBtn.classList.add('border-transparent', 'text-[#969696]');
+    update();
+  });
+
+  viewOverlayBtn.addEventListener('click', () => {
+    isOverlay = true;
+    viewOverlayBtn.classList.add('border-[#FFC000]', 'text-white');
+    viewOverlayBtn.classList.remove('border-transparent', 'text-[#969696]');
+    viewSideBtn.classList.remove('border-[#FFC000]', 'text-white');
+    viewSideBtn.classList.add('border-transparent', 'text-[#969696]');
+    update();
+  });
+
+  // Init
+  update();
+</script>

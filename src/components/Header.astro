@@ -1,0 +1,108 @@
+---
+interface Props {
+  activePath?: string;
+}
+
+const { activePath = '/' } = Astro.props;
+
+const tools = [
+  { name: '4X6 PHOTO STUDIO', href: '/', badge: 'FLAGSHIP' },
+  { name: 'PIXEL RULER', href: '/tools/pixel-ruler/' },
+  { name: 'COMPARE SIZES', href: '/tools/compare-sizes/' },
+  { name: 'ASPECT RATIO', href: '/tools/aspect-ratio-calculator/' },
+  { name: 'DPI CALCULATOR', href: '/tools/dpi-calculator/' },
+  { name: 'PRINT BLEED', href: '/tools/print-bleed-calculator/' },
+  { name: 'KDP COVER', href: '/tools/kdp-cover-calculator/' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-[#000000]/95 backdrop-blur-md border-b border-[#202020] transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+    <!-- Brand / Logo -->
+    <a href="/" class="flex items-center gap-3 group">
+      <div class="w-8 h-8 bg-[#FFC000] text-black font-black flex items-center justify-center text-xs tracking-tighter group-hover:bg-[#FFCE3E] transition-colors">
+        4X6
+      </div>
+      <div class="flex flex-col">
+        <span class="font-extrabold tracking-widest text-base text-white uppercase group-hover:text-[#FFC000] transition-colors flex items-center gap-2">
+          PRECISION<span class="text-[#FFC000]">PRINT</span>
+        </span>
+        <span class="text-[9px] tracking-widest text-[#7D7D7D] uppercase font-mono">
+          CALCULATORS &bull; RESIZING &bull; CLIENT-SIDE
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-1">
+      {tools.map((item) => {
+        const isActive = activePath === item.href || (item.href !== '/' && activePath.startsWith(item.href));
+        return (
+          <a
+            href={item.href}
+            class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 ${
+              isActive
+                ? 'text-[#FFC000] border-b-2 border-[#FFC000] bg-[#181818]'
+                : 'text-[#969696] hover:text-white hover:bg-[#181818]'
+            }`}
+          >
+            {item.name}
+            {item.badge && (
+              <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1 py-0.5 tracking-normal">
+                {item.badge}
+              </span>
+            )}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Right Side CTA / Badge -->
+    <div class="hidden lg:flex items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase font-mono bg-[#181818] border border-[#202020] text-[#29ABE2]">
+        <span class="w-1.5 h-1.5 bg-[#29ABE2] animate-pulse"></span>
+        100% Client-Side
+      </span>
+      <a
+        href="/"
+        class="bg-[#FFC000] hover:bg-[#917300] text-black text-xs font-bold tracking-wider uppercase px-4 py-2 transition-colors inline-block"
+      >
+        Resize 4x6
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      class="md:hidden text-white p-2 border border-[#313131] hover:border-[#FFC000] transition-colors"
+      aria-label="Toggle Navigation"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#000000] border-b border-[#202020] px-4 py-4 space-y-2">
+    {tools.map((item) => (
+      <a
+        href={item.href}
+        class="block px-3 py-2 text-xs font-bold tracking-wider uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818] border-l-2 border-transparent hover:border-[#FFC000]"
+      >
+        {item.name} {item.badge && `[${item.badge}]`}
+      </a>
+    ))}
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+</script>

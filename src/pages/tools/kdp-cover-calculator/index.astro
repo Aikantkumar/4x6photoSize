@@ -1,0 +1,212 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Amazon KDP Cover Size Calculator | Paperback & Hardcover | PrecisionPrint"
+  description="Calculate full Amazon KDP book cover width, height, spine thickness, and pixel canvas based on trim size, page count, and paper stock."
+  activePath="/tools/kdp-cover-calculator/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">AMAZON KDP COVER CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        KDP COVER <span class="text-[#FFC000]">CALCULATOR</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Calculate precise wrap-around paperback and hardcover print cover dimensions for Amazon Kindle Direct Publishing (KDP).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Inputs (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#FFC000]"></span>
+            BOOK SPECIFICATIONS
+          </h2>
+
+          <div>
+            <label class="text-[#7D7D7D] block mb-1">BINDING FORMAT</label>
+            <select id="kdp-binding" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5">
+              <option value="paperback" selected>PAPERBACK</option>
+              <option value="hardcover">HARDCOVER (CASE LAMINATE)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-[#7D7D7D] block mb-1">TRIM SIZE (WIDTH &times; HEIGHT)</label>
+            <select id="kdp-trim" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5">
+              <option value="6x9" selected>6.0 &times; 9.0 in (Standard Novel / Nonfiction)</option>
+              <option value="5.5x8.5">5.5 &times; 8.5 in (Trade Paperback)</option>
+              <option value="5x8">5.0 &times; 8.0 in (Compact Novel)</option>
+              <option value="8.5x11">8.5 &times; 11.0 in (Workbook / Manual)</option>
+              <option value="8.5x8.5">8.5 &times; 8.5 in (Square Children's Book)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-[#7D7D7D] block mb-1">PAGE COUNT</label>
+            <input type="number" id="kdp-pages" value="200" min="24" max="828" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+          </div>
+
+          <div>
+            <label class="text-[#7D7D7D] block mb-1">PAPER STOCK TYPE</label>
+            <select id="kdp-paper" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5">
+              <option value="white" selected>WHITE PAPER (0.002252 in / page)</option>
+              <option value="cream">CREAM PAPER (0.0025 in / page)</option>
+              <option value="color">STANDARD COLOR (0.002252 in / page)</option>
+              <option value="premium">PREMIUM COLOR (0.002347 in / page)</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Results & Diagram (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <span class="text-white font-bold uppercase">KDP PRINT-READY COVER SPECS</span>
+            <span class="text-[#29ABE2]">300 DPI RESOLUTION</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="bg-[#202020] p-3">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase">SPINE THICKNESS</span>
+              <span id="res-spine" class="text-lg text-[#FFC000] font-bold">0.450 in</span>
+            </div>
+
+            <div class="bg-[#202020] p-3">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase">OVERALL WIDTH</span>
+              <span id="res-width" class="text-lg text-white font-bold">12.700 in</span>
+            </div>
+
+            <div class="bg-[#202020] p-3">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase">OVERALL HEIGHT</span>
+              <span id="res-height" class="text-lg text-white font-bold">9.250 in</span>
+            </div>
+          </div>
+
+          <!-- Pixel Dimensions Callout -->
+          <div class="bg-[#000000] border border-[#FFC000] p-4 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-[#7D7D7D] uppercase block">PHOTOSHOP / ILLUSTRATOR / CANVA CANVAS:</span>
+              <span id="res-pixels" class="text-lg text-[#FFC000] font-bold">3810 &times; 2775 PX</span>
+            </div>
+            <span class="text-[10px] font-mono text-[#29ABE2]">EXACT KDP SPEC</span>
+          </div>
+
+          <!-- Wrap Diagram -->
+          <div class="bg-[#000000] border border-[#313131] p-4">
+            <div class="flex items-stretch h-36 border border-[#494949]">
+              <!-- Back Cover -->
+              <div class="flex-1 bg-[#202020] border-r border-[#313131] flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-white font-bold text-[11px]">BACK COVER</span>
+                <span id="diag-back" class="text-[10px] text-[#7D7D7D]">6.0" &times; 9.0"</span>
+              </div>
+
+              <!-- Spine -->
+              <div id="diag-spine-box" class="w-12 bg-[#FFC000]/20 border-r border-[#313131] flex flex-col items-center justify-center p-1 text-center">
+                <span class="text-[#FFC000] font-bold text-[9px] rotate-90 whitespace-nowrap">SPINE</span>
+              </div>
+
+              <!-- Front Cover -->
+              <div class="flex-1 bg-[#202020] flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-white font-bold text-[11px]">FRONT COVER</span>
+                <span id="diag-front" class="text-[10px] text-[#7D7D7D]">6.0" &times; 9.0"</span>
+              </div>
+            </div>
+            <p class="text-[10px] text-[#7D7D7D] text-center mt-2">Includes standard 0.125" (1/8") outer perimeter bleed margin on all four sides.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const bindingSelect = document.getElementById('kdp-binding');
+  const trimSelect = document.getElementById('kdp-trim');
+  const pagesInput = document.getElementById('kdp-pages');
+  const paperSelect = document.getElementById('kdp-paper');
+
+  const resSpine = document.getElementById('res-spine');
+  const resWidth = document.getElementById('res-width');
+  const resHeight = document.getElementById('res-height');
+  const resPixels = document.getElementById('res-pixels');
+  const diagBack = document.getElementById('diag-back');
+  const diagFront = document.getElementById('diag-front');
+
+  const paperThickness = {
+    white: 0.002252,
+    cream: 0.0025,
+    color: 0.002252,
+    premium: 0.002347
+  };
+
+  const trimSizes = {
+    '6x9': { w: 6.0, h: 9.0 },
+    '5.5x8.5': { w: 5.5, h: 8.5 },
+    '5x8': { w: 5.0, h: 8.0 },
+    '8.5x11': { w: 8.5, h: 11.0 },
+    '8.5x8.5': { w: 8.5, h: 8.5 }
+  };
+
+  function compute() {
+    const isHardcover = bindingSelect.value === 'hardcover';
+    const trim = trimSizes[trimSelect.value];
+    const pages = parseInt(pagesInput.value) || 24;
+    const thicknessPer = paperThickness[paperSelect.value];
+
+    // Spine calculation
+    let spineIn = pages * thicknessPer;
+    if (isHardcover) {
+      spineIn += 0.06; // Board thickness allowance
+    }
+
+    const bleed = 0.125;
+    let totalW, totalH;
+
+    if (isHardcover) {
+      // Hardcover requires extra wrap allowance (0.563" wrap + 0.125" hinge)
+      totalW = (2 * trim.w) + spineIn + (2 * 0.563);
+      totalH = trim.h + (2 * 0.563);
+    } else {
+      // Paperback: Bleed + Back + Spine + Front + Bleed
+      totalW = (2 * trim.w) + spineIn + (2 * bleed);
+      totalH = trim.h + (2 * bleed);
+    }
+
+    const pxW = Math.round(totalW * 300);
+    const pxH = Math.round(totalH * 300);
+
+    resSpine.textContent = `${spineIn.toFixed(3)} in`;
+    resWidth.textContent = `${totalW.toFixed(3)} in`;
+    resHeight.textContent = `${totalH.toFixed(3)} in`;
+    resPixels.textContent = `${pxW} × ${pxH} PX`;
+
+    diagBack.textContent = `${trim.w}" × ${trim.h}"`;
+    diagFront.textContent = `${trim.w}" × ${trim.h}"`;
+  }
+
+  bindingSelect.addEventListener('change', compute);
+  trimSelect.addEventListener('change', compute);
+  pagesInput.addEventListener('input', compute);
+  paperSelect.addEventListener('change', compute);
+
+  compute();
+</script>

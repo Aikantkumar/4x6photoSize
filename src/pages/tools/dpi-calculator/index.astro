@@ -1,0 +1,281 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="DPI Calculator: Check Print Sharpness from Pixels & Inches | PrecisionPrint"
+  description="Calculate DPI/PPI from pixel dimensions and physical print size. Tri-directional solver with print sharpness rating meter."
+  activePath="/tools/dpi-calculator/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">DPI / PPI CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        DPI / PPI <span class="text-[#FFC000]">CALCULATOR</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Tri-directional print resolution solver. Determine whether your image has enough pixels for a sharp physical print at 300 DPI.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Calculator Controls (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              CALCULATOR MODE
+            </h2>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
+              <input type="radio" name="dpi-mode" value="find-dpi" checked class="accent-[#FFC000]" />
+              <div class="text-xs">
+                <span class="font-bold text-white block">FIND DPI / PPI</span>
+                <span class="text-[#7D7D7D] text-[10px]">Given Pixels and Physical Size (Check Quality)</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
+              <input type="radio" name="dpi-mode" value="find-pixels" class="accent-[#FFC000]" />
+              <div class="text-xs">
+                <span class="font-bold text-white block">FIND REQUIRED PIXELS</span>
+                <span class="text-[#7D7D7D] text-[10px]">Given Print Size and desired DPI (e.g. 300)</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
+              <input type="radio" name="dpi-mode" value="find-size" class="accent-[#FFC000]" />
+              <div class="text-xs">
+                <span class="font-bold text-white block">FIND MAX PRINT SIZE</span>
+                <span class="text-[#7D7D7D] text-[10px]">Given Pixel Dimensions and target DPI</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Input Fields -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#29ABE2]"></span>
+            PARAMETERS
+          </h2>
+
+          <div id="field-pixels">
+            <label class="text-[#7D7D7D] block mb-1">PIXEL WIDTH (PX)</label>
+            <input type="number" id="input-px" value="1800" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+          </div>
+
+          <div id="field-physical">
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-[#7D7D7D]">PHYSICAL WIDTH</label>
+              <select id="unit-select" class="bg-[#000000] border border-[#313131] text-white text-[10px] px-2 py-0.5">
+                <option value="in" selected>INCHES (IN)</option>
+                <option value="cm">CENTIMETERS (CM)</option>
+                <option value="mm">MILLIMETERS (MM)</option>
+              </select>
+            </div>
+            <input type="number" step="0.1" id="input-phys" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+          </div>
+
+          <div id="field-dpi" class="hidden">
+            <label class="text-[#7D7D7D] block mb-1">TARGET DPI / PPI</label>
+            <input type="number" id="input-dpi" value="300" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Calculation Result & Sharpness Meter (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Result Readout -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3 text-xs font-mono">
+            <span class="text-white font-bold uppercase">CALCULATED RESULT</span>
+            <span class="text-[#29ABE2]">DETERMINISTIC FORMULA</span>
+          </div>
+
+          <div class="text-center py-4 bg-[#202020] border border-[#313131]">
+            <span id="result-label" class="text-[11px] font-mono text-[#7D7D7D] uppercase block mb-1">CALCULATED RESOLUTION</span>
+            <span id="result-val" class="text-4xl sm:text-5xl font-black text-[#FFC000] font-mono block">300 DPI</span>
+            <span id="result-formula" class="text-xs font-mono text-[#969696] mt-2 block">Formula: 1800 px / 6.0 in = 300 DPI</span>
+          </div>
+
+          <!-- Quality Meter -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-[#7D7D7D]">PRINT QUALITY CLASS:</span>
+              <span id="quality-tag" class="text-[#29ABE2] font-bold">COMMERCIAL LAB QUALITY (300+ DPI)</span>
+            </div>
+
+            <!-- Progress Bar Bar -->
+            <div class="w-full h-3 bg-[#000000] border border-[#313131] relative">
+              <div id="quality-bar" class="h-full bg-[#29ABE2] transition-all" style="width: 100%;"></div>
+            </div>
+
+            <div class="flex justify-between text-[10px] font-mono text-[#555555]">
+              <span>72 DPI (SCREEN)</span>
+              <span>150 DPI (FAIR)</span>
+              <span>300 DPI (OPTIMAL)</span>
+              <span>600 DPI (FINE ART)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Table of Benchmark DPIs -->
+        <div class="bg-[#181818] border border-[#202020] p-5 font-mono text-xs">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">
+            STANDARD DPI BENCHMARKS
+          </h3>
+          <div class="divide-y divide-[#202020]">
+            <div class="py-2 flex justify-between">
+              <span class="text-[#FFC000] font-bold">300 DPI</span>
+              <span class="text-white">Gold Standard for 4x6, 5x7, 8x10 lab prints</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span class="text-[#29ABE2] font-bold">600 DPI</span>
+              <span class="text-[#969696]">Archival fine art museum prints, giclée</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span class="text-yellow-400 font-bold">150-200 DPI</span>
+              <span class="text-[#969696]">Magazines, trade paperbacks, home inkjets</span>
+            </div>
+            <div class="py-2 flex justify-between">
+              <span class="text-[#7D7D7D] font-bold">72-96 DPI</span>
+              <span class="text-[#7D7D7D]">Web & desktop monitors (unsuitable for print)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  let mode = 'find-dpi'; // 'find-dpi', 'find-pixels', 'find-size'
+  let unit = 'in';
+
+  const modeRadios = document.querySelectorAll('input[name="dpi-mode"]');
+  const inputPx = document.getElementById('input-px');
+  const inputPhys = document.getElementById('input-phys');
+  const inputDpi = document.getElementById('input-dpi');
+  const unitSelect = document.getElementById('unit-select');
+
+  const fieldPx = document.getElementById('field-pixels');
+  const fieldPhys = document.getElementById('field-physical');
+  const fieldDpi = document.getElementById('field-dpi');
+
+  const resultLabel = document.getElementById('result-label');
+  const resultVal = document.getElementById('result-val');
+  const resultFormula = document.getElementById('result-formula');
+  const qualityTag = document.getElementById('quality-tag');
+  const qualityBar = document.getElementById('quality-bar');
+
+  function toInches(val, u) {
+    if (u === 'cm') return val / 2.54;
+    if (u === 'mm') return val / 25.4;
+    return val;
+  }
+
+  function fromInches(valIn, u) {
+    if (u === 'cm') return (valIn * 2.54).toFixed(2);
+    if (u === 'mm') return (valIn * 25.4).toFixed(1);
+    return valIn.toFixed(2);
+  }
+
+  function solve() {
+    const px = parseFloat(inputPx.value) || 0;
+    const physRaw = parseFloat(inputPhys.value) || 0;
+    const physIn = toInches(physRaw, unit);
+    const dpi = parseFloat(inputDpi.value) || 300;
+
+    if (mode === 'find-dpi') {
+      if (physIn > 0) {
+        const computedDpi = Math.round(px / physIn);
+        resultLabel.textContent = 'CALCULATED DPI / PPI';
+        resultVal.textContent = `${computedDpi} DPI`;
+        resultFormula.textContent = `Formula: ${px} px / ${physIn.toFixed(2)} in = ${computedDpi} DPI`;
+
+        const pct = Math.min(100, Math.max(10, (computedDpi / 300) * 100));
+        qualityBar.style.width = `${pct}%`;
+
+        if (computedDpi >= 300) {
+          qualityTag.textContent = 'COMMERCIAL LAB QUALITY (300+ DPI)';
+          qualityTag.className = 'text-[#29ABE2] font-bold';
+          qualityBar.className = 'h-full bg-[#29ABE2]';
+        } else if (computedDpi >= 200) {
+          qualityTag.textContent = 'GOOD PRINT QUALITY (200-299 DPI)';
+          qualityTag.className = 'text-[#FFCE3E] font-bold';
+          qualityBar.className = 'h-full bg-[#FFCE3E]';
+        } else if (computedDpi >= 150) {
+          qualityTag.textContent = 'FAIR / MINIMUM PRINT QUALITY (150-199 DPI)';
+          qualityTag.className = 'text-yellow-500 font-bold';
+          qualityBar.className = 'h-full bg-yellow-500';
+        } else {
+          qualityTag.textContent = 'POOR RESOLUTION FOR PRINT (<150 DPI)';
+          qualityTag.className = 'text-red-400 font-bold';
+          qualityBar.className = 'h-full bg-red-500';
+        }
+      }
+    } else if (mode === 'find-pixels') {
+      const neededPx = Math.round(physIn * dpi);
+      resultLabel.textContent = 'REQUIRED PIXELS';
+      resultVal.textContent = `${neededPx} PX`;
+      resultFormula.textContent = `Formula: ${physIn.toFixed(2)} in × ${dpi} DPI = ${neededPx} px`;
+      qualityTag.textContent = `TARGET: ${dpi} DPI`;
+      qualityBar.style.width = '100%';
+    } else if (mode === 'find-size') {
+      const maxIn = px / dpi;
+      const displaySize = fromInches(maxIn, unit);
+      resultLabel.textContent = `MAXIMUM SHARP PRINT SIZE (${unit.toUpperCase()})`;
+      resultVal.textContent = `${displaySize} ${unit.toUpperCase()}`;
+      resultFormula.textContent = `Formula: ${px} px / ${dpi} DPI = ${displaySize} ${unit}`;
+      qualityTag.textContent = `GUARANTEED SHARP AT ${dpi} DPI`;
+      qualityBar.style.width = '100%';
+    }
+  }
+
+  modeRadios.forEach(r => {
+    r.addEventListener('change', (e) => {
+      mode = e.target.value;
+      if (mode === 'find-dpi') {
+        fieldPx.classList.remove('hidden');
+        fieldPhys.classList.remove('hidden');
+        fieldDpi.classList.add('hidden');
+      } else if (mode === 'find-pixels') {
+        fieldPx.classList.add('hidden');
+        fieldPhys.classList.remove('hidden');
+        fieldDpi.classList.remove('hidden');
+      } else if (mode === 'find-size') {
+        fieldPx.classList.remove('hidden');
+        fieldPhys.classList.add('hidden');
+        fieldDpi.classList.remove('hidden');
+      }
+      solve();
+    });
+  });
+
+  inputPx.addEventListener('input', solve);
+  inputPhys.addEventListener('input', solve);
+  inputDpi.addEventListener('input', solve);
+  unitSelect.addEventListener('change', (e) => {
+    unit = e.target.value;
+    solve();
+  });
+
+  solve();
+</script>

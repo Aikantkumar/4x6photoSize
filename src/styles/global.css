@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lambo-gold: #FFC000;
+  --color-lambo-gold-dark: #917300;
+  --color-lambo-gold-text: #FFCE3E;
+  --color-lambo-cyan: #29ABE2;
+  --color-lambo-link: #3860BE;
+  --color-lambo-teal: #1EAEDB;
+  --color-lambo-black: #000000;
+  --color-lambo-charcoal: #202020;
+  --color-lambo-iron: #181818;
+  --color-lambo-graphite: #494949;
+  --color-lambo-ash: #7D7D7D;
+  --color-lambo-steel: #969696;
+  --color-lambo-slate: #666666;
+  
+  --font-display: "Chakra Petch", "Oswald", "Impact", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Base resets in accordance with DESIGN.md */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sharp styling per DESIGN.md: Zero border radius across elements */
+* {
+  border-radius: 0px !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #202020;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC000;
+}
+
+/* Selection */
+::selection {
+  background-color: #FFC000;
+  color: #000000;
+}

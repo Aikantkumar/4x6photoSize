@@ -1,0 +1,285 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const standardRatios = [
+  { ratio: '3:2', decimal: '1.50', name: 'Standard 4x6 Photo Print, 35mm Film, DSLR Sensors' },
+  { ratio: '4:3', decimal: '1.33', name: 'Smartphone Default (iPhone/Android), Micro Four Thirds' },
+  { ratio: '16:9', decimal: '1.78', name: 'High-Definition Video, 1080p, 4K TV, YouTube' },
+  { ratio: '1:1', decimal: '1.00', name: 'Square, Instagram Post, Profile Avatars' },
+  { ratio: '5:4', decimal: '1.25', name: '8x10 in Photo Prints, Large Format Photography' },
+  { ratio: '7:5', decimal: '1.40', name: '5x7 in Photo Prints, Greeting Cards' },
+];
+---
+
+<Layout
+  title="Aspect Ratio Calculator: Reduce Width & Height to Simplest Ratio | PrecisionPrint"
+  description="Reduce any pixel width and height to its simplest aspect ratio. Scale dimensions with locked ratio, check 3:2, 4:3, 16:9, and decimal ratios."
+  activePath="/tools/aspect-ratio-calculator/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">ASPECT RATIO CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        ASPECT RATIO <span class="text-[#FFC000]">CALCULATOR</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Calculate reduced integer aspect ratios, decimal proportions, and resize dimensions with precision ratio lock.
+      </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Calculator Inputs & Ratio Solver (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Dimensional Inputs -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              INPUT DIMENSIONS (PIXELS OR UNITS)
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">WIDTH (W)</label>
+              <input
+                type="number"
+                id="calc-w"
+                value="1800"
+                min="1"
+                class="w-full bg-[#202020] border border-[#313131] focus:border-[#FFC000] text-white p-2.5 font-bold"
+              />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">HEIGHT (H)</label>
+              <input
+                type="number"
+                id="calc-h"
+                value="1200"
+                min="1"
+                class="w-full bg-[#202020] border border-[#313131] focus:border-[#FFC000] text-white p-2.5 font-bold"
+              />
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div>
+            <span class="text-[10px] font-mono text-[#7D7D7D] uppercase block mb-1.5">SAMPLE RESOLUTIONS:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-w="1800" data-h="1200" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">4x6 (1800x1200)</button>
+              <button type="button" data-w="1920" data-h="1080" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">1080p (1920x1080)</button>
+              <button type="button" data-w="3840" data-h="2160" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">4K (3840x2160)</button>
+              <button type="button" data-w="4032" data-h="3024" class="res-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] font-mono text-white">iPhone 4:3 (4032x3024)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ratio Lock Resizer -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#29ABE2]"></span>
+              RATIO LOCK RESIZE CONVERTER
+            </h2>
+            <span class="text-[10px] font-mono text-[#29ABE2]">LOCKED</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TARGET NEW WIDTH</label>
+              <input
+                type="number"
+                id="target-w"
+                placeholder="Enter W..."
+                class="w-full bg-[#202020] border border-[#313131] focus:border-[#29ABE2] text-white p-2.5 font-bold"
+              />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">CALCULATED HEIGHT</label>
+              <input
+                type="number"
+                id="target-h"
+                placeholder="Enter H..."
+                class="w-full bg-[#202020] border border-[#313131] focus:border-[#29ABE2] text-white p-2.5 font-bold"
+              />
+            </div>
+          </div>
+          <p class="text-[10px] text-[#7D7D7D]">Changing either value automatically calculates the counterpart while preserving exact ratio.</p>
+        </div>
+
+      </div>
+
+      <!-- Live Ratio Output & Geometric Preview (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Output Readout Card -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3 text-xs font-mono">
+            <span class="text-white font-bold uppercase">REDUCED RATIO COMPUTATION</span>
+            <span class="text-[#FFC000]">EUCLIDEAN GCD ALGORITHM</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-center">
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">REDUCED RATIO</span>
+              <span id="output-ratio" class="text-2xl text-[#FFC000] font-black">3:2</span>
+            </div>
+
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">DECIMAL RATIO</span>
+              <span id="output-decimal" class="text-2xl text-[#29ABE2] font-black">1.50</span>
+            </div>
+
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">GCD DIVISOR</span>
+              <span id="output-gcd" class="text-2xl text-white font-black">600</span>
+            </div>
+          </div>
+
+          <!-- Geometric Shape Preview -->
+          <div class="w-full h-48 bg-[#000000] border border-[#313131] flex items-center justify-center p-4">
+            <div
+              id="ratio-preview-box"
+              class="border-2 border-[#FFC000] bg-[#FFC000]/15 flex items-center justify-center transition-all shadow-xl"
+              style="width: 240px; height: 160px;"
+            >
+              <span id="ratio-box-label" class="text-xs font-bold text-white font-mono">3:2 (4x6)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Standard Catalog Reference -->
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">
+            STANDARD INDUSTRY ASPECT RATIOS
+          </h3>
+          <div class="divide-y divide-[#202020] text-xs">
+            {standardRatios.map((item) => (
+              <div class="py-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-bold text-[#FFC000]">{item.ratio}</span>
+                  <span class="text-[#7D7D7D] font-mono text-[10px]">({item.decimal})</span>
+                  <span class="text-[#969696]">{item.name}</span>
+                </div>
+                <button
+                  type="button"
+                  data-ratio={item.ratio}
+                  class="apply-ratio-btn text-[10px] font-mono text-[#29ABE2] hover:text-[#FFC000] uppercase"
+                >
+                  USE RATIO
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  function getGcd(a, b) {
+    return b === 0 ? a : getGcd(b, a % b);
+  }
+
+  const calcW = document.getElementById('calc-w');
+  const calcH = document.getElementById('calc-h');
+  const targetW = document.getElementById('target-w');
+  const targetH = document.getElementById('target-h');
+  const outputRatio = document.getElementById('output-ratio');
+  const outputDecimal = document.getElementById('output-decimal');
+  const outputGcd = document.getElementById('output-gcd');
+  const ratioBox = document.getElementById('ratio-preview-box');
+  const ratioBoxLabel = document.getElementById('ratio-box-label');
+  const resPresets = document.querySelectorAll('.res-preset');
+  const applyRatioBtns = document.querySelectorAll('.apply-ratio-btn');
+
+  function calculate() {
+    const w = parseInt(calcW.value) || 1;
+    const h = parseInt(calcH.value) || 1;
+
+    const divisor = getGcd(w, h);
+    const rw = w / divisor;
+    const rh = h / divisor;
+    const dec = (w / h).toFixed(2);
+
+    outputRatio.textContent = `${rw}:${rh}`;
+    outputDecimal.textContent = dec;
+    outputGcd.textContent = divisor;
+    ratioBoxLabel.textContent = `${rw}:${rh} (${w}×${h})`;
+
+    // Scale visual box
+    const maxBox = 160;
+    if (w >= h) {
+      ratioBox.style.width = `${Math.round(maxBox * (w / h))}px`;
+      ratioBox.style.height = `${maxBox}px`;
+    } else {
+      ratioBox.style.width = `${maxBox}px`;
+      ratioBox.style.height = `${Math.round(maxBox * (h / w))}px`;
+    }
+
+    // Also update target boxes if empty
+    if (!targetW.value && !targetH.value) {
+      targetW.value = w;
+      targetH.value = h;
+    }
+  }
+
+  calcW.addEventListener('input', calculate);
+  calcH.addEventListener('input', calculate);
+
+  // Target W -> calculates target H
+  targetW.addEventListener('input', (e) => {
+    const w = parseInt(calcW.value) || 1;
+    const h = parseInt(calcH.value) || 1;
+    const tw = parseFloat(e.target.value);
+    if (tw) {
+      targetH.value = Math.round(tw * (h / w));
+    }
+  });
+
+  // Target H -> calculates target W
+  targetH.addEventListener('input', (e) => {
+    const w = parseInt(calcW.value) || 1;
+    const h = parseInt(calcH.value) || 1;
+    const th = parseFloat(e.target.value);
+    if (th) {
+      targetW.value = Math.round(th * (w / h));
+    }
+  });
+
+  resPresets.forEach(b => {
+    b.addEventListener('click', () => {
+      calcW.value = b.getAttribute('data-w');
+      calcH.value = b.getAttribute('data-h');
+      targetW.value = '';
+      targetH.value = '';
+      calculate();
+    });
+  });
+
+  applyRatioBtns.forEach(b => {
+    b.addEventListener('click', () => {
+      const parts = b.getAttribute('data-ratio').split(':');
+      calcW.value = parts[0] * 600;
+      calcH.value = parts[1] * 600;
+      targetW.value = '';
+      targetH.value = '';
+      calculate();
+    });
+  });
+
+  calculate();
+</script>
