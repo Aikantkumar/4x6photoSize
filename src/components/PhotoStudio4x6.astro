@@ -46,7 +46,7 @@
 
   <!-- Main Interactive Studio Interface -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8" data-studio-shell>
+    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8 studio-pinned" data-studio-shell>
       
       <!-- Left Column: Controls & Configuration (5 Cols) -->
       <div class="studio-col studio-left lg:col-span-5 space-y-6">
@@ -277,12 +277,13 @@
       </div>
 
       <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
-      <div class="studio-col studio-right lg:col-span-7 space-y-6">
+      <div class="studio-col studio-right lg:col-span-7">
         
         <!-- Live Preview Canvas Box -->
-        <div class="bg-[#181818] border border-[#202020] p-6 relative">
+        <div class="bg-[#181818] border border-[#202020] p-6 relative flex flex-col h-full min-h-0 studio-preview-card">
+          <div class="flex-1 min-h-0 overflow-y-auto">
 
-          <!-- Full Screen toggle (top of the print preview canvas) -->
+            <!-- Full Screen toggle (top of the print preview canvas) -->
           <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
             <button
               type="button"
@@ -337,6 +338,11 @@
               </div>
             </div>
           </div>
+
+        </div>
+
+        <!-- Pinned export footer (always visible) -->
+        <div class="flex-none border-t border-[#202020] bg-[#181818] sticky bottom-0 z-10 lg:static">
 
           <!-- Canvas Controls & Stats Strip -->
           <div class="mt-4 pt-3 border-t border-[#202020] flex flex-wrap items-center justify-between text-xs font-mono gap-3">
@@ -411,33 +417,8 @@
             </div>
 
           </div>
-
         </div>
 
-        <!-- Prepress Checklist Card -->
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 bg-[#FFC000]"></span>
-            PREPRESS PRINT CHECKLIST FOR 4X6
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#969696]">
-            <div class="flex items-start gap-2 bg-[#202020] p-2.5">
-              <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>No Head Truncation:</strong> 2:3 frame prevents the auto-crop that cuts heads when printing 4:3 phone photos.</span>
-            </div>
-            <div class="flex items-start gap-2 bg-[#202020] p-2.5">
-              <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>Full 300 DPI Sharpness:</strong> Guaranteed 1200x1800 resolution without kiosk resampling artifacts.</span>
-            </div>
-            <div class="flex items-start gap-2 bg-[#202020] p-2.5">
-              <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>Zero Server Storage:</strong> Your private family photos never touch third-party servers.</span>
-            </div>
-            <div class="flex items-start gap-2 bg-[#202020] p-2.5">
-              <span class="text-[#FFC000] font-bold">&check;</span>
-              <span><strong>Universal Kiosk Compatibility:</strong> Formatted for SD cards, USB sticks, and pharmacy kiosks.</span>
-            </div>
-          </div>
         </div>
 
       </div>

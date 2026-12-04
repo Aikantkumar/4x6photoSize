@@ -46,7 +46,7 @@
 
   <!-- Main Interactive Studio Interface -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8" data-studio-shell>
+    <div class="studio-shell grid grid-cols-1 lg:grid-cols-12 gap-8 studio-pinned" data-studio-shell>
       
       <!-- Left Column: Controls & Configuration (5 Cols) -->
       <div class="studio-col studio-left lg:col-span-5 space-y-6">
@@ -277,12 +277,13 @@
       </div>
 
       <!-- Right Column: Live Interactive Canvas & Download Studio (7 Cols) -->
-      <div class="studio-col studio-right lg:col-span-7 space-y-6">
+      <div class="studio-col studio-right lg:col-span-7">
         
         <!-- Live Preview Canvas Box -->
-        <div class="bg-[#181818] border border-[#202020] p-6 relative">
+        <div class="bg-[#181818] border border-[#202020] p-6 relative flex flex-col h-full min-h-0">
+          <div class="flex-1 min-h-0 overflow-y-auto">
 
-          <!-- Full Screen toggle (top of the print preview canvas) -->
+            <!-- Full Screen toggle (top of the print preview canvas) -->
           <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
             <button
               type="button"
@@ -331,6 +332,10 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Pinned export footer (always visible) -->
+        <div class="flex-none bg-[#181818] border-t border-[#202020] sticky bottom-0 z-10 lg:static">
 
           <!-- Canvas Controls & Stats Strip -->
           <div class="mt-4 pt-3 border-t border-[#202020] flex flex-wrap items-center justify-between text-xs font-mono gap-3">
@@ -399,6 +404,7 @@
               <span class="text-[#29ABE2]">READY FOR 5X7 FRAMES & GREETING CARDS</span>
             </div>
           </div>
+        </div>
 
         </div>
 
