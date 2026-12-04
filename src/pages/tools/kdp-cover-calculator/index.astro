@@ -3,9 +3,22 @@ import Layout from '../../../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Amazon KDP Cover Size Calculator | Paperback & Hardcover | PrecisionPrint"
-  description="Calculate full Amazon KDP book cover width, height, spine thickness, and pixel canvas based on trim size, page count, and paper stock."
+  title="Amazon KDP Cover Calculator — Paperback & Hardcover Cover Dimensions | PrecisionPrint"
+  description="Free Amazon KDP cover calculator. Compute exact paperback and hardcover wrap-around cover width, height, spine thickness, and 300 DPI pixel canvas from trim size, page count, and paper stock. Self-publish KDP covers correctly the first time."
   activePath="/tools/kdp-cover-calculator/"
+  ogTitle="Amazon KDP Cover Calculator — Paperback & Hardcover Cover Dimensions | PrecisionPrint"
+  ogDescription="Calculate full Amazon KDP cover dimensions for paperback and hardcover books. Get spine thickness, bleed, wrap allowance, and exact pixel canvas at 300 DPI. Free, private, in-browser KDP cover calculator."
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/tools/kdp-cover-calculator/"
+  ogSiteName="PrecisionPrint"
+  ogLocale="en_US"
+  twitterCard="summary_large_image"
+  twitterTitle="Amazon KDP Cover Calculator — Paperback & Hardcover Cover Dimensions | PrecisionPrint"
+  twitterDescription="Calculate full Amazon KDP cover dimensions for paperback and hardcover books. Get spine thickness, bleed, wrap allowance, and exact pixel canvas at 300 DPI. Free, private, in-browser KDP cover calculator."
+  twitterImage="/favicon.svg"
+  canonical="/tools/kdp-cover-calculator/"
+  robots="index, follow"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Header -->
@@ -136,6 +149,285 @@ import Layout from '../../../layouts/Layout.astro';
 
     </div>
   </div>
+
+  <!-- SEO Content: KDP Cover Calculator Guide -->
+  <section id="kdp-cover-calculator-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
+    <div class="mb-12">
+      <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
+        KDP COVER RESOURCE
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
+        EVERYTHING YOU NEED TO KNOW ABOUT <span class="text-[#FFC000]">KDP COVER CALCULATOR</span>
+      </h2>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4">
+        A <strong>KDP cover calculator</strong> is an essential tool for self-publishers using Amazon Kindle Direct Publishing. Getting your Amazon KDP cover dimensions right is the difference between a professional-looking book and one that gets rejected for bleed errors, spine misalignment, or incorrect wrap measurements. Our free online KDP cover calculator computes the exact wrap-around paperback and hardcover cover width, height, spine thickness, and 300 DPI pixel canvas from your trim size, page count, and paper stock.
+      </p>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl">
+        Amazon KDP has strict print-ready cover specifications. Unlike a simple front-only file, a KDP cover must include the back cover, spine, and front cover in a single wrap-around image, plus a 0.125 inch bleed on all four outer sides. Hardcovers additionally require a wrap allowance and hinge margin. Manually calculating these values is error-prone, which is why a dedicated <strong>KDP cover</strong> calculator removes the guesswork and ensures your file passes KDP's automated print checks on the first upload.
+      </p>
+    </div>
+
+    <!-- What is a KDP cover -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          WHAT IS A <span class="text-[#FFC000]">KDP COVER</span>?
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          A <strong>KDP cover</strong> is the full printable wrap for a paperback or hardcover book published through Amazon Kindle Direct Publishing. It consists of three panels printed on one continuous sheet: the back cover on the left, the spine in the middle, and the front cover on the right. The spine width depends directly on your page count and paper stock thickness, so every book has a unique cover width even when the trim size stays the same.
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-6">
+          KDP requires the cover to be submitted as a single PDF or image file at 300 DPI resolution. The outer perimeter needs 0.125 inches of bleed so that trimming does not leave unprinted white edges. Our <strong>KDP cover calculator</strong> handles all of this automatically, outputting the exact overall width, overall height, spine thickness, and pixel canvas you need for Photoshop, Illustrator, or Canva.
+        </p>
+        <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Back Cover Panel</span>
+            <span class="text-[#FFC000] font-bold">Equals trim width</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Spine Panel</span>
+            <span class="text-[#29ABE2] font-bold">Pages × paper thickness</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Front Cover Panel</span>
+            <span class="text-[#FFC000] font-bold">Equals trim width</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7D7D7D]">Outer Bleed</span>
+            <span class="text-[#29ABE2] font-bold">0.125 in per side</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paperback vs Hardcover -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          PAPERBACK VS <span class="text-[#FFC000]">HARDCOVER</span> KDP COVER
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          Amazon KDP supports both paperback and hardcover (case laminate) bindings, but their cover calculations differ. Paperback covers use a simpler wrap: back cover + spine + front cover, plus 0.125 inch bleed on all outer sides. Hardcover covers must wrap around rigid boards, so they require additional wrap allowance (approximately 0.563 inch on each side) and a hinge margin, making the overall width and height larger than a paperback of the same trim size.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+              <tr>
+                <th class="p-3">SPEC</th>
+                <th class="p-3 text-[#FFC000]">PAPERBACK</th>
+                <th class="p-3 text-[#29ABE2]">HARDCOVER</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#202020]">
+              <tr class="bg-[#FFC000]/10">
+                <td class="p-3 text-white font-bold">Wrap allowance</td>
+                <td class="p-3">0.125 in bleed only</td>
+                <td class="p-3">~0.563 in wrap + 0.125 in hinge</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-white font-bold">Spine calculation</td>
+                <td class="p-3">Pages × thickness</td>
+                <td class="p-3">Pages × thickness + boards</td>
+              </tr>
+              <tr class="bg-[#FFC000]/10">
+                <td class="p-3 text-white font-bold">Overall width</td>
+                <td class="p-3">Back + spine + front + bleed</td>
+                <td class="p-3">Back + spine + front + wrap</td>
+              </tr>
+              <tr>
+                <td class="p-3 text-white font-bold">Resolution</td>
+                <td class="p-3 text-[#FFC000] font-bold">300 DPI</td>
+                <td class="p-3 text-[#29ABE2] font-bold">300 DPI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to use -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        HOW TO USE THE <span class="text-[#FFC000]">KDP COVER CALCULATOR</span>
+      </h3>
+      <p class="text-[#969696] text-sm leading-relaxed mb-6">
+        Our <strong>KDP cover calculator</strong> runs entirely in your browser. No files are uploaded, so your book cover specifications stay private. Follow these steps to generate your print-ready KDP cover dimensions:
+      </p>
+      <ol class="list-decimal list-inside space-y-4 text-[#969696] text-sm leading-relaxed max-w-3xl">
+        <li>
+          <span class="text-white font-bold">Select binding format.</span> Choose Paperback for standard KDP paperbacks or Hardcover (Case Laminate) for hardcover editions.
+        </li>
+        <li>
+          <span class="text-white font-bold">Choose trim size.</span> Pick your book's finished width × height from common KDP options such as 6 × 9 in, 5.5 × 8.5 in, or 8.5 × 11 in.
+        </li>
+        <li>
+          <span class="text-white font-bold">Enter page count.</span> Input your total interior page count. This drives the spine thickness calculation based on your paper stock.
+        </li>
+        <li>
+          <span class="text-white font-bold">Select paper stock.</span> Choose White, Cream, Standard Color, or Premium Color. Each stock has a different pages-per-inch thickness that changes spine width.
+        </li>
+        <li>
+          <span class="text-white font-bold">Read the results.</span> The calculator displays spine thickness, overall cover width, overall cover height, and the exact 300 DPI pixel canvas for your design file.
+        </li>
+      </ol>
+    </div>
+
+    <!-- Common trim sizes -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        COMMON <span class="text-[#FFC000]">AMAZON KDP COVER</span> TRIM SIZES
+      </h3>
+      <p class="text-[#969696] text-sm leading-relaxed mb-6">
+        These are the most frequently used trim sizes for Amazon KDP paperback and hardcover books. Pair any of them with your page count in our <strong>KDP cover calculator</strong> to get exact cover dimensions.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3">TRIM SIZE</th>
+              <th class="p-3">INCHES</th>
+              <th class="p-3 text-[#FFC000]">USE CASE</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">6 × 9 in</td>
+              <td class="p-3">6.0 × 9.0</td>
+              <td class="p-3 text-[#969696]">Standard novel, memoir, nonfiction</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">5.5 × 8.5 in</td>
+              <td class="p-3">5.5 × 8.5</td>
+              <td class="p-3 text-[#969696]">Trade paperback, fiction</td>
+            </tr>
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">5 × 8 in</td>
+              <td class="p-3">5.0 × 8.0</td>
+              <td class="p-3 text-[#969696]">Compact novel, pocket edition</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">8.5 × 11 in</td>
+              <td class="p-3">8.5 × 11.0</td>
+              <td class="p-3 text-[#969696]">Workbook, manual, textbook</td>
+            </tr>
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">8.5 × 8.5 in</td>
+              <td class="p-3">8.5 × 8.5</td>
+              <td class="p-3 text-[#969696]">Square children's book</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Design specs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          KDP COVER DESIGN <span class="text-[#FFC000]">SPECIFICATIONS</span>
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          When you open Photoshop, Illustrator, or Canva to build your Amazon KDP cover, use the exact pixel canvas our calculator provides at 300 DPI. Do not guess the dimensions — KDP's cover launcher will flag files that do not match the calculated spine and bleed within tolerance.
+        </p>
+        <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Resolution</span>
+            <span class="text-[#FFC000] font-bold">300 DPI / PPI</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Outer bleed</span>
+            <span class="text-[#29ABE2] font-bold">0.125 in (1/8 in)</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">File format</span>
+            <span class="text-[#FFC000] font-bold">PDF or high-quality image</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7D7D7D]">Color mode</span>
+            <span class="text-[#29ABE2] font-bold">RGB (KDP converts internally)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          WHY SPINE THICKNESS MATTERS
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          The spine is the narrowest and most unforgiving part of a <strong>KDP cover</strong>. It is calculated from page count multiplied by paper thickness. White and standard color stock use 0.002252 inches per page, cream uses 0.0025 inches, and premium color uses 0.002347 inches. A 200-page white paperback has a different spine than a 200-page cream paperback, so entering the wrong stock in your design file will misalign your spine text and barcode area.
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed">
+          Our <strong>KDP cover calculator</strong> applies the correct stock thickness automatically, so your spine width, total cover width, and pixel canvas always match Amazon KDP's expectations for your exact page count and paper choice.
+        </p>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="max-w-4xl mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        FREQUENTLY ASKED QUESTIONS ABOUT <span class="text-[#FFC000]">KDP COVER CALCULATOR</span>
+      </h3>
+      <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What is a KDP cover calculator?</p>
+          <p class="text-[#969696]">A: A KDP cover calculator computes the full wrap-around paperback or hardcover cover dimensions for Amazon Kindle Direct Publishing, including spine thickness, overall width and height, bleed, and the exact 300 DPI pixel canvas based on trim size, page count, and paper stock.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Why do I need a KDP cover calculator?</p>
+          <p class="text-[#969696]">A: Amazon KDP requires a single wrap file with back cover, spine, and front cover plus 0.125 inch bleed. Manual calculations often produce wrong spine widths or missing bleed, causing cover rejections. A KDP cover calculator guarantees print-ready dimensions.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What resolution should my KDP cover be?</p>
+          <p class="text-[#969696]">A: Use 300 DPI (PPI). Our KDP cover calculator outputs the pixel canvas at 300 DPI so your cover is sharp and meets Amazon KDP print standards.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Does paper stock affect the cover size?</p>
+          <p class="text-[#969696]">A: Yes. Paper thickness changes spine width. Cream stock is thicker than white stock, so the same page count produces a wider spine and wider overall cover. The KDP cover calculator accounts for your selected stock automatically.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Is this KDP cover calculator free and private?</p>
+          <p class="text-[#969696]">A: Yes. It runs 100% in your browser using client-side JavaScript. No specifications or designs are uploaded to a server, so your book details stay private.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Companion tools -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        COMPANION <span class="text-[#FFC000]">PRECISION TOOLS</span>
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/tools/dpi-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">DPI / PPI CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Verify your KDP cover image has enough pixels for sharp 300 DPI printing.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/print-bleed-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">PRINT BLEED CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Calculate trim size, bleed margins, and final canvas pixels for prepress-ready files.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/aspect-ratio-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">ASPECT RATIO CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Reduce dimensions to simplest integer ratios for cover and layout work.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+          READY TO DESIGN YOUR COVER?
+        </span>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+          USE THE <span class="text-[#FFC000]">KDP COVER CALCULATOR</span>
+        </h3>
+      </div>
+      <a href="/tools/kdp-cover-calculator/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        OPEN CALCULATOR
+      </a>
+    </div>
+  </section>
 </Layout>
 
 <script>

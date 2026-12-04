@@ -245,7 +245,7 @@
           </div>
 
           <!-- Canvas Container -->
-          <div class="relative w-full aspect-[3/2] bg-[#000000] border border-[#313131] overflow-hidden flex items-center justify-center group" id="canvas-wrapper-passport">
+          <div class="relative w-full h-[70vh] min-h-[420px] max-h-[780px] bg-[#000000] border border-[#313131] overflow-hidden flex items-center justify-center group" id="canvas-wrapper-passport">
             <canvas id="export-canvas-passport" class="hidden"></canvas>
             <canvas id="preview-canvas-passport" class="max-w-full max-h-full object-contain shadow-2xl cursor-grab"></canvas>
 
@@ -463,8 +463,6 @@
       ? `${targetW} × ${targetH} PX (6 PHOTOS ON 4×6")`
       : `${targetW} × ${targetH} PX (SINGLE 2×2")`;
 
-    canvasWrapper.style.aspectRatio = `${targetW} / ${targetH}`;
-
     // Adjust preview canvas scale
     const previewScale = Math.min(840 / targetW, 560 / targetH, 1);
     const pW = Math.round(targetW * previewScale);
@@ -651,34 +649,64 @@
   });
 
   // Canvas Drag to Adjust Head Position
-  previewCanvas.addEventListener('mousedown', (e) => {
+  function handleDragStart(clientX, clientY) {
     isDragging = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
+    dragStartX = clientX;
+    dragStartY = clientY;
     previewCanvas.style.cursor = 'grabbing';
-  });
+  }
 
-  window.addEventListener('mousemove', (e) => {
+  function handleDragMove(clientX, clientY) {
     if (!isDragging) return;
-    const deltaX = e.clientX - dragStartX;
-    const deltaY = e.clientY - dragStartY;
+    const deltaX = clientX - dragStartX;
+    const deltaY = clientY - dragStartY;
 
+    // Dragging right decreases offsetXRatio (image moves right)
+    // Dragging down increases offsetYRatio (image moves down)
     offsetXRatio = Math.max(0, Math.min(1, offsetXRatio - deltaX * 0.002));
-    offsetYRatio = Math.max(0, Math.min(1, offsetYRatio - deltaY * 0.002));
+    offsetYRatio = Math.max(0, Math.min(1, offsetYRatio + deltaY * 0.002));
     ySlider.value = Math.round(offsetYRatio * 100);
     yOffsetVal.textContent = `${ySlider.value}%`;
 
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
+    dragStartX = clientX;
+    dragStartY = clientY;
     render();
-  });
+  }
 
-  window.addEventListener('mouseup', () => {
+  function handleDragEnd() {
     if (isDragging) {
       isDragging = false;
       previewCanvas.style.cursor = 'grab';
     }
+  }
+
+  previewCanvas.addEventListener('mousedown', (e) => {
+    handleDragStart(e.clientX, e.clientY);
   });
+
+  window.addEventListener('mousemove', (e) => {
+    handleDragMove(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('mouseup', handleDragEnd);
+
+  // Touch support
+  previewCanvas.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      e.preventDefault();
+      handleDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchmove', (e) => {
+    if (isDragging && e.touches.length === 1) {
+      e.preventDefault();
+      handleDragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', handleDragEnd);
+  window.addEventListener('touchcancel', handleDragEnd);
 
   btnDownloadJpg.addEventListener('click', () => {
     if (!currentImage) return;

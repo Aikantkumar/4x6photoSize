@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404 — Page Not Found — PrecisionPrint"
+  description="The page you're looking for doesn't exist. Return to the 4x6 photo size converter or explore our tools."
+  activePath="/404/"
+  ogTitle="404 — Page Not Found — PrecisionPrint"
+  ogDescription="Page not found. Return to the 4x6 photo size converter."
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/404/"
+  ogSiteName="PrecisionPrint"
+  ogLocale="en_US"
+  twitterCard="summary_large_image"
+  twitterTitle="404 — Page Not Found — PrecisionPrint"
+  twitterDescription="Page not found. Return to the 4x6 photo size converter."
+  twitterImage="/favicon.svg"
+  canonical="/404/"
+  robots="noindex, nofollow"
+>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+    <div class="w-16 h-16 bg-[#FFC000] text-black font-black flex items-center justify-center text-2xl mx-auto mb-6 rounded">
+      404
+    </div>
+    <h1 class="text-5xl sm:text-6xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tighter mb-4">
+      PAGE NOT FOUND
+    </h1>
+    <p class="text-xl text-[#7D7D7D] font-mono mb-10">
+      The dimension you requested doesn't exist in our library.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a
+        href="/"
+        class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-3 px-8 transition-colors inline-block"
+      >
+        RETURN TO 4X6 CONVERTER
+      </a>
+      <a
+        href="/size-library/"
+        class="text-[#29ABE2] text-xs font-mono uppercase tracking-wider hover:text-[#FFC000] transition-colors underline underline-offset-4"
+      >
+        EXPLORE SIZE LIBRARY
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -312,7 +312,7 @@
           </div>
 
           <!-- Canvas Container -->
-          <div class="relative w-full aspect-[7/5] bg-[#000000] border border-[#313131] overflow-hidden flex items-center justify-center group" id="canvas-wrapper-5x7">
+          <div class="relative w-full h-[70vh] min-h-[420px] max-h-[780px] bg-[#000000] border border-[#313131] overflow-hidden flex items-center justify-center group" id="canvas-wrapper-5x7">
             <canvas id="export-canvas-5x7" class="hidden"></canvas>
             <canvas id="preview-canvas-5x7" class="max-w-full max-h-full object-contain shadow-2xl cursor-grab"></canvas>
 
@@ -420,6 +420,7 @@
   let isDragging = false;
   let dragStartY = 0;
   let dragStartX = 0;
+  let cropOverflowAxis = 'x'; // 'x' or 'y' - which axis uses cropOffset
 
   const dropZone = document.getElementById('drop-zone-5x7');
   const fileInput = document.getElementById('file-input-5x7');
@@ -532,7 +533,6 @@
 
     metaResolution.textContent = `${targetW} × ${targetH} PX`;
     metaPrintSize.textContent = orientation === 'landscape' ? '7 × 5 IN' : '5 × 7 IN';
-    canvasWrapper.style.aspectRatio = `${targetW} / ${targetH}`;
 
     const minDimUploaded = Math.min(currentImage.naturalWidth, currentImage.naturalHeight);
     const minDimTarget = Math.min(targetW, targetH);
@@ -578,8 +578,10 @@
       let offsetY = 0;
 
       if (scaledW > canvasW) {
+        cropOverflowAxis = 'x';
         offsetX = -(scaledW - canvasW) * cropOffset;
       } else if (scaledH > canvasH) {
+        cropOverflowAxis = 'y';
         offsetY = -(scaledH - canvasH) * cropOffset;
       }
 
@@ -801,35 +803,64 @@
     }
   });
 
-  previewCanvas.addEventListener('mousedown', (e) => {
+  // Interactive Drag-to-Crop on Canvas
+  function handleDragStart(clientX, clientY) {
     if (fitMode !== 'fill-crop') return;
     isDragging = true;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
+    dragStartX = clientX;
+    dragStartY = clientY;
     previewCanvas.style.cursor = 'grabbing';
-  });
+  }
 
-  window.addEventListener('mousemove', (e) => {
+  function handleDragMove(clientX, clientY) {
     if (!isDragging) return;
-    const deltaY = e.clientY - dragStartY;
-    const deltaX = e.clientX - dragStartX;
+    const deltaX = clientX - dragStartX;
+    const deltaY = clientY - dragStartY;
 
-    const delta = (deltaX - deltaY) * 0.003;
-    cropOffset = Math.max(0, Math.min(1, cropOffset + delta));
+    const delta = cropOverflowAxis === 'x' ? -deltaX : -deltaY;
+    cropOffset = Math.max(0, Math.min(1, cropOffset + delta * 0.003));
     cropSlider.value = Math.round(cropOffset * 100);
     cropOffsetVal.textContent = `${cropSlider.value}%`;
 
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
+    dragStartX = clientX;
+    dragStartY = clientY;
     render();
-  });
+  }
 
-  window.addEventListener('mouseup', () => {
+  function handleDragEnd() {
     if (isDragging) {
       isDragging = false;
       previewCanvas.style.cursor = 'grab';
     }
+  }
+
+  previewCanvas.addEventListener('mousedown', (e) => {
+    handleDragStart(e.clientX, e.clientY);
   });
+
+  window.addEventListener('mousemove', (e) => {
+    handleDragMove(e.clientX, e.clientY);
+  });
+
+  window.addEventListener('mouseup', handleDragEnd);
+
+  // Touch support
+  previewCanvas.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      e.preventDefault();
+      handleDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchmove', (e) => {
+    if (isDragging && e.touches.length === 1) {
+      e.preventDefault();
+      handleDragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', handleDragEnd);
+  window.addEventListener('touchcancel', handleDragEnd);
 
   btnDownloadJpg.addEventListener('click', () => {
     if (!currentImage) return;

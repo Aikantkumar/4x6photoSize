@@ -94,6 +94,25 @@ body {
   overflow-y: auto;          /* mobile: whole shell scrolls */
   overscroll-behavior: contain;
 }
+.studio-shell.studio-fs .studio-col.studio-right {
+  display: flex;
+  flex-direction: column;
+}
+.studio-shell.studio-fs .studio-col.studio-right > div:first-child {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.studio-shell.studio-fs .studio-col.studio-right #canvas-wrapper,
+.studio-shell.studio-fs .studio-col.studio-right #canvas-wrapper-5x7,
+.studio-shell.studio-fs .studio-col.studio-right #canvas-wrapper-8x10,
+.studio-shell.studio-fs .studio-col.studio-right #canvas-wrapper-passport {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+}
 .studio-shell.studio-fs-fallback {
   position: fixed;
   inset: 0;
