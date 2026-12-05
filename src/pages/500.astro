@@ -1,23 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getLangFromUrl, useTranslatedPath, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 ---
 
 <Layout
-  title="500 — Server Error — PrecisionPrint"
-  description="Something went wrong on our end. Return to the 4x6 photo size converter or try again."
+  title={t('err.500.title')}
+  description={t('err.500.desc')}
   activePath="/500/"
-  ogTitle="500 — Server Error — PrecisionPrint"
-  ogDescription="Server error. Return to the 4x6 photo size converter."
-  ogType="website"
-  ogImage="/favicon.svg"
-  ogUrl="/500/"
-  ogSiteName="PrecisionPrint"
-  ogLocale="en_US"
-  twitterCard="summary_large_image"
-  twitterTitle="500 — Server Error — PrecisionPrint"
-  twitterDescription="Server error. Return to the 4x6 photo size converter."
-  twitterImage="/favicon.svg"
-  canonical="/500/"
   robots="noindex, nofollow"
 >
   <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
@@ -25,24 +18,16 @@ import Layout from '../layouts/Layout.astro';
       500
     </div>
     <h1 class="text-5xl sm:text-6xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tighter mb-4">
-      SERVER ERROR
+      {t('err.500.heading')}
     </h1>
     <p class="text-xl text-[#7D7D7D] font-mono mb-10">
-      Something went wrong on our end. The calculation didn't complete.
+      {t('err.500.text')}
     </p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a
-        href="/"
-        class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-3 px-8 transition-colors inline-block"
-      >
-        RETURN TO 4X6 CONVERTER
-      </a>
-      <button
-        onclick="location.reload()"
-        class="text-[#29ABE2] text-xs font-mono uppercase tracking-wider hover:text-[#FFC000] transition-colors underline underline-offset-4 bg-transparent border-none p-0 cursor-pointer"
-      >
-        TRY AGAIN
-      </button>
-    </div>
+    <a
+      href={translatePath('/')}
+      class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-3 px-8 transition-colors inline-block"
+    >
+      {t('err.500.cta')}
+    </a>
   </section>
 </Layout>

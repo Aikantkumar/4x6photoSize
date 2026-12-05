@@ -1,150 +1,155 @@
 ---
+import { languages, localeList, localeMeta } from '../i18n/ui';
+import { getLangFromUrl, stripLangFromPath, useTranslatedPath, useTranslations } from '../i18n/utils';
+
 interface Props {
   activePath?: string;
 }
 
 const { activePath = '/' } = Astro.props;
+const basePath = stripLangFromPath(activePath);
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 
 const photoSizes = [
   {
-    name: '4X6 PHOTO PRINT',
+    name: t('nav.ps.4x6.name'),
     href: '/',
-    badge: 'FLAGSHIP',
-    specs: '1200 × 1800 px • 2:3 Ratio',
-    desc: 'Standard snapshot & album prints'
+    badge: t('nav.ps.4x6.badge'),
+    specs: t('nav.ps.4x6.specs'),
+    desc: t('nav.ps.4x6.desc'),
   },
   {
-    name: '5X7 PHOTO PRINT',
+    name: t('nav.ps.5x7.name'),
     href: '/photo-sizes/5x7/',
-    badge: 'POPULAR',
-    specs: '1500 × 2100 px • 5:7 Ratio',
-    desc: 'Desk frames, greeting cards & portraits'
+    badge: t('nav.ps.5x7.badge'),
+    specs: t('nav.ps.5x7.specs'),
+    desc: t('nav.ps.5x7.desc'),
   },
   {
-    name: '8X10 PHOTO PRINT',
+    name: t('nav.ps.8x10.name'),
     href: '/photo-sizes/8x10/',
-    badge: 'WALL ART',
-    specs: '2400 × 3000 px • 4:5 Ratio',
-    desc: 'Wall displays, diplomas & formal portraits'
+    badge: t('nav.ps.8x10.badge'),
+    specs: t('nav.ps.8x10.specs'),
+    desc: t('nav.ps.8x10.desc'),
   },
   {
-    name: '2X2 PASSPORT SIZE',
+    name: t('nav.ps.passport.name'),
     href: '/photo-sizes/2x2-passport/',
-    badge: 'BIOMETRIC',
-    specs: '600 × 600 px • 1:1 Ratio (or 6-up on 4x6)',
-    desc: 'US & global passport / visa photos'
+    badge: t('nav.ps.passport.badge'),
+    specs: t('nav.ps.passport.specs'),
+    desc: t('nav.ps.passport.desc'),
   },
 ];
 
 const sizeLibrary = [
   {
-    name: 'PHOTO SIZES',
+    name: t('nav.lib.photo.name'),
     href: '/photo-sizes/',
-    badge: 'REFERENCE',
-    specs: 'Standard Prints • Sensor Ratios • Lab PPI',
-    desc: '4x6, 5x7, 8x10, Wallets, Fine-Art, Panoramas & Global Passports'
+    badge: t('nav.lib.photo.badge'),
+    specs: t('nav.lib.photo.specs'),
+    desc: t('nav.lib.photo.desc'),
   },
   {
-    name: 'PRINT SIZES',
+    name: t('nav.lib.print.name'),
     href: '/print-sizes/',
-    badge: 'PREPRESS',
-    specs: 'Commercial • Bleed Specs • Safe Margins',
-    desc: 'Business cards, postcards, flyers, brochures, posters, banners & EDDM'
+    badge: t('nav.lib.print.badge'),
+    specs: t('nav.lib.print.specs'),
+    desc: t('nav.lib.print.desc'),
   },
   {
-    name: 'PAPER SIZES',
+    name: t('nav.lib.paper.name'),
     href: '/paper-sizes/',
-    badge: 'STANDARDS',
-    specs: 'ISO 216 • ANSI / ASME • ARCH • Envelopes',
-    desc: 'A-Series (A0–A10), B-Series, US Letter, Legal, Tabloid & C-Envelopes'
+    badge: t('nav.lib.paper.badge'),
+    specs: t('nav.lib.paper.specs'),
+    desc: t('nav.lib.paper.desc'),
   },
 ];
 
 const tools = [
   {
-    name: 'PIXEL RULER',
+    name: t('nav.tool.ruler.name'),
     href: '/tools/pixel-ruler/',
-    desc: 'Measure distances, boxes, and calibrate real units'
+    desc: t('nav.tool.ruler.desc'),
   },
   {
-    name: 'COMPARE SIZES',
+    name: t('nav.tool.compare.name'),
     href: '/tools/compare-sizes/',
-    desc: 'Side-by-side visual & area scale comparator'
+    desc: t('nav.tool.compare.desc'),
   },
   {
-    name: 'ASPECT RATIO CALCULATOR',
+    name: t('nav.tool.ratio.name'),
     href: '/tools/aspect-ratio-calculator/',
-    desc: 'Euclidean GCD reduction & dimensional ratio lock'
+    desc: t('nav.tool.ratio.desc'),
   },
   {
-    name: 'DPI / PPI CALCULATOR',
+    name: t('nav.tool.dpi.name'),
     href: '/tools/dpi-calculator/',
-    desc: 'Tri-directional print resolution & sharpness solver'
+    desc: t('nav.tool.dpi.desc'),
   },
   {
-    name: 'PRINT BLEED CALCULATOR',
+    name: t('nav.tool.bleed.name'),
     href: '/tools/print-bleed-calculator/',
-    desc: 'Trim boundaries, 0.125" bleed & prepress pixels'
+    desc: t('nav.tool.bleed.desc'),
   },
   {
-    name: 'KDP COVER CALCULATOR',
+    name: t('nav.tool.kdp.name'),
     href: '/tools/kdp-cover-calculator/',
-    desc: 'Amazon KDP paperback & hardcover cover generator'
+    desc: t('nav.tool.kdp.desc'),
   },
 ];
 
-const isPhotoActive = (activePath === '/' || activePath.startsWith('/photo-sizes')) && activePath !== '/photo-sizes/';
-const isSizeLibraryActive = activePath.startsWith('/size-library') || activePath === '/photo-sizes/' || activePath.startsWith('/print-sizes') || activePath.startsWith('/paper-sizes');
-const isToolsActive = activePath.startsWith('/tools');
+const isPhotoActive = (basePath === '/' || basePath.startsWith('/photo-sizes')) && basePath !== '/photo-sizes/';
+const isSizeLibraryActive = basePath.startsWith('/size-library') || basePath === '/photo-sizes/' || basePath.startsWith('/print-sizes') || basePath.startsWith('/paper-sizes');
+const isToolsActive = basePath.startsWith('/tools');
 ---
 
 <header class="sticky top-0 z-50 bg-[#000000]/95 backdrop-blur-md border-b border-[#202020] transition-colors">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-2">
     <!-- Brand / Logo -->
-    <a href="/" class="flex items-center gap-3 group">
+    <a href={translatePath('/')} aria-label={t('logo.ariaLabel')} class="flex items-center gap-3 group shrink-0">
       <div class="w-8 h-8 bg-[#FFC000] text-black font-black flex items-center justify-center text-xs tracking-tighter group-hover:bg-[#FFCE3E] transition-colors">
-        4X6
+        {t('logo.badge')}
       </div>
       <div class="flex flex-col">
-        <span class="font-extrabold tracking-widest text-base text-white uppercase group-hover:text-[#FFC000] transition-colors flex items-center gap-2">
-          PRECISION<span class="text-[#FFC000]">PRINT</span>
+        <span class="font-extrabold tracking-widest text-base text-white uppercase group-hover:text-[#FFC000] transition-colors flex items-center gap-1">
+          {t('logo.brandFirst')}<span class="text-[#FFC000]">{t('logo.brandSecond')}</span>
         </span>
-        <span class="text-[9px] tracking-widest text-[#7D7D7D] uppercase font-mono">
-          CALCULATORS &bull; RESIZING &bull; CLIENT-SIDE
+        <span class="text-[9px] tracking-widest text-[#7D7D7D] uppercase font-mono hidden sm:block">
+          {t('logo.tagline')}
         </span>
       </div>
     </a>
 
     <!-- Desktop Navigation: Dropdowns -->
-    <nav class="hidden md:flex items-center gap-2 lg:gap-4">
-      
+    <nav class="hidden md:flex items-center gap-1 lg:gap-3">
       <!-- Dropdown 1: PHOTO SIZES (Resizer Studios) -->
       <div class="relative group" id="photo-sizes-dropdown-wrapper">
         <button
           type="button"
-          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 border-b-2 ${
             isPhotoActive
               ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
               : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
           }`}
           aria-expanded="false"
         >
-          <span>PHOTO SIZES</span>
+          <span>{t('nav.photoSizes')}</span>
           <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <!-- Dropdown Menu -->
         <div class="absolute left-0 top-full mt-0 w-80 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
           <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1">
-            PHOTO RESIZING STUDIOS
+            {t('nav.photoStudiosHeading')}
           </div>
           {photoSizes.map((item) => {
-            const isCurrent = activePath === item.href;
+            const isCurrent = basePath === item.href;
             return (
               <a
-                href={item.href}
+                href={translatePath(item.href)}
                 class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
                   isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
                 }`}
@@ -167,34 +172,33 @@ const isToolsActive = activePath.startsWith('/tools');
         </div>
       </div>
 
-      <!-- Dropdown 2: SIZE LIBRARY (New Reference Guides) -->
+      <!-- Dropdown 2: SIZE LIBRARY -->
       <div class="relative group" id="size-library-dropdown-wrapper">
         <button
           type="button"
-          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 border-b-2 ${
             isSizeLibraryActive
               ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
               : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
           }`}
           aria-expanded="false"
         >
-          <span>SIZE LIBRARY</span>
+          <span>{t('nav.sizeLibrary')}</span>
           <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <!-- Dropdown Menu -->
         <div class="absolute left-0 top-full mt-0 w-88 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
           <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1 flex items-center justify-between">
-            <span>DIMENSIONAL REFERENCE LIBRARY</span>
-            <span class="text-[#FFC000]">AUDITED</span>
+            <span>{t('nav.sizeLibraryHeading')}</span>
+            <span class="text-[#FFC000]">{t('nav.audited')}</span>
           </div>
           {sizeLibrary.map((item) => {
-            const isCurrent = activePath === item.href || (item.href === '/photo-sizes/' && activePath === '/photo-sizes/');
+            const isCurrent = basePath === item.href;
             return (
               <a
-                href={item.href}
+                href={translatePath(item.href)}
                 class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
                   isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
                 }`}
@@ -213,10 +217,10 @@ const isToolsActive = activePath.startsWith('/tools');
             );
           })}
           <a
-            href="/size-library/"
+            href={translatePath('/size-library/')}
             class="block mt-1 text-center py-2 text-[10px] font-mono font-bold uppercase text-[#FFC000] hover:text-black hover:bg-[#FFC000] bg-[#202020] transition-colors border border-[#313131]"
           >
-            EXPLORE FULL SIZE LIBRARY HUB &rarr;
+            {t('nav.exploreHub')}
           </a>
         </div>
       </div>
@@ -225,29 +229,28 @@ const isToolsActive = activePath.startsWith('/tools');
       <div class="relative group" id="tools-dropdown-wrapper">
         <button
           type="button"
-          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 border-b-2 ${
+          class={`px-3 py-2 text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 border-b-2 ${
             isToolsActive
               ? 'text-[#FFC000] border-[#FFC000] bg-[#181818]'
               : 'text-[#969696] border-transparent hover:text-white hover:bg-[#181818]'
           }`}
           aria-expanded="false"
         >
-          <span>TOOLS & CALCULATORS</span>
+          <span>{t('nav.tools')}</span>
           <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <!-- Dropdown Menu -->
         <div class="absolute left-0 top-full mt-0 w-84 bg-[#181818] border border-[#313131] shadow-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
           <div class="text-[10px] font-mono text-[#7D7D7D] px-3 py-1.5 uppercase border-b border-[#202020] mb-1">
-            PREPRESS & PRECISION INSTRUMENTS
+            {t('nav.toolsHeading')}
           </div>
           {tools.map((item) => {
-            const isCurrent = activePath === item.href;
+            const isCurrent = basePath === item.href;
             return (
               <a
-                href={item.href}
+                href={translatePath(item.href)}
                 class={`block p-2.5 transition-all hover:bg-[#202020] border-l-2 ${
                   isCurrent ? 'border-[#FFC000] bg-[#202020]' : 'border-transparent hover:border-[#FFC000]'
                 }`}
@@ -264,19 +267,56 @@ const isToolsActive = activePath.startsWith('/tools');
         </div>
       </div>
 
+      <!-- Language Switcher Dropdown -->
+      <div class="relative group" id="lang-dropdown-wrapper">
+        <button
+          type="button"
+          class="px-2.5 py-2 text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 text-[#969696] hover:text-white hover:bg-[#181818] border border-[#202020]"
+          aria-label={t('nav.language')}
+        >
+          <span class="text-[#FFC000]">{localeMeta[lang].shortCode}</span>
+          <svg class="w-3 h-3 transition-transform group-hover:rotate-180 text-[#7D7D7D] group-hover:text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div class="absolute right-0 top-full mt-0 w-44 bg-[#181818] border border-[#313131] shadow-2xl p-1.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+          <div class="text-[9px] font-mono text-[#7D7D7D] px-2.5 py-1 uppercase border-b border-[#202020] mb-1">
+            {t('nav.language')}
+          </div>
+          {localeList.map((l) => {
+            const isActiveLang = l === lang;
+            return (
+              <a
+                href={translatePath(basePath, l)}
+                hreflang={localeMeta[l].hreflang}
+                lang={localeMeta[l].htmlLang}
+                class={`flex items-center justify-between px-2.5 py-1.5 text-xs transition-colors ${
+                  isActiveLang
+                    ? 'bg-[#202020] text-[#FFC000] font-bold border-l-2 border-[#FFC000]'
+                    : 'text-[#D0D0D0] hover:bg-[#202020] hover:text-white border-l-2 border-transparent'
+                }`}
+              >
+                <span>{languages[l]}</span>
+                <span class="text-[10px] font-mono text-[#7D7D7D]">{localeMeta[l].shortCode}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
     </nav>
 
     <!-- Right Side CTA / Badge -->
-    <div class="hidden lg:flex items-center gap-3">
+    <div class="hidden xl:flex items-center gap-3 shrink-0">
       <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase font-mono bg-[#181818] border border-[#202020] text-[#29ABE2]">
         <span class="w-1.5 h-1.5 bg-[#29ABE2] animate-pulse"></span>
-        100% Client-Side
+        {t('nav.clientSide')}
       </span>
       <a
-        href="/"
+        href={translatePath('/')}
         class="bg-[#FFC000] hover:bg-[#917300] text-black text-xs font-bold tracking-wider uppercase px-4 py-2 transition-colors inline-block"
       >
-        Resize 4x6
+        {t('nav.resize4x6')}
       </a>
     </div>
 
@@ -285,7 +325,7 @@ const isToolsActive = activePath.startsWith('/tools');
       id="mobile-menu-btn"
       type="button"
       class="md:hidden text-white p-2 border border-[#313131] hover:border-[#FFC000] transition-colors"
-      aria-label="Toggle Navigation"
+      aria-label={t('nav.toggleMenu')}
     >
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -298,12 +338,12 @@ const isToolsActive = activePath.startsWith('/tools');
     <!-- Mobile Section 1: Photo Sizes -->
     <div>
       <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
-        PHOTO RESIZING STUDIOS
+        {t('nav.photoStudiosHeading')}
       </div>
       <div class="space-y-1">
         {photoSizes.map((item) => (
           <a
-            href={item.href}
+            href={translatePath(item.href)}
             class="flex items-center justify-between px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
           >
             <span>{item.name}</span>
@@ -316,13 +356,13 @@ const isToolsActive = activePath.startsWith('/tools');
     <!-- Mobile Section 2: Size Library -->
     <div>
       <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1 flex justify-between items-center">
-        <span>SIZE LIBRARY (REFERENCE)</span>
-        <a href="/size-library/" class="text-[9px] text-[#29ABE2] hover:underline">VIEW HUB &rarr;</a>
+        <span>{t('nav.sizeLibrary')}</span>
+        <a href={translatePath('/size-library/')} class="text-[9px] text-[#29ABE2] hover:underline">{t('nav.viewHub')}</a>
       </div>
       <div class="space-y-1">
         {sizeLibrary.map((item) => (
           <a
-            href={item.href}
+            href={translatePath(item.href)}
             class="block px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
           >
             <div class="flex items-center justify-between">
@@ -338,17 +378,43 @@ const isToolsActive = activePath.startsWith('/tools');
     <!-- Mobile Section 3: Tools & Calculators -->
     <div>
       <div class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
-        TOOLS & CALCULATORS
+        {t('nav.tools')}
       </div>
       <div class="space-y-1">
         {tools.map((item) => (
           <a
-            href={item.href}
+            href={translatePath(item.href)}
             class="block px-3 py-2 text-xs font-bold uppercase text-[#F5F5F5] hover:text-[#FFC000] hover:bg-[#181818]"
           >
             {item.name}
           </a>
         ))}
+      </div>
+    </div>
+
+    <!-- Mobile Section 4: Language Switcher -->
+    <div>
+      <div class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest mb-2 border-b border-[#202020] pb-1">
+        {t('nav.language')}
+      </div>
+      <div class="grid grid-cols-3 gap-1.5">
+        {localeList.map((l) => {
+          const isActiveLang = l === lang;
+          return (
+            <a
+              href={translatePath(basePath, l)}
+              hreflang={localeMeta[l].hreflang}
+              lang={localeMeta[l].htmlLang}
+              class={`px-2 py-1.5 text-center text-[11px] border transition-colors ${
+                isActiveLang
+                  ? 'bg-[#FFC000] text-black font-bold border-[#FFC000]'
+                  : 'bg-[#181818] text-[#D0D0D0] border-[#202020] hover:border-[#FFC000]'
+              }`}
+            >
+              {languages[l]}
+            </a>
+          );
+        })}
       </div>
     </div>
   </div>

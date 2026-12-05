@@ -1,0 +1,363 @@
+---
+import { getLocaleStaticPaths } from '../../../../i18n/utils';
+export const getStaticPaths = getLocaleStaticPaths;
+import { getLangFromUrl, getDict } from '../../../../i18n/utils';
+import { dict as photo5x7Dict } from '../../../../i18n/pages/photo-5x7';
+import Layout from '../../../../layouts/Layout.astro';
+import PhotoStudio5x7 from '../../../../components/PhotoStudio5x7.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = getDict(photo5x7Dict, lang);
+
+const resolutionSpecs = copy.resolutionSpecs;
+const printComparison = copy.printComparison;
+---
+
+<Layout
+  title={copy.seo.title}
+  description={copy.seo.description}
+  activePath="/photo-sizes/5x7/"
+  ogTitle={copy.seo.ogTitle}
+  ogDescription={copy.seo.ogDescription}
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/photo-sizes/5x7/"
+  ogSiteName={copy.seo.ogTitle}
+  ogLocale="en_US"
+  twitterCard="summary_large_image"
+  twitterTitle={copy.seo.twitterTitle}
+  twitterDescription={copy.seo.twitterDescription}
+  twitterImage="/favicon.svg"
+  canonical="/photo-sizes/5x7/"
+  robots="index, follow"
+>
+  <PhotoStudio5x7 />
+
+  <!-- Prepress Reference & Editorial Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-[#202020]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Left Column: Guide & Explanations -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+            {copy.specs.eyebrow}
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            {copy.specs.heading}
+          </h2>
+        </div>
+
+        <p class="text-sm text-[#969696] leading-relaxed" set:html={copy.specs.introHtml} />
+
+        <!-- Metric Dimensions Matrix -->
+        <div class="bg-[#181818] border border-[#202020] p-5 font-mono text-xs space-y-3">
+          <div class="flex justify-between items-center border-b border-[#202020] pb-2">
+            <span class="text-[#7D7D7D]">{copy.specs.matrix.inchesLabel}</span>
+            <span class="text-white font-bold text-sm">{copy.specs.matrix.inchesVal}</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-[#202020] pb-2">
+            <span class="text-[#7D7D7D]">{copy.specs.matrix.mmLabel}</span>
+            <span class="text-white font-bold text-sm">{copy.specs.matrix.mmVal}</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-[#202020] pb-2">
+            <span class="text-[#7D7D7D]">{copy.specs.matrix.cmLabel}</span>
+            <span class="text-white font-bold text-sm">{copy.specs.matrix.cmVal}</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-[#202020] pb-2">
+            <span class="text-[#7D7D7D]">{copy.specs.matrix.ratioLabel}</span>
+            <span class="text-[#FFC000] font-bold text-sm">{copy.specs.matrix.ratioVal}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-[#7D7D7D]">{copy.specs.matrix.areaLabel}</span>
+            <span class="text-[#29ABE2] font-bold text-sm">{copy.specs.matrix.areaVal}</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-sm text-[#969696]">
+          <h3 class="text-white text-base font-bold uppercase tracking-wider">
+            {copy.specs.whyCroppedHeading}
+          </h3>
+          <p class="leading-relaxed" set:html={copy.specs.whyCroppedP1Html} />
+          <p class="leading-relaxed" set:html={copy.specs.whyCroppedP2Html} />
+        </div>
+      </div>
+
+      <!-- Right Column: Resolution Breakdown Table -->
+      <div class="lg:col-span-5 space-y-4">
+        <div>
+          <span class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest block mb-1">
+            {copy.specs.resEyebrow}
+          </span>
+          <h2 class="text-xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            {copy.specs.resHeading}
+          </h2>
+        </div>
+
+        <div class="bg-[#181818] border border-[#202020] divide-y divide-[#202020]">
+          {resolutionSpecs.map((item) => (
+            <div class="p-3.5 hover:bg-[#1f1f1f] transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">{item.ppi}</span>
+                <span class="text-[10px] font-mono bg-[#000000] px-2 py-0.5 text-[#FFC000]">
+                  {item.px}
+                </span>
+              </div>
+              <div class="text-[11px] text-[#7D7D7D]">{item.quality}</div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="bg-[#181818] border border-[#202020] p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase text-white tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#FFC000]"></span>
+            {copy.specs.compareHeading}
+          </h3>
+          <div class="space-y-2 text-xs">
+            {printComparison.map((c) => (
+              <div class="p-2 bg-[#202020] flex justify-between items-center font-mono text-[11px]">
+                <span class="text-white font-bold">{c.size}</span>
+                <span class="text-[#7D7D7D]">{c.px}</span>
+                <span class="text-[#29ABE2]">{c.comp}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#181818] border border-[#202020] flex items-center justify-between">
+          <span class="text-xs text-[#969696]">{copy.specs.rulerPrompt}</span>
+          <a
+            href="/tools/pixel-ruler/"
+            class="text-xs font-bold text-[#FFC000] hover:text-[#FFCE3E] uppercase tracking-wider flex items-center gap-1"
+          >
+            {copy.specs.rulerCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO Content: 5x7 Photo Size Guide -->
+  <section id="5x7-photo-size-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
+    <div class="mb-12">
+      <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
+        {copy.guide.badge}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
+        {copy.guide.headingPrefix} <span class="text-[#FFC000]">{copy.guide.headingAccent}</span>
+      </h2>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4">
+        {copy.guide.intro1}
+      </p>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl">
+        {copy.guide.intro2}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <!-- What is 5x7 photo size -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.whatIsHeading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.whatIsP1Html} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-6">{copy.guide.whatIsP2}</p>
+
+        <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">{copy.guide.whatIsTable.imperialLabel}</span>
+            <span class="text-[#FFC000] font-bold">{copy.guide.whatIsTable.imperialVal}</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">{copy.guide.whatIsTable.cmLabel}</span>
+            <span class="text-[#29ABE2] font-bold">{copy.guide.whatIsTable.cmVal}</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">{copy.guide.whatIsTable.mmLabel}</span>
+            <span class="text-[#29ABE2] font-bold">{copy.guide.whatIsTable.mmVal}</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">{copy.guide.whatIsTable.pxLabel}</span>
+            <span class="text-white font-bold">{copy.guide.whatIsTable.pxVal}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7D7D7D]">{copy.guide.whatIsTable.ratioLabel}</span>
+            <span class="text-white font-bold">{copy.guide.whatIsTable.ratioVal}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pixels / resolution -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.pixelsHeading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.pixelsIntroHtml} />
+        <ul class="space-y-3 text-[#969696] text-sm font-mono mb-6">
+          {copy.guide.pixelsList.map((row) => (
+            <li class="flex justify-between bg-[#202020] p-3 border border-[#313131]">
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.pixelsOutroHtml} />
+      </div>
+    </div>
+
+    <!-- How to use converter / online -->
+    <div class="bg-[#181818] border border-[#202020] p-10 mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-white uppercase font-mono border-b border-[#202020] pb-2">
+            {copy.guide.howToHeading}
+          </h3>
+          <p class="text-[#7D7D7D] text-xs mt-1 font-mono">
+            {copy.guide.howToSub}
+          </p>
+        </div>
+      </div>
+      <ol class="list-decimal list-inside space-y-4 text-[#969696] text-sm leading-relaxed max-w-3xl">
+        {copy.guide.howToSteps.map((step) => (
+          <li>
+            <span class="text-white font-bold">{step.title}</span> {step.body}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Common questions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.cmMmHeading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.cmMmIntroHtml} />
+        <div class="mt-5 space-y-2 text-[#969696] text-sm font-mono">
+          {copy.guide.cmMmRows.map((row) => (
+            <div class="flex justify-between bg-[#202020] p-3 border border-[#313131]">
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.whyCrop2Heading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.whyCrop2P1Html} />
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.whyCrop2P2Html} />
+      </div>
+    </div>
+
+    <!-- Comparison -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.guide.tableHeading}
+      </h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3">{copy.guide.tableHeaders.size}</th>
+              <th class="p-3">{copy.guide.tableHeaders.inches}</th>
+              <th class="p-3">{copy.guide.tableHeaders.cm}</th>
+              <th class="p-3 text-[#FFC000]">{copy.guide.tableHeaders.pixels}</th>
+              <th class="p-3 text-[#29ABE2]">{copy.guide.tableHeaders.bestFor}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            {copy.guide.tableRows.map((row) => (
+              <tr class={`bg-[#FFC000]/10`}>
+                <td class="p-3 text-white font-bold">{row.name}</td>
+                <td class="p-3">{row.inches}</td>
+                <td class="p-3">{row.cm}</td>
+                <td class="p-3 text-[#FFC000] font-bold">{row.pixels}</td>
+                <td class="p-3 text-[#969696]">{row.bestFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="max-w-4xl">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.guide.faqHeading}
+      </h3>
+      <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
+        {copy.guide.faqs.map((item) => (
+          <div class="bg-[#181818] border border-[#202020] p-5">
+            <p class="text-white font-bold mb-2">{item.q}</p>
+            <p class="text-[#969696]">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Print labs & DPI calculation -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.labsHeading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.labsIntroHtml} />
+        <ul class="list-disc list-inside space-y-2 text-[#969696] text-sm leading-relaxed mb-6">
+          {copy.guide.labsList.map((lab) => (
+            <li>
+              <span class="text-white font-bold">{lab.name}</span>{lab.desc}
+            </li>
+          ))}
+        </ul>
+        <p class="text-[#969696] text-sm leading-relaxed">{copy.guide.labsOutro}</p>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.guide.calcHeading}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">{copy.guide.calcIntro}</p>
+        <div class="bg-[#202020] border border-[#313131] p-5 font-mono text-xs space-y-3 mb-5">
+          <div class="text-[#FFC000] font-bold">{copy.guide.calcWidth}</div>
+          <div class="text-[#FFC000] font-bold">{copy.guide.calcHeight}</div>
+          {copy.guide.calcExamplesHtml.map((ex) => (
+            <div class="border-t border-[#313131] pt-3 text-[#969696]" set:html={ex} />
+          ))}
+        </div>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.calcOutroHtml} />
+      </div>
+    </div>
+
+    <!-- Best practices -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.guide.bestHeading}
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
+        {copy.guide.bestItems.map((item) => (
+          <div class="bg-[#202020] border border-[#313131] p-5">
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{item.title}</span>
+            {item.body}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+          {copy.guide.ctaEyebrow}
+        </span>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+          {copy.guide.ctaHeadingPrefix} <span class="text-[#FFC000]">{copy.guide.ctaHeadingAccent}</span>
+        </h3>
+      </div>
+      <a href="/photo-sizes/5x7/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        {copy.guide.ctaButton}
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,5 +1,10 @@
 ---
 // 4x6 Photo Size Studio Component
+import { getLangFromUrl, getDict } from '../i18n/utils';
+import { dict } from '../i18n/components/studio-4x6';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = getDict(dict, lang);
 ---
 
 <div class="relative bg-[#000000] text-white">
@@ -10,34 +15,34 @@
         <div>
           <div class="flex items-center gap-2 mb-3">
             <span class="bg-[#FFC000] text-black text-[10px] font-black px-2 py-0.5 tracking-widest uppercase">
-              STUDIO GRADE
+              {copy.hero.badgeStudio}
             </span>
             <span class="text-[#29ABE2] font-mono text-xs uppercase tracking-wider flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 bg-[#29ABE2] animate-pulse"></span>
-              300 DPI PREPRESS ENGINE
+              {copy.hero.badgeEngine}
             </span>
           </div>
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-['Chakra_Petch',sans-serif]">
-            CONVERT IMAGE TO <span class="text-[#FFC000]">4X6 PHOTO SIZE</span>
+            {copy.hero.titlePrefix} <span class="text-[#FFC000]">{copy.hero.titleHighlight}</span>
           </h1>
           <p class="mt-2 text-sm sm:text-base text-[#969696] max-w-2xl">
-            Resize, crop, and frame any smartphone or camera photo into perfect 4x6 print dimensions (1200 &times; 1800 px at 300 DPI). 100% private in-browser client-side conversion.
+            {copy.hero.subtitle}
           </p>
         </div>
 
         <!-- Quick Stats Pill -->
         <div class="flex items-center gap-3 bg-[#181818] border border-[#202020] p-3 text-xs font-mono">
           <div class="border-r border-[#313131] pr-3">
-            <span class="text-[#7D7D7D] block text-[10px]">PRINT SIZE</span>
-            <span class="text-white font-bold">4.0 &times; 6.0 IN</span>
+            <span class="text-[#7D7D7D] block text-[10px]">{copy.hero.statPrintSizeLabel}</span>
+            <span class="text-white font-bold">{copy.hero.statPrintSizeValue}</span>
           </div>
           <div class="border-r border-[#313131] pr-3">
-            <span class="text-[#7D7D7D] block text-[10px]">TARGET PIXELS</span>
-            <span class="text-[#FFC000] font-bold">1200 &times; 1800 PX</span>
+            <span class="text-[#7D7D7D] block text-[10px]">{copy.hero.statTargetPixelsLabel}</span>
+            <span class="text-[#FFC000] font-bold">{copy.hero.statTargetPixelsValue}</span>
           </div>
           <div>
-            <span class="text-[#7D7D7D] block text-[10px]">ASPECT RATIO</span>
-            <span class="text-white font-bold">2:3 (1:1.5)</span>
+            <span class="text-[#7D7D7D] block text-[10px]">{copy.hero.statAspectRatioLabel}</span>
+            <span class="text-white font-bold">{copy.hero.statAspectRatioValue}</span>
           </div>
         </div>
       </div>
@@ -56,9 +61,9 @@
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
               <span class="w-2 h-2 bg-[#FFC000]"></span>
-              1. SELECT PHOTO
+              {copy.step1.title}
             </h2>
-            <span class="text-[10px] font-mono text-[#7D7D7D]">JPEG &bull; PNG &bull; WEBP</span>
+            <span class="text-[10px] font-mono text-[#7D7D7D]">{copy.step1.formats}</span>
           </div>
 
           <!-- Drag and drop zone -->
@@ -74,39 +79,39 @@
                 </svg>
               </div>
               <p class="text-xs font-bold text-white uppercase tracking-wider">
-                DROP IMAGE HERE OR <span class="text-[#FFC000]">BROWSE FILE</span>
+                {copy.step1.dropPrefix} <span class="text-[#FFC000]">{copy.step1.dropHighlight}</span>
               </p>
-              <p class="text-[10px] text-[#7D7D7D]">Never uploaded to any server. Processed 100% locally.</p>
+              <p class="text-[10px] text-[#7D7D7D]">{copy.step1.privacyNote}</p>
             </div>
           </div>
 
           <!-- Sample Photo Quick-Loads -->
           <div class="mt-4 pt-3 border-t border-[#202020]">
-            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">OR TRY SAMPLE IMAGES:</span>
+            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">{copy.step1.sampleHeading}</span>
             <div class="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 id="sample-portrait"
                 class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
               >
-                <span class="text-white block font-bold">Phone (4:3)</span>
-                <span class="text-[9px] text-[#7D7D7D]">Portrait</span>
+                <span class="text-white block font-bold">{copy.step1.samplePortraitTitle}</span>
+                <span class="text-[9px] text-[#7D7D7D]">{copy.step1.samplePortraitSub}</span>
               </button>
               <button
                 type="button"
                 id="sample-landscape"
                 class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
               >
-                <span class="text-white block font-bold">Landscape</span>
-                <span class="text-[9px] text-[#7D7D7D]">16:9 Banner</span>
+                <span class="text-white block font-bold">{copy.step1.sampleLandscapeTitle}</span>
+                <span class="text-[9px] text-[#7D7D7D]">{copy.step1.sampleLandscapeSub}</span>
               </button>
               <button
                 type="button"
                 id="sample-square"
                 class="bg-[#202020] hover:bg-[#313131] text-[11px] py-1.5 px-2 text-left border border-transparent hover:border-[#FFC000] transition-colors"
               >
-                <span class="text-white block font-bold">Square (1:1)</span>
-                <span class="text-[9px] text-[#7D7D7D]">Instagram</span>
+                <span class="text-white block font-bold">{copy.step1.sampleSquareTitle}</span>
+                <span class="text-[9px] text-[#7D7D7D]">{copy.step1.sampleSquareSub}</span>
               </button>
             </div>
           </div>
@@ -117,7 +122,7 @@
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
               <span class="w-2 h-2 bg-[#FFC000]"></span>
-              2. FRAMING & FIT MODE
+              {copy.step2.title}
             </h2>
           </div>
 
@@ -128,10 +133,10 @@
               class="fit-mode-btn bg-[#202020] border-2 border-[#FFC000] text-left p-3 transition-colors active"
             >
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white uppercase">CROP TO FILL</span>
+                <span class="text-xs font-bold text-white uppercase">{copy.step2.modeFillTitle}</span>
                 <span class="w-2 h-2 bg-[#FFC000]"></span>
               </div>
-              <p class="text-[10px] text-[#969696] leading-tight">Fills whole 4x6. No white borders. Adjustable crop.</p>
+              <p class="text-[10px] text-[#969696] leading-tight">{copy.step2.modeFillDesc}</p>
             </button>
 
             <button
@@ -140,10 +145,10 @@
               class="fit-mode-btn bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
             >
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white uppercase">FIT & BORDER</span>
+                <span class="text-xs font-bold text-white uppercase">{copy.step2.modeFitTitle}</span>
                 <span class="w-2 h-2 bg-transparent"></span>
               </div>
-              <p class="text-[10px] text-[#969696] leading-tight">No crop. Keeps full photo with letterbox border.</p>
+              <p class="text-[10px] text-[#969696] leading-tight">{copy.step2.modeFitDesc}</p>
             </button>
 
             <button
@@ -152,10 +157,10 @@
               class="fit-mode-btn bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
             >
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white uppercase">2-UP (TWO 3X4)</span>
+                <span class="text-xs font-bold text-white uppercase">{copy.step2.mode2upTitle}</span>
                 <span class="w-2 h-2 bg-transparent"></span>
               </div>
-              <p class="text-[10px] text-[#969696] leading-tight">Prints two 3x4 photos on one 4x6 print sheet.</p>
+              <p class="text-[10px] text-[#969696] leading-tight">{copy.step2.mode2upDesc}</p>
             </button>
 
             <button
@@ -164,31 +169,31 @@
               class="fit-mode-btn bg-[#202020] border-2 border-transparent hover:border-[#494949] text-left p-3 transition-colors"
             >
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white uppercase">4-UP (WALLETS)</span>
+                <span class="text-xs font-bold text-white uppercase">{copy.step2.mode4upTitle}</span>
                 <span class="w-2 h-2 bg-transparent"></span>
               </div>
-              <p class="text-[10px] text-[#969696] leading-tight">Prints four 2x3 wallet photos on one 4x6 sheet.</p>
+              <p class="text-[10px] text-[#969696] leading-tight">{copy.step2.mode4upDesc}</p>
             </button>
           </div>
 
           <!-- Sub-options: Border Color (For Fit & Contain) -->
           <div id="border-color-options" class="hidden border-t border-[#202020] pt-3">
-            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">LETTERBOX BORDER COLOR:</span>
+            <span class="text-[10px] text-[#7D7D7D] uppercase font-mono block mb-2">{copy.step2.borderColorLabel}</span>
             <div class="flex items-center gap-3">
               <label class="flex items-center gap-2 cursor-pointer text-xs">
                 <input type="radio" name="border-color" value="#FFFFFF" checked class="accent-[#FFC000]" />
                 <span class="w-4 h-4 bg-white border border-[#494949] inline-block"></span>
-                <span>White Classic</span>
+                <span>{copy.step2.borderWhite}</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer text-xs">
                 <input type="radio" name="border-color" value="#000000" class="accent-[#FFC000]" />
                 <span class="w-4 h-4 bg-black border border-[#494949] inline-block"></span>
-                <span>Pitch Black</span>
+                <span>{copy.step2.borderBlack}</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer text-xs">
                 <input type="radio" name="border-color" value="#F5F5F5" class="accent-[#FFC000]" />
                 <span class="w-4 h-4 bg-[#F5F5F5] border border-[#494949] inline-block"></span>
-                <span>Off-White Matte</span>
+                <span>{copy.step2.borderOffWhite}</span>
               </label>
             </div>
           </div>
@@ -196,8 +201,8 @@
           <!-- Sub-options: Crop Alignment Slider (For Fill Crop) -->
           <div id="crop-slider-options" class="border-t border-[#202020] pt-3">
             <div class="flex justify-between text-[10px] font-mono text-[#7D7D7D] mb-1">
-              <span>CROP OFFSET POSITION</span>
-              <span id="crop-offset-val">50% (CENTER)</span>
+              <span>{copy.step2.cropOffsetLabel}</span>
+              <span id="crop-offset-val">{copy.step2.cropOffsetDefault}</span>
             </div>
             <input
               type="range"
@@ -215,7 +220,7 @@
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
               <span class="w-2 h-2 bg-[#FFC000]"></span>
-              3. RESOLUTION & ORIENTATION
+              {copy.step3.title}
             </h2>
           </div>
 
@@ -226,14 +231,14 @@
               id="orient-landscape"
               class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-transparent text-[#969696] hover:text-white flex items-center justify-center gap-2"
             >
-              <span>HORIZONTAL (6&times;4")</span>
+              <span>{copy.step3.orientLandscape}</span>
             </button>
             <button
               type="button"
               id="orient-portrait"
               class="flex-1 py-2 px-3 text-xs font-bold uppercase bg-[#202020] border-2 border-[#FFC000] text-white flex items-center justify-center gap-2"
             >
-              <span>VERTICAL (4&times;6")</span>
+              <span>{copy.step3.orientPortrait}</span>
             </button>
           </div>
 
@@ -243,33 +248,33 @@
               <div class="flex items-center gap-2.5">
                 <input type="radio" name="dpi-preset" value="300" checked class="accent-[#FFC000]" />
                 <div>
-                  <span class="text-xs font-bold text-white block">300 DPI STANDARD (RECOMMENDED)</span>
-                  <span class="text-[10px] text-[#7D7D7D]">1200 &times; 1800 px &bull; Kiosks, Walgreens, CVS, Walmart</span>
+                  <span class="text-xs font-bold text-white block">{copy.step3.dpi300Title}</span>
+                  <span class="text-[10px] text-[#7D7D7D]">{copy.step3.dpi300Desc}</span>
                 </div>
               </div>
-              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#FFC000]">DEFAULT</span>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#FFC000]">{copy.step3.dpi300Badge}</span>
             </label>
 
             <label class="flex items-center justify-between p-2.5 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000] transition-colors">
               <div class="flex items-center gap-2.5">
                 <input type="radio" name="dpi-preset" value="300-bleed" class="accent-[#FFC000]" />
                 <div>
-                  <span class="text-xs font-bold text-white block">300 DPI + 0.125" BLEED MARGIN</span>
-                  <span class="text-[10px] text-[#7D7D7D]">1275 &times; 1875 px &bull; Full-bleed lab printing (No white edges)</span>
+                  <span class="text-xs font-bold text-white block">{copy.step3.dpi300BleedTitle}</span>
+                  <span class="text-[10px] text-[#7D7D7D]">{copy.step3.dpi300BleedDesc}</span>
                 </div>
               </div>
-              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#29ABE2]">PREPRESS</span>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#29ABE2]">{copy.step3.dpi300BleedBadge}</span>
             </label>
 
             <label class="flex items-center justify-between p-2.5 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000] transition-colors">
               <div class="flex items-center gap-2.5">
                 <input type="radio" name="dpi-preset" value="600" class="accent-[#FFC000]" />
                 <div>
-                  <span class="text-xs font-bold text-white block">600 DPI ULTRA HIGH DEFINITION</span>
-                  <span class="text-[10px] text-[#7D7D7D]">2400 &times; 3600 px &bull; Fine-art giclée & professional printers</span>
+                  <span class="text-xs font-bold text-white block">{copy.step3.dpi600Title}</span>
+                  <span class="text-[10px] text-[#7D7D7D]">{copy.step3.dpi600Desc}</span>
                 </div>
               </div>
-              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#969696]">PRO HD</span>
+              <span class="text-[10px] font-mono bg-[#000000] px-2 py-1 text-[#969696]">{copy.step3.dpi600Badge}</span>
             </label>
           </div>
         </div>
@@ -283,19 +288,19 @@
         <div class="bg-[#181818] border border-[#202020] p-6 relative flex flex-col h-full min-h-0 studio-preview-card">
           <div class="flex-1 min-h-0 overflow-y-auto">
 
-            <!-- Full Screen toggle (top of the print preview canvas) -->
+          <!-- Full Screen toggle (top of the print preview canvas) -->
           <div class="sticky top-0 z-10 flex justify-end bg-[#181818] pb-3">
             <button
               type="button"
               data-studio-fs-toggle
               aria-pressed="false"
-              title="Toggle full screen (Esc to exit)"
+              title={copy.preview.fullscreenTitle}
               class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#202020] hover:bg-[#313131] border border-[#313131] hover:border-[#FFC000] text-[11px] font-mono font-bold uppercase tracking-wider text-white transition-colors"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="square" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
               </svg>
-              <span data-fs-label>FULL SCREEN</span>
+              <span data-fs-label>{copy.preview.fullscreenLabel}</span>
             </button>
           </div>
           
@@ -303,13 +308,13 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#202020]">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 bg-[#FFC000] inline-block"></span>
-              <span class="text-xs font-bold text-white tracking-widest uppercase">PRINT PREVIEW CANVAS</span>
+              <span class="text-xs font-bold text-white tracking-widest uppercase">{copy.preview.canvasHeading}</span>
             </div>
             
             <!-- Live Sharpness Meter -->
             <div id="sharpness-indicator" class="flex items-center gap-2 px-2.5 py-1 bg-[#000000] border border-[#313131] text-[11px] font-mono">
-              <span class="text-[#7D7D7D]">QUALITY:</span>
-              <span id="sharpness-status" class="text-[#29ABE2] font-bold">READY (DEMO)</span>
+              <span class="text-[#7D7D7D]">{copy.preview.qualityLabel}</span>
+              <span id="sharpness-status" class="text-[#29ABE2] font-bold">{copy.preview.qualityDemo}</span>
             </div>
           </div>
 
@@ -325,7 +330,7 @@
             <div id="safe-guide-overlay" class="absolute inset-0 pointer-events-none border border-[#FFC000]/30 hidden">
               <div class="w-full h-full border-4 border-dashed border-[#FFC000]/20 flex items-center justify-center">
                 <span class="text-[10px] font-mono text-[#FFC000]/60 uppercase tracking-widest bg-black/70 px-2 py-1">
-                  0.125" BLEED SAFE ZONE
+                  {copy.preview.safeZoneLabel}
                 </span>
               </div>
             </div>
@@ -334,7 +339,7 @@
             <div id="canvas-loader" class="hidden absolute inset-0 bg-black/80 flex items-center justify-center">
               <div class="text-center space-y-2">
                 <div class="w-8 h-8 border-2 border-[#FFC000] border-t-transparent animate-spin mx-auto"></div>
-                <span class="text-xs font-mono text-white uppercase tracking-wider block">PROCESSING LOCALLY...</span>
+                <span class="text-xs font-mono text-white uppercase tracking-wider block">{copy.preview.processingLabel}</span>
               </div>
             </div>
           </div>
@@ -348,16 +353,16 @@
           <div class="mt-4 pt-3 border-t border-[#202020] flex flex-wrap items-center justify-between text-xs font-mono gap-3">
             <div class="flex items-center gap-4 text-[#969696]">
               <div>
-                <span class="text-[#7D7D7D]">OUTPUT: </span>
-                <span id="meta-resolution" class="text-white font-bold">1200 &times; 1800 PX</span>
+                <span class="text-[#7D7D7D]">{copy.preview.metaOutputLabel} </span>
+                <span id="meta-resolution" class="text-white font-bold">{copy.preview.metaOutputDefault}</span>
               </div>
               <div>
-                <span class="text-[#7D7D7D]">RATIO: </span>
-                <span class="text-white">2:3</span>
+                <span class="text-[#7D7D7D]">{copy.preview.metaRatioLabel} </span>
+                <span class="text-white">{copy.preview.metaRatioValue}</span>
               </div>
               <div>
-                <span class="text-[#7D7D7D]">PRINT: </span>
-                <span id="meta-print-size" class="text-white">4 &times; 6 IN</span>
+                <span class="text-[#7D7D7D]">{copy.preview.metaPrintLabel} </span>
+                <span id="meta-print-size" class="text-white">{copy.preview.metaPrintDefault}</span>
               </div>
             </div>
 
@@ -370,7 +375,7 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <rect x="3" y="3" width="18" height="18" stroke-width="2" />
               </svg>
-              <span>TOGGLE SAFE GUIDES</span>
+              <span>{copy.preview.toggleSafeGuides}</span>
             </button>
           </div>
 
@@ -387,7 +392,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>DOWNLOAD 4X6 PRINT (JPG)</span>
+                <span>{copy.export.downloadJpg}</span>
               </button>
 
               <!-- Secondary Ghost Button (Lossless PNG) -->
@@ -399,21 +404,21 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="square" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                <span>LOSSLESS PNG</span>
+                <span>{copy.export.downloadPng}</span>
               </button>
             </div>
 
             <!-- JPG Quality & EXIF Notice -->
             <div class="flex flex-wrap items-center justify-between text-[11px] text-[#7D7D7D] font-mono">
               <div class="flex items-center gap-2">
-                <span>JPEG QUALITY:</span>
+                <span>{copy.export.jpegQualityLabel}</span>
                 <select id="jpeg-quality" class="bg-[#202020] border border-[#313131] text-white px-2 py-0.5 text-xs">
-                  <option value="1.0" selected>100% MAXIMUM (LAB SPEC)</option>
-                  <option value="0.95">95% HIGH (BALANCED FILE)</option>
-                  <option value="0.90">90% STANDARD</option>
+                  <option value="1.0" selected>{copy.export.quality100}</option>
+                  <option value="0.95">{copy.export.quality95}</option>
+                  <option value="0.90">{copy.export.quality90}</option>
                 </select>
               </div>
-              <span class="text-[#29ABE2]">READY TO PRINT AT WALGREENS / CVS / WALMART</span>
+              <span class="text-[#29ABE2]">{copy.export.labReadyNotice}</span>
             </div>
 
           </div>
@@ -427,8 +432,13 @@
   </div>
 </div>
 
+<script type="application/json" id="studio-4x6-i18n" set:html={JSON.stringify(copy.js)}></script>
+
 <!-- Client-side Interactive Image Processing Engine -->
 <script>
+  const i18nEl = document.getElementById('studio-4x6-i18n');
+  const i18n = i18nEl ? JSON.parse(i18nEl.textContent || '{}') : {};
+
   // State
   let currentImage = null;
   let orientation = 'portrait'; // 'portrait' (4x6, default) or 'landscape' (6x4)
@@ -539,7 +549,7 @@
     ctx.fillStyle = '#000000';
     ctx.font = `bold ${Math.round(Math.min(w, h) * 0.05)}px sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText('SUBJECT', w / 2, h / 2 - 35);
+    ctx.fillText(i18n.sampleSubject || 'SUBJECT', w / 2, h / 2 - 35);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `bold ${Math.round(Math.min(w, h) * 0.07)}px sans-serif`;
@@ -564,20 +574,20 @@
     const { width: targetW, height: targetH } = getDimensions();
 
     // Update Meta text
-    metaResolution.textContent = `${targetW} × ${targetH} PX`;
-    metaPrintSize.textContent = orientation === 'landscape' ? '6 × 4 IN' : '4 × 6 IN';
+    metaResolution.textContent = `${targetW} × ${targetH} ${i18n.unitPx || 'PX'}`;
+    metaPrintSize.textContent = orientation === 'landscape' ? (i18n.printSizeLandscape || '6 × 4 IN') : (i18n.printSizePortrait || '4 × 6 IN');
 
     // Quality check
     const minDimUploaded = Math.min(currentImage.naturalWidth, currentImage.naturalHeight);
     const minDimTarget = Math.min(targetW, targetH);
     if (minDimUploaded >= minDimTarget) {
-      sharpnessStatus.textContent = 'EXCELLENT 300+ DPI';
+      sharpnessStatus.textContent = i18n.qualityExcellent || 'EXCELLENT 300+ DPI';
       sharpnessStatus.className = 'text-[#29ABE2] font-bold';
     } else if (minDimUploaded >= minDimTarget * 0.7) {
-      sharpnessStatus.textContent = 'GOOD 200+ DPI';
+      sharpnessStatus.textContent = i18n.qualityGood || 'GOOD 200+ DPI';
       sharpnessStatus.className = 'text-[#FFCE3E] font-bold';
     } else {
-      sharpnessStatus.textContent = 'LOW RES (<150 DPI)';
+      sharpnessStatus.textContent = i18n.qualityLow || 'LOW RES (<150 DPI)';
       sharpnessStatus.className = 'text-red-400 font-bold';
     }
 
@@ -939,17 +949,17 @@
 
   // Sample Buttons
   samplePortraitBtn.addEventListener('click', () => {
-    createSampleImage(1200, 1600, 'PHONE PORTRAIT', 'portrait');
+    createSampleImage(1200, 1600, i18n.samplePortraitLabel || 'PHONE PORTRAIT', 'portrait');
   });
 
   sampleLandscapeBtn.addEventListener('click', () => {
-    createSampleImage(1920, 1080, '16:9 LANDSCAPE', 'landscape');
+    createSampleImage(1920, 1080, i18n.sampleLandscapeLabel || '16:9 LANDSCAPE', 'landscape');
   });
 
   sampleSquareBtn.addEventListener('click', () => {
-    createSampleImage(1080, 1080, '1:1 SQUARE', 'square');
+    createSampleImage(1080, 1080, i18n.sampleSquareLabel || '1:1 SQUARE', 'square');
   });
 
   // Init with default demo image
-  createSampleImage(1200, 1800, 'SAMPLE PHOTO', 'portrait');
+  createSampleImage(1200, 1800, i18n.sampleDemoLabel || 'SAMPLE PHOTO', 'portrait');
 </script>

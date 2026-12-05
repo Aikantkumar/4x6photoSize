@@ -1,0 +1,270 @@
+---
+import { getLocaleStaticPaths } from '../../../../i18n/utils';
+export const getStaticPaths = getLocaleStaticPaths;
+import { getLangFromUrl, getDict } from '../../../../i18n/utils';
+import { dict as photoPassportDict } from '../../../../i18n/pages/photo-passport';
+import Layout from '../../../../layouts/Layout.astro';
+import PhotoStudioPassport from '../../../../components/PhotoStudioPassport.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = getDict(photoPassportDict, lang);
+
+const biometricRules = copy.biometricRules;
+const internationalStandards = copy.internationalStandards;
+---
+
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  activePath="/photo-sizes/2x2-passport/"
+  ogTitle={copy.meta.ogTitle}
+  ogDescription={copy.meta.ogDescription}
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/photo-sizes/2x2-passport/"
+  ogSiteName={copy.meta.ogTitle}
+  ogLocale="en_US"
+  twitterCard="summary_large_image"
+  twitterTitle={copy.meta.twitterTitle}
+  twitterDescription={copy.meta.twitterDescription}
+  twitterImage="/favicon.svg"
+  canonical="/photo-sizes/2x2-passport/"
+  robots="index, follow"
+>
+  <PhotoStudioPassport />
+
+  <!-- Biometric Guidelines & Reference -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-[#202020]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Left Column: Guidelines & Print Hack -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+            {copy.standardsEyebrow}
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            {copy.standardsHeading}
+          </h2>
+        </div>
+
+        <p class="text-sm text-[#969696] leading-relaxed" set:html={copy.standardsIntroHtml} />
+
+        <!-- Money-Saving Kiosk Tip Card -->
+        <div class="bg-[#181818] border border-[#FFC000] p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#FFC000] inline-block"></span>
+            <span class="text-xs font-bold text-white uppercase tracking-wider">
+              {copy.kioskTitle}
+            </span>
+          </div>
+          <p class="text-xs text-[#969696] leading-relaxed" set:html={copy.kioskP1Html} />
+          <p class="text-xs text-[#969696] leading-relaxed" set:html={copy.kioskP2Html} />
+        </div>
+
+        <!-- Biometric Rules Checklist -->
+        <div class="space-y-3">
+          <h3 class="text-white text-base font-bold uppercase tracking-wider">
+            {copy.biometricHeading}
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {biometricRules.map((b) => (
+              <div class="bg-[#181818] border border-[#202020] p-3.5 space-y-1">
+                <span class="text-[#FFC000] font-bold block">{b.rule}</span>
+                <p class="text-[#7D7D7D] text-[11px] leading-relaxed">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: International Country Comparison Table -->
+      <div class="lg:col-span-5 space-y-4">
+        <div>
+          <span class="text-[10px] font-mono text-[#29ABE2] uppercase tracking-widest block mb-1">
+            {copy.comparisonEyebrow}
+          </span>
+          <h2 class="text-xl font-extrabold uppercase text-white font-['Chakra_Petch',sans-serif]">
+            {copy.comparisonHeading}
+          </h2>
+        </div>
+
+        <div class="bg-[#181818] border border-[#202020] divide-y divide-[#202020]">
+          {internationalStandards.map((item) => (
+            <div class="p-3.5 hover:bg-[#1f1f1f] transition-colors">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-white uppercase">{item.country}</span>
+                <span class="text-[10px] font-mono bg-[#000000] px-2 py-0.5 text-[#FFC000]">
+                  {item.pixels300}
+                </span>
+              </div>
+              <div class="text-[11px] text-[#29ABE2] font-mono">
+                {item.dimensions} ({item.ratio})
+              </div>
+              <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.notes}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="p-4 bg-[#181818] border border-[#202020] flex items-center justify-between">
+          <span class="text-xs text-[#969696]">{copy.printSheetLabel}</span>
+          <a
+            href="/"
+            class="text-xs font-bold text-[#FFC000] hover:text-[#FFCE3E] uppercase tracking-wider flex items-center gap-1"
+          >
+            {copy.printSheetCta}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO Content: 2x2 Passport Photo Size Guide -->
+  <section id="2x2-passport-photo-size-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
+    <div class="mb-12">
+      <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
+        {copy.guideBadge}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
+        {copy.guideHeadingPrefix} <span class="text-[#FFC000]">{copy.guideHeadingHighlight}</span>
+      </h2>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4">
+        {copy.guideP1}
+      </p>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl" set:html={copy.guideP2Html} />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <!-- What is 2x2 passport photo size -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.whatIsTitle}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.whatIsDescHtml} />
+
+        <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
+          {copy.whatIsSpecs.map((row) => (
+            <div class={`flex justify-between border-b border-[#313131] pb-2 ${row.colorClass ? `border-${row.colorClass}` : ''}`}>
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Pixels / resolution -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.pixelsTitle}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.pixelsIntroHtml} />
+        <ul class="space-y-3 text-[#969696] text-sm font-mono mb-6">
+          {copy.pixelsRows.map((row) => (
+            <li class={`flex justify-between bg-[#202020] p-3 border border-[#313131] ${row.colorClass ? `border-${row.colorClass}` : ''}`}>
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.pixelsOutroHtml} />
+      </div>
+    </div>
+
+    <!-- How to use converter / online -->
+    <div class="bg-[#181818] border border-[#202020] p-10 mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-white uppercase font-mono border-b border-[#202020] pb-2">
+            {copy.howToTitle}
+          </h3>
+          <p class="text-[#7D7D7D] text-xs mt-1 font-mono">
+            {copy.howToSubtitle}
+          </p>
+        </div>
+      </div>
+      <ol class="list-decimal list-inside space-y-4 text-[#969696] text-sm leading-relaxed max-w-3xl">
+        {copy.howToSteps.map((step) => (
+          <li>
+            <span class="text-white font-bold">{step.bold}</span> {step.text}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- Common questions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.cmMmTitle}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.cmMmDescHtml} />
+        <div class="mt-5 space-y-2 text-[#969696] text-sm font-mono">
+          {copy.cmMmRows.map((row) => (
+            <div class="flex justify-between bg-[#202020] p-3 border border-[#313131]">
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.globalCompTitle}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed">{copy.globalCompDesc}</p>
+        <div class="mt-5 space-y-2 text-[#969696] text-sm font-mono">
+          {copy.globalCompRows.map((row) => (
+            <div class="flex justify-between bg-[#202020] p-3 border border-[#313131]">
+              <span class="text-[#7D7D7D]">{row.label}</span>
+              <span class="text-[#FFC000] font-bold">{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="max-w-4xl">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.faqTitle}
+      </h3>
+      <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
+        {copy.faqs.map((item) => (
+          <div class="bg-[#181818] border border-[#202020] p-5">
+            <p class="text-white font-bold mb-2">{item.q}</p>
+            <p class="text-[#969696]">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Best practices -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.bestPracticesTitle}
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
+        {copy.bestPractices.map((item) => (
+          <div class="bg-[#202020] border border-[#313131] p-5">
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{item.title}</span>
+            {item.desc}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+          {copy.ctaEyebrow}
+        </span>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+          {copy.ctaTitlePrefix} <span class="text-[#FFC000]">{copy.ctaTitleHighlight}</span>
+        </h3>
+      </div>
+      <a href="/photo-sizes/2x2-passport/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        {copy.ctaButton}
+      </a>
+    </div>
+  </section>
+</Layout>

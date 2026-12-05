@@ -1,0 +1,929 @@
+---
+import { getLocaleStaticPaths } from '../../../i18n/utils';
+export const getStaticPaths = getLocaleStaticPaths;
+import Layout from '../../../layouts/Layout.astro';
+
+// Comprehensive, verified photo size specifications
+const photoSizes = [
+  // Standard Prints
+  {
+    category: 'standard',
+    name: '2.5 × 3.5 in (Wallet)',
+    tag: 'WALLET',
+    inches: '2.5 × 3.5 in',
+    mm: '63.5 × 88.9 mm',
+    cm: '6.35 × 8.89 cm',
+    ratio: '5:7 (1:1.40)',
+    px300: '750 × 1050 px',
+    px150: '375 × 525 px',
+    px600: '1500 × 2100 px',
+    megapixels: '0.8 MP',
+    sensorCrop: 'Crops ~6.7% from 3:2 camera sensors; fits wallet sleeves perfectly.',
+    useCases: 'Pocket photo albums, student wallets, keepsake gifts, badge inserts.',
+    frameAvailability: 'Specialty multi-aperture collage frames or wallet sleeves.'
+  },
+  {
+    category: 'standard',
+    name: '3.5 × 5 in (3R)',
+    tag: 'VINTAGE 3R',
+    inches: '3.5 × 5.0 in',
+    mm: '88.9 × 127.0 mm',
+    cm: '8.89 × 12.7 cm',
+    ratio: '7:10 (1:1.43)',
+    px300: '1050 × 1500 px',
+    px150: '525 × 750 px',
+    px600: '2100 × 3000 px',
+    megapixels: '1.6 MP',
+    sensorCrop: 'Minor 4.7% crop from 3:2 files. Traditional vintage snapshot standard.',
+    useCases: 'Classic family photo albums, archival reprints, scrapbooks.',
+    frameAvailability: 'Standard small desk frames.'
+  },
+  {
+    category: 'standard',
+    name: '4 × 6 in (4R)',
+    tag: 'GLOBAL FLAGSHIP',
+    isFlagship: true,
+    inches: '4.0 × 6.0 in',
+    mm: '101.6 × 152.4 mm',
+    cm: '10.16 × 15.24 cm',
+    ratio: '2:3 (1:1.50)',
+    px300: '1200 × 1800 px',
+    px150: '600 × 900 px',
+    px600: '2400 × 3600 px',
+    megapixels: '2.2 MP',
+    sensorCrop: 'PERFECT 0% CROP on 35mm full-frame and APS-C DSLRs/mirrorless. 4:3 phones crop 11.1%.',
+    useCases: 'Universal snapshot standard, postal cards, photo albums, kiosk prints worldwide.',
+    frameAvailability: 'Every retail store, frame shop, and photo kiosk on Earth.'
+  },
+  {
+    category: 'standard',
+    name: '4 × 5.33 in (4D Digital)',
+    tag: 'PHONE NATIVE',
+    inches: '4.0 × 5.33 in',
+    mm: '101.6 × 135.5 mm',
+    cm: '10.16 × 13.55 cm',
+    ratio: '3:4 (1:1.33)',
+    px300: '1200 × 1600 px',
+    px150: '600 × 800 px',
+    px600: '2400 × 3200 px',
+    megapixels: '1.9 MP',
+    sensorCrop: 'PERFECT 0% CROP for iPhone, iPad, and Micro Four Thirds sensors.',
+    useCases: 'Uncropped prints directly from smartphone rolls without losing heads or edges.',
+    frameAvailability: 'Digital print specialty frames or matted 5x7 frames.'
+  },
+  {
+    category: 'standard',
+    name: '5 × 7 in (5R)',
+    tag: 'DESK FRAME',
+    inches: '5.0 × 7.0 in',
+    mm: '127.0 × 177.8 mm',
+    cm: '12.7 × 17.78 cm',
+    ratio: '5:7 (1:1.40)',
+    px300: '1500 × 2100 px',
+    px150: '750 × 1050 px',
+    px600: '3000 × 4200 px',
+    megapixels: '3.2 MP',
+    sensorCrop: 'Requires ~6.7% crop along length from 3:2 camera files; 5% crop from 4:3 phones.',
+    useCases: 'Desk frames, mantelpiece displays, graduation announcements, wedding invitations.',
+    frameAvailability: 'Ubiquitous worldwide standard size for desk and tabletop frames.'
+  },
+  {
+    category: 'standard',
+    name: '8 × 10 in (8R)',
+    tag: 'PORTRAIT & WALL',
+    inches: '8.0 × 10.0 in',
+    mm: '203.2 × 254.0 mm',
+    cm: '20.32 × 25.4 cm',
+    ratio: '4:5 (1:1.25)',
+    px300: '2400 × 3000 px',
+    px150: '1200 × 1500 px',
+    px600: '4800 × 6000 px',
+    megapixels: '7.2 MP',
+    sensorCrop: 'Substantial 16.7% crop from 3:2 files; close 6.25% crop from 4:3 smartphone captures.',
+    useCases: 'Formal school portraits, family gallery walls, diplomas, certificate matting.',
+    frameAvailability: 'Universal standard frame size with massive selection everywhere.'
+  },
+  {
+    category: 'standard',
+    name: '8.5 × 11 in (Letter)',
+    tag: 'OFFICE PRINT',
+    inches: '8.5 × 11.0 in',
+    mm: '215.9 × 279.4 mm',
+    cm: '21.59 × 27.94 cm',
+    ratio: '1:1.294',
+    px300: '2550 × 3300 px',
+    px150: '1275 × 1650 px',
+    px600: '5100 × 6600 px',
+    megapixels: '8.4 MP',
+    sensorCrop: 'Requires 13.7% crop from 3:2 captures. Matches US Letter desktop photo paper.',
+    useCases: 'Home inkjet photo paper, portfolio presentations, document photo attachments.',
+    frameAvailability: 'Certificate and document frames widely available.'
+  },
+  // Large Format / Wall Art
+  {
+    category: 'large',
+    name: '11 × 14 in',
+    tag: 'GALLERY ART',
+    inches: '11.0 × 14.0 in',
+    mm: '279.4 × 355.6 mm',
+    cm: '27.94 × 35.56 cm',
+    ratio: '11:14 (1:1.273)',
+    px300: '3300 × 4200 px',
+    px150: '1650 × 2100 px',
+    px600: '6600 × 8400 px',
+    megapixels: '13.9 MP',
+    sensorCrop: 'Requires 15.2% crop from 3:2 sensors. Excellent mid-sized gallery wall piece.',
+    useCases: 'Living room statement frames, wedding portrait master prints, gallery exhibitions.',
+    frameAvailability: 'Readily stocked in all department and art supply stores.'
+  },
+  {
+    category: 'large',
+    name: '12 × 18 in',
+    tag: 'NATIVE 3:2 POSTER',
+    inches: '12.0 × 18.0 in',
+    mm: '304.8 × 457.2 mm',
+    cm: '30.48 × 45.72 cm',
+    ratio: '2:3 (1:1.50)',
+    px300: '3600 × 5400 px',
+    px150: '1800 × 2700 px',
+    px600: '7200 × 10800 px',
+    megapixels: '19.4 MP',
+    sensorCrop: 'PERFECT 0% CROP for DSLR/mirrorless files. Scales 4x6 up exactly 300%.',
+    useCases: 'Uncropped landscape photography, concert posters, fine-art photographic prints.',
+    frameAvailability: 'Common poster frame size.'
+  },
+  {
+    category: 'large',
+    name: '16 × 20 in',
+    tag: 'STATEMENT WALL',
+    inches: '16.0 × 20.0 in',
+    mm: '406.4 × 508.0 mm',
+    cm: '40.64 × 50.8 cm',
+    ratio: '4:5 (1:1.25)',
+    px300: '4800 × 6000 px',
+    px150: '2400 × 3000 px',
+    px600: '9600 × 12000 px',
+    megapixels: '28.8 MP',
+    sensorCrop: 'Requires 16.7% crop from 3:2 sensors. Scales 8x10 up exactly 200%.',
+    useCases: 'Over-the-fireplace art, executive portraits, centerpiece museum-grade canvas.',
+    frameAvailability: 'Standard large wall frame size.'
+  },
+  {
+    category: 'large',
+    name: '16 × 24 in',
+    tag: 'UNCROPPED 3:2',
+    inches: '16.0 × 24.0 in',
+    mm: '406.4 × 609.6 mm',
+    cm: '40.64 × 60.96 cm',
+    ratio: '2:3 (1:1.50)',
+    px300: '4800 × 7200 px',
+    px150: '2400 × 3600 px',
+    px600: '9600 × 14400 px',
+    megapixels: '34.6 MP',
+    sensorCrop: 'PERFECT 0% CROP for 35mm sensors. Scales 4x6 up exactly 400%.',
+    useCases: 'High-end travel and landscape wall art, commercial display prints.',
+    frameAvailability: 'Widely stocked online and at custom framing studios.'
+  },
+  {
+    category: 'large',
+    name: '20 × 30 in',
+    tag: 'EXHIBITION PRINT',
+    inches: '20.0 × 30.0 in',
+    mm: '508.0 × 762.0 mm',
+    cm: '50.8 × 76.2 cm',
+    ratio: '2:3 (1:1.50)',
+    px300: '6000 × 9000 px',
+    px150: '3000 × 4500 px',
+    px600: '12000 × 18000 px',
+    megapixels: '54.0 MP',
+    sensorCrop: 'PERFECT 0% CROP for 35mm cameras. Scales 4x6 up exactly 500%.',
+    useCases: 'Fine art gallery exhibitions, luxury residence entryways, commercial murals.',
+    frameAvailability: 'Standard large poster and art frame size.'
+  },
+  {
+    category: 'large',
+    name: '24 × 36 in',
+    tag: 'MAX ARCHITECTURAL',
+    inches: '24.0 × 36.0 in',
+    mm: '609.6 × 914.4 mm',
+    cm: '60.96 × 91.44 cm',
+    ratio: '2:3 (1:1.50)',
+    px300: '7200 × 10800 px',
+    px150: '3600 × 5400 px',
+    px600: '14400 × 21600 px',
+    megapixels: '77.8 MP',
+    sensorCrop: 'PERFECT 0% CROP for 35mm sensors. 6× the physical length of a 4x6.',
+    useCases: 'Epic landscape panoramas, architectural photo displays, theatrical posters.',
+    frameAvailability: 'Universal standard maximum stock frame size.'
+  },
+  // Square Formats
+  {
+    category: 'square',
+    name: '4 × 4 in',
+    tag: 'MINI SQUARE',
+    inches: '4.0 × 4.0 in',
+    mm: '101.6 × 101.6 mm',
+    cm: '10.16 × 10.16 cm',
+    ratio: '1:1 Square',
+    px300: '1200 × 1200 px',
+    px150: '600 × 600 px',
+    px600: '2400 × 2400 px',
+    megapixels: '1.4 MP',
+    sensorCrop: 'Square crop: loses 33.3% of width on 3:2 images; 25% on 4:3 images.',
+    useCases: 'Instagram feed prints, refrigerator magnets, collage memory grids.',
+    frameAvailability: 'Square desktop collage frames.'
+  },
+  {
+    category: 'square',
+    name: '5 × 5 in',
+    tag: 'GREETING SQUARE',
+    inches: '5.0 × 5.0 in',
+    mm: '127.0 × 127.0 mm',
+    cm: '12.7 × 12.7 cm',
+    ratio: '1:1 Square',
+    px300: '1500 × 1500 px',
+    px150: '750 × 750 px',
+    px600: '3000 × 3000 px',
+    megapixels: '2.3 MP',
+    sensorCrop: 'Square crop: loses 33.3% width from 3:2; 25% from 4:3.',
+    useCases: 'Square greeting cards, holiday cards, decorative tabletop displays.',
+    frameAvailability: 'Square frame collections.'
+  },
+  {
+    category: 'square',
+    name: '8 × 8 in',
+    tag: 'PHOTO BOOK SQUARE',
+    inches: '8.0 × 8.0 in',
+    mm: '203.2 × 203.2 mm',
+    cm: '20.32 × 20.32 cm',
+    ratio: '1:1 Square',
+    px300: '2400 × 2400 px',
+    px150: '1200 × 1200 px',
+    px600: '4800 × 4800 px',
+    megapixels: '5.8 MP',
+    sensorCrop: 'Square crop: 33.3% cropped on 3:2 sensor captures.',
+    useCases: 'Hardcover square photo book covers, grid gallery walls (e.g. 9-up layout).',
+    frameAvailability: 'Standard square frame size.'
+  },
+  {
+    category: 'square',
+    name: '12 × 12 in',
+    tag: 'SCRAPBOOK & VINYL',
+    inches: '12.0 × 12.0 in',
+    mm: '304.8 × 304.8 mm',
+    cm: '30.48 × 30.48 cm',
+    ratio: '1:1 Square',
+    px300: '3600 × 3600 px',
+    px150: '1800 × 1800 px',
+    px600: '7200 × 7200 px',
+    megapixels: '13.0 MP',
+    sensorCrop: 'Square crop. Exactly matches 12" LP vinyl album cover sleeves.',
+    useCases: 'Scrapbook album pages, album cover artwork prints, statement wall grids.',
+    frameAvailability: 'Standard vinyl record frame size.'
+  },
+  // Panoramic Formats
+  {
+    category: 'panoramic',
+    name: '4 × 10 in',
+    tag: 'MINI PANORAMA',
+    inches: '4.0 × 10.0 in',
+    mm: '101.6 × 254.0 mm',
+    cm: '10.16 × 25.4 cm',
+    ratio: '2:5 (1:2.50)',
+    px300: '1200 × 3000 px',
+    px150: '600 × 1500 px',
+    px600: '2400 × 6000 px',
+    megapixels: '3.6 MP',
+    sensorCrop: 'Aggressive crop or stitched panoramic capture.',
+    useCases: 'Compact panoramic desk art, team roster panoramas, skyline prints.',
+    frameAvailability: 'Panoramic specialty frames.'
+  },
+  {
+    category: 'panoramic',
+    name: '8 × 24 in',
+    tag: 'HORIZON MURAL',
+    inches: '8.0 × 24.0 in',
+    mm: '203.2 × 609.6 mm',
+    cm: '20.32 × 60.96 cm',
+    ratio: '1:3 (1:3.00)',
+    px300: '2400 × 7200 px',
+    px150: '1200 × 3600 px',
+    px600: '4800 × 14400 px',
+    megapixels: '17.3 MP',
+    sensorCrop: 'Stitched multi-frame panorama or extreme wide-angle crop.',
+    useCases: 'Landscape horizon murals, mountain vistas, panoramic cityscapes.',
+    frameAvailability: 'Wide panoramic frames.'
+  },
+  // Biometric / Passports
+  {
+    category: 'biometric',
+    name: 'US Passport / Visa (2 × 2 in)',
+    tag: 'US STATE DEPT',
+    inches: '2.0 × 2.0 in',
+    mm: '50.8 × 50.8 mm (51 × 51 mm)',
+    cm: '5.08 × 5.08 cm',
+    ratio: '1:1 Square',
+    px300: '600 × 600 px',
+    px150: '300 × 300 px',
+    px600: '1200 × 1200 px',
+    megapixels: '0.36 MP',
+    sensorCrop: 'Must be centered with eyes 1.125 to 1.375 in from bottom, head height 1 to 1.375 in.',
+    useCases: 'US Passport, Green Card (USCIS Form I-551), US Visa (DS-160), Naturalization.',
+    frameAvailability: 'Official submission only (or printed 6-up on 4x6 photo paper).'
+  },
+  {
+    category: 'biometric',
+    name: 'UK / EU / Schengen / India (35 × 45 mm)',
+    tag: 'ICAO DOC 9303',
+    inches: '1.38 × 1.77 in',
+    mm: '35.0 × 45.0 mm',
+    cm: '3.5 × 4.5 cm',
+    ratio: '7:9 (1:1.286)',
+    px300: '413 × 531 px',
+    px150: '207 × 266 px',
+    px600: '827 × 1063 px',
+    megapixels: '0.22 MP',
+    sensorCrop: 'Head length must measure 32 mm to 36 mm (70%–80% of photo height). Off-white/cream/light grey bg.',
+    useCases: 'UK HMPO passport, Schengen visa, Indian passport/OCI, Australian and NZ travel docs.',
+    frameAvailability: 'Official biometric submission / identity cards.'
+  },
+  {
+    category: 'biometric',
+    name: 'Canada Passport (50 × 70 mm)',
+    tag: 'GOV CANADA',
+    inches: '1.97 × 2.76 in',
+    mm: '50.0 × 70.0 mm',
+    cm: '5.0 × 7.0 cm',
+    ratio: '5:7 (1:1.40)',
+    px300: '591 × 827 px',
+    px150: '295 × 413 px',
+    px600: '1181 × 1654 px',
+    megapixels: '0.49 MP',
+    sensorCrop: 'Face must measure between 31 mm and 36 mm from chin to crown of head.',
+    useCases: 'Canadian Passport and Permanent Resident (PR) card applications.',
+    frameAvailability: 'Official submission with commercial studio stamp on rear.'
+  }
+];
+
+const sensorAspectRatios = [
+  {
+    name: '3:2 (1.50)',
+    cameras: '35mm Film, Full-Frame DSLRs (Sony, Canon, Nikon), APS-C Cameras',
+    perfectFit: '4x6, 12x18, 16x24, 20x30, 24x36',
+    cropNote: 'Fits 4x6 without 1 single pixel cropped. Loses 16.7% height on 8x10 prints.'
+  },
+  {
+    name: '4:3 (1.33)',
+    cameras: 'Apple iPhone, iPad, Android Phones (default), Micro Four Thirds (Olympus, Panasonic)',
+    perfectFit: '4D (4x5.33 in), 8.5x11, 18x24 (Arch C)',
+    cropNote: 'Needs ~11.1% crop on 4x6 snapshot prints. Nearly identical to 8x10 (only 6.25% crop).'
+  },
+  {
+    name: '16:9 (1.78)',
+    cameras: 'Smartphone Cinematic/Video mode, 4K video stills, GoPro wide-angle',
+    perfectFit: 'Panoramas, desktop wallpapers, digital widescreen frames',
+    cropNote: 'Requires significant 15.6% cropping to fit standard 4x6 prints.'
+  },
+  {
+    name: '1:1 (1.00)',
+    cameras: 'Medium format Hasselblad 6x6, square smartphone capture mode, Instagram',
+    perfectFit: '4x4, 5x5, 8x8, 12x12, 2x2 Passport',
+    cropNote: 'Zero crop on square photo frames; requires heavy 33.3% horizontal crop on 4x6.'
+  }
+];
+
+const viewingDistances = [
+  { distance: '10 – 12 inches (25 – 30 cm)', context: 'Handheld photo album, 4x6 snapshot, smartphone screen', minDPI: '300 DPI', targetPPI: '300 – 600 PPI' },
+  { distance: '2 – 3 feet (0.6 – 1.0 m)', context: 'Tabletop framed photo, 8x10 desk portrait, desktop monitor', minDPI: '180 DPI', targetPPI: '200 – 300 PPI' },
+  { distance: '4 – 6 feet (1.2 – 1.8 m)', context: 'Living room wall art, 16x20 & 24x36 framed prints', minDPI: '120 DPI', targetPPI: '150 – 200 PPI' },
+  { distance: '10+ feet (3.0+ m)', context: 'Large exhibition prints, commercial canvas murals, billboards', minDPI: '60 DPI', targetPPI: '75 – 100 PPI' },
+];
+---
+
+<Layout
+  title="Photo Sizes Reference Library: Dimensions, Pixels & Aspect Ratios | PrecisionPrint"
+  description="Authoritative, verified photo print size reference guide. Exact pixel dimensions at 300, 150, and 600 DPI, sensor aspect ratio compatibility (3:2 vs 4:3), and ICAO biometric standards."
+  activePath="/photo-sizes/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Breadcrumb & Header -->
+    <div class="mb-10">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-3">
+        <a href="/" class="hover:text-[#FFC000] transition-colors">HOME</a>
+        <span>/</span>
+        <a href="/size-library/" class="hover:text-[#FFC000] transition-colors">SIZE LIBRARY</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">PHOTO SIZES REFERENCE</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-6">
+        <div>
+          <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-2">
+            CANONICAL REFERENCE &bull; STANDARDS AUDITED 2026
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight">
+            PHOTO SIZES <span class="text-[#FFC000]">REFERENCE LIBRARY</span>
+          </h1>
+          <p class="text-sm text-[#969696] mt-2 max-w-3xl leading-relaxed">
+            The complete technical index of photographic print formats, exact pixel dimensions at 300, 150, and 600 DPI, camera sensor crop calculations, and international biometric standards.
+          </p>
+        </div>
+        
+        <!-- Quick stats summary card -->
+        <div class="bg-[#181818] border border-[#202020] p-4 flex gap-6 text-xs font-mono">
+          <div>
+            <div class="text-[#7D7D7D] text-[10px]">VERIFIED FORMATS</div>
+            <div class="text-white text-lg font-bold">22 STANDARDS</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">LAB BENCHMARK</div>
+            <div class="text-[#29ABE2] text-lg font-bold">300 DPI</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">FLAGSHIP SNAPSHOT</div>
+            <div class="text-[#FFC000] text-lg font-bold">4 × 6 IN (2:3)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Jump Sub-bar -->
+    <div class="bg-[#181818] border border-[#202020] p-3 mb-10 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 text-[#7D7D7D] font-mono text-[11px]">
+        <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>JUMP TO SECTION:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+        <a href="#master-table" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+          Master Dimension Table
+        </a>
+        <a href="#sensor-ratios" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+          Camera Sensor & Crop Guide
+        </a>
+        <a href="#viewing-distance" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+          Resolution vs Distance
+        </a>
+        <a href="#passport-biometrics" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+          Biometrics & Passports
+        </a>
+        <a href="#sources" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+          Audit & Sources
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Filter & Search Controls -->
+    <div id="master-table" class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-[#FFC000]"></span>
+            MASTER PHOTO PRINT SPECIFICATIONS TABLE
+          </h2>
+          <p class="text-xs text-[#7D7D7D] mt-1 font-mono">
+            Physical dimensions, aspect ratios, exact pixel dimensions, and camera sensor crop characteristics.
+          </p>
+        </div>
+        <!-- Real-time table search input -->
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="photo-search"
+            placeholder="FILTER SIZES (e.g. 4x6, 8x10)..."
+            class="w-full bg-[#181818] border border-[#313131] focus:border-[#FFC000] px-3 py-1.5 text-xs text-white placeholder-[#7D7D7D] font-mono outline-none transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-1 mb-4 border-b border-[#202020] pb-2 text-xs font-mono" id="category-tabs">
+        <button type="button" data-filter="all" class="px-3 py-1.5 bg-[#FFC000] text-black font-bold uppercase transition-colors filter-tab-btn">
+          ALL SIZES (22)
+        </button>
+        <button type="button" data-filter="standard" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
+          STANDARD PRINTS
+        </button>
+        <button type="button" data-filter="large" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
+          WALL & LARGE FORMAT
+        </button>
+        <button type="button" data-filter="square" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
+          SQUARE (1:1)
+        </button>
+        <button type="button" data-filter="panoramic" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
+          PANORAMIC
+        </button>
+        <button type="button" data-filter="biometric" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
+          PASSPORT & BIOMETRIC
+        </button>
+      </div>
+
+      <!-- Master Responsive Table -->
+      <div class="overflow-x-auto border border-[#202020] bg-[#181818]">
+        <table class="w-full text-left text-xs font-mono" id="photo-table">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3.5 font-bold text-white">FORMAT / SIZE</th>
+              <th class="p-3.5">DIMENSIONS (IN / MM)</th>
+              <th class="p-3.5">ASPECT RATIO</th>
+              <th class="p-3.5 text-[#29ABE2]">300 DPI PIXELS (LAB)</th>
+              <th class="p-3.5">150 DPI (MIN)</th>
+              <th class="p-3.5">600 DPI (ARCHIVE)</th>
+              <th class="p-3.5">SENSOR CROP BEHAVIOR</th>
+              <th class="p-3.5 text-right">ACTION</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            {photoSizes.map((item) => (
+              <tr class="hover:bg-[#202020]/70 transition-colors photo-row" data-category={item.category} data-search={`${item.name} ${item.tag} ${item.inches} ${item.mm} ${item.ratio}`}>
+                <td class="p-3.5">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white text-sm">{item.name}</span>
+                    {item.isFlagship && (
+                      <span class="bg-[#FFC000] text-black font-extrabold text-[9px] px-1.5 py-0.2 tracking-wider">
+                        FLAGSHIP
+                      </span>
+                    )}
+                  </div>
+                  <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.tag}</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <div class="text-white font-bold">{item.inches}</div>
+                  <div class="text-[10px] text-[#7D7D7D]">{item.mm}</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <span class="text-[#FFC000] font-bold">{item.ratio}</span>
+                </td>
+                <td class="p-3.5 whitespace-nowrap">
+                  <div class="text-[#29ABE2] font-bold text-sm">{item.px300}</div>
+                  <div class="text-[10px] text-[#7D7D7D]">~{item.megapixels} file size</div>
+                </td>
+                <td class="p-3.5 whitespace-nowrap text-[#969696]">
+                  {item.px150}
+                </td>
+                <td class="p-3.5 whitespace-nowrap text-[#7D7D7D]">
+                  {item.px600}
+                </td>
+                <td class="p-3.5 max-w-xs text-[11px] text-[#969696] font-sans">
+                  {item.sensorCrop}
+                </td>
+                <td class="p-3.5 text-right whitespace-nowrap">
+                  <button
+                    type="button"
+                    class="copy-dim-btn px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white text-[10px] uppercase font-mono transition-colors border border-[#313131]"
+                    data-copy={`${item.name} | ${item.inches} (${item.mm}) | ${item.px300} @ 300 DPI`}
+                  >
+                    COPY
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 2: Sensor Aspect Ratio & Crop Deep Dive -->
+    <div id="sensor-ratios" class="mt-16 pt-12 border-t border-[#202020]">
+      <div class="mb-8">
+        <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#29ABE2] px-2 py-0.5">
+          PREPRESS MATHEMATICS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+          CAMERA SENSOR RATIOS VS. <span class="text-[#FFC000]">PRINT SHAPES</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
+          Why do photos get cropped at the print lab? Digital camera sensors and photographic paper sizes originated in different eras with conflicting aspect ratios. Mismatches force either automatic cropping or unwanted white margins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {sensorAspectRatios.map((item) => (
+          <div class="bg-[#181818] border border-[#202020] p-6 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+              <span class="text-base font-bold text-white font-mono flex items-center gap-2">
+                <span class="w-2 h-2 bg-[#FFC000]"></span>
+                RATIO: {item.name}
+              </span>
+              <span class="text-[10px] font-mono bg-[#202020] text-[#29ABE2] px-2 py-0.5">
+                HARDWARE STANDARD
+              </span>
+            </div>
+            <div>
+              <div class="text-[11px] font-mono text-[#7D7D7D]">TYPICAL HARDWARE:</div>
+              <div class="text-xs text-white font-medium mt-0.5">{item.cameras}</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-mono text-[#7D7D7D]">PERFECT ZERO-CROP PRINTS:</div>
+              <div class="text-xs text-[#FFC000] font-mono font-bold mt-0.5">{item.perfectFit}</div>
+            </div>
+            <div class="bg-[#202020] p-3 text-xs text-[#969696] leading-relaxed">
+              <strong class="text-white">Crop Risk:</strong> {item.cropNote}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Photographic Golden Rule Box -->
+      <div class="mt-6 bg-[#181818] border-l-4 border-[#FFC000] p-5">
+        <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          THE 4X6 VS 8X10 CROPPING PARADOX EXPLAINED
+        </h3>
+        <p class="text-xs text-[#969696] mt-2 leading-relaxed font-sans">
+          A 4×6 photo has a ratio of <span class="text-white font-mono font-bold">2:3 (1:1.50)</span>, which exactly matches 35mm film and digital SLR/mirrorless sensors. However, an 8×10 photo has a ratio of <span class="text-white font-mono font-bold">4:5 (1:1.25)</span>. When you take an uncropped 35mm camera shot and send it to print as an 8×10, the lab is mathematically forced to slice off <strong class="text-[#FFC000]">16.7%</strong> of the total image width (800 pixels off a 2400×3600 px image). Always frame wider during shooting if planning 8×10 wall portraits.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 3: Viewing Distance & Resolution Math -->
+    <div id="viewing-distance" class="mt-16 pt-12 border-t border-[#202020]">
+      <div class="mb-8">
+        <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#29ABE2] px-2 py-0.5">
+          HUMAN VISUAL ACUITY
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+          RESOLUTION VS. <span class="text-[#FFC000]">VIEWING DISTANCE</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
+          The human eye resolves approximately 1 arcminute (1/60th of a degree). This optical constant dictates that required DPI drops proportionally as viewing distance increases. A 24×36 inch wall print does not require 300 DPI because nobody examines it from 10 inches away.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto border border-[#202020] bg-[#181818] mb-6">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3.5 font-bold text-white">VIEWING DISTANCE</th>
+              <th class="p-3.5">COMMON REAL-WORLD USE CASE</th>
+              <th class="p-3.5 text-[#FFC000]">MINIMUM ACCEPTABLE DPI</th>
+              <th class="p-3.5 text-[#29ABE2]">OPTIMAL RETINA TARGET</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            {viewingDistances.map((d) => (
+              <tr class="hover:bg-[#202020]/60 transition-colors">
+                <td class="p-3.5 font-bold text-white">{d.distance}</td>
+                <td class="p-3.5 text-[#969696] font-sans">{d.context}</td>
+                <td class="p-3.5 text-[#FFC000] font-bold">{d.minDPI}</td>
+                <td class="p-3.5 text-[#29ABE2] font-bold">{d.targetPPI}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-4 text-xs font-mono text-[#969696] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-white font-bold">OPTICAL FORMULA:</span>
+          <span class="text-[#FFC000] ml-2">DPI ≈ 3438 ÷ (Distance in inches)</span>
+        </div>
+        <div class="text-[11px] text-[#7D7D7D]">
+          Example: At 36 inches (3 ft viewing distance), required DPI = 3438 / 36 = 95.5 DPI.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Biometric & Official Passport Standards -->
+    <div id="passport-biometrics" class="mt-16 pt-12 border-t border-[#202020]">
+      <div class="mb-8">
+        <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2 py-0.5">
+          GOVERNMENT & TRAVEL SPECIFICATIONS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+          INTERNATIONAL <span class="text-[#FFC000]">PASSPORT & BIOMETRIC</span> STANDARDS
+        </h2>
+        <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
+          Biometric identity documentation strictly regulates head size, eye level height, facial expression, and background neutrality. Submitting incorrect physical or pixel dimensions causes immediate passport rejection.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- US Standard -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <h3 class="text-sm font-bold text-white uppercase font-mono">UNITED STATES</h3>
+            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">STATE DEPT</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">2.0 × 2.0 in (51 × 51 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">600 × 600 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">1.0 – 1.375 in (25 – 35 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">EYE LINE FROM BASE:</span> <span class="text-white">1.125 – 1.375 in (28 – 35 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Plain White / Off-white</span></div>
+          </div>
+          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
+            Applies to US Passports, Green Cards, Visas, and Naturalization. Spectacles/glasses prohibited since 2016.
+          </p>
+        </div>
+
+        <!-- UK / Schengen Standard -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <h3 class="text-sm font-bold text-white uppercase font-mono">UK & EU SCHENGEN</h3>
+            <span class="text-[9px] bg-[#29ABE2] text-black font-extrabold px-1.5 py-0.2 font-mono">ICAO 9303</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">35 × 45 mm (1.38 × 1.77 in)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">413 × 531 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">32 – 36 mm (70% – 80%)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">TOP MARGIN:</span> <span class="text-white">Minimum 3 mm above hair</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Light Grey / Cream</span></div>
+          </div>
+          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
+            Standard for UK HMPO, 29 European Schengen nations, India (Passport & OCI), Australia, and New Zealand.
+          </p>
+        </div>
+
+        <!-- Canada Standard -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <h3 class="text-sm font-bold text-white uppercase font-mono">CANADA</h3>
+            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">PASSPORT CAN</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">50 × 70 mm (1.97 × 2.76 in)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">591 × 827 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">31 – 36 mm (chin to crown)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">REVERSE STAMP:</span> <span class="text-white">Studio name & date required</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Plain White or Light color</span></div>
+          </div>
+          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
+            Must be taken in person by a commercial photographer with date stamped and guarantor signature on reverse.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Photo Tools Bar -->
+    <div class="mt-16 bg-[#181818] border border-[#202020] p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-[10px] font-mono uppercase bg-[#202020] text-[#FFC000] px-2 py-0.5">
+            CLIENT-SIDE PRECISION TOOLS
+          </span>
+          <h3 class="text-xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+            NEED TO RESIZE OR CROP A PHOTO TO EXACT SPECS?
+          </h3>
+          <p class="text-xs text-[#969696] mt-1 max-w-xl">
+            Use our 100% private in-browser resizing studios with zero server upload. Instant pixel perfection, bleed guides, and print packaging.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <a href="/" class="px-4 py-2 bg-[#FFC000] hover:bg-[#917300] text-black font-bold uppercase transition-colors">
+            4x6 STUDIO
+          </a>
+          <a href="/photo-sizes/5x7/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            5x7 STUDIO
+          </a>
+          <a href="/photo-sizes/8x10/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            8x10 STUDIO
+          </a>
+          <a href="/photo-sizes/2x2-passport/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            PASSPORT 2x2
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Sources, Methodology & Authority Audit -->
+    <div id="sources" class="mt-16 pt-10 border-t border-[#202020]">
+      <div class="bg-[#181818] border border-[#202020] p-6 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-4">
+          <div>
+            <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              DATA AUDIT, STANDARDS & CITATIONS
+            </h3>
+            <p class="text-[11px] text-[#7D7D7D] font-mono mt-0.5">
+              Source confidence: Derived directly from statutory dimensional standards and optical physics formulas.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-[11px]">
+            <span class="px-2 py-0.5 bg-[#202020] border border-[#313131] text-[#29ABE2]">
+              CONFIDENCE: 100% VERIFIED
+            </span>
+            <span class="text-[#7D7D7D]">
+              AUDITED: NOV 2026
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-mono">
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">U.S. STATE DEPARTMENT</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              Bureau of Consular Affairs 22 C.F.R. § 51.26 guidelines for biometric traveler identification images.
+            </p>
+            <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              travel.state.gov/photos &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">ICAO DOC 9303 STANDARDS</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              International Civil Aviation Organization Part 3: Specifications for machine-readable biometric passports.
+            </p>
+            <a href="https://www.icao.int/Security/FAL/PKD/Pages/Doc9303.aspx" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              icao.int/Doc9303 &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">ISO 12234-1 IMAGING</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              Electronic still-picture imaging removable memory standards and dimensional raster pixel ratios.
+            </p>
+            <a href="https://www.iso.org/standard/32463.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              iso.org/standard/32463 &rarr;
+            </a>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[#FFC000] font-bold">NIST HANDBOOK 44</div>
+            <p class="text-[11px] text-[#969696] font-sans">
+              National Institute of Standards and Technology Specifications for physical dimensional conversion (1 in = 25.4 mm).
+            </p>
+            <a href="https://www.nist.gov/pml/weights-and-measures/publications/nist-handbooks/handbook-44" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              nist.gov/handbook-44 &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-[#7D7D7D] font-mono border-t border-[#202020] pt-4 leading-relaxed">
+          <strong>Methodology Note:</strong> Pixel values are calculated using exact formula: <code>Pixels = Dimension (inches) × PPI</code>. Exact metric conversion follows the international treaty definition 1 inch = 25.4 mm. When sending files to commercial minilabs (Fuji Frontier, Noritsu QSS), allow for standard 1% to 2% mechanical print bleed border overcut.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</Layout>
+
+<!-- Interactive Filter & Copy Script -->
+<script>
+  // Real-time table filter & search
+  const searchInput = document.getElementById('photo-search') as HTMLInputElement | null;
+  const rows = document.querySelectorAll<HTMLTableRowElement>('.photo-row');
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-tab-btn');
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    rows.forEach((row) => {
+      const category = row.getAttribute('data-category');
+      const searchData = (row.getAttribute('data-search') || '').toLowerCase();
+
+      const matchesCategory = activeCategory === 'all' || category === activeCategory;
+      const matchesSearch = !query || searchData.includes(query);
+
+      if (matchesCategory && matchesSearch) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-[#FFC000]', 'text-black', 'font-bold');
+        b.classList.add('bg-[#181818]', 'text-[#969696]');
+      });
+      btn.classList.remove('bg-[#181818]', 'text-[#969696]');
+      btn.classList.add('bg-[#FFC000]', 'text-black', 'font-bold');
+
+      activeCategory = btn.getAttribute('data-filter') || 'all';
+      applyFilters();
+    });
+  });
+
+  // Copy dimension string
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('.copy-dim-btn');
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = 'COPIED!';
+          btn.classList.add('bg-[#29ABE2]', 'text-black');
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('bg-[#29ABE2]', 'text-black');
+          }, 1500);
+        });
+      }
+    });
+  });
+</script>

@@ -2,6 +2,8 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import { defaultLang, localeList, localeMeta } from '../i18n/ui';
+import { getLangFromUrl, stripLangFromPath, useTranslatedPath, useTranslations } from '../i18n/utils';
 
 interface Props {
   title?: string;
@@ -22,6 +24,11 @@ interface Props {
   robots?: string;
 }
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const meta = localeMeta[lang];
+
 const {
   title = '4x6 Photo Size Converter & Precision Measurement Studio',
   description = 'Resize photos to exact 4x6 print dimensions (1200x1800 px @ 300 DPI), pixel ruler, aspect ratio calculator, DPI checker, and print bleed prepress tools. 100% private in-browser.',
@@ -30,26 +37,29 @@ const {
   ogDescription = description,
   ogType = 'website',
   ogImage = '/favicon.svg',
-  ogSiteName = 'PrecisionPrint',
-  ogLocale = 'en_US',
-  ogUrl = activePath,
+  ogSiteName = t('site.name'),
+  ogLocale = meta.ogLocale,
   twitterCard = 'summary_large_image',
   twitterTitle = ogTitle,
   twitterDescription = ogDescription,
   twitterImage = ogImage,
-  canonical = activePath,
   robots = 'index, follow'
 } = Astro.props;
 
-const siteOrigin = Astro.url.origin;
-const ogUrlFull = (ogUrl || activePath).startsWith('http') ? (ogUrl || activePath) : siteOrigin + (ogUrl || activePath);
-const canonicalFull = (canonical || activePath).startsWith('http') ? (canonical || activePath) : siteOrigin + (canonical || activePath);
+const basePath = stripLangFromPath(activePath);
+const localizedPath = translatePath(basePath, lang);
+const ogUrl = Astro.props.ogUrl ? translatePath(stripLangFromPath(Astro.props.ogUrl), lang) : localizedPath;
+const canonical = Astro.props.canonical ? translatePath(stripLangFromPath(Astro.props.canonical), lang) : localizedPath;
+
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+const ogUrlFull = ogUrl.startsWith('http') ? ogUrl : siteOrigin + ogUrl;
+const canonicalFull = canonical.startsWith('http') ? canonical : siteOrigin + canonical;
 const ogImageFull = ogImage.startsWith('http') ? ogImage : siteOrigin + ogImage;
 const twitterImageFull = twitterImage.startsWith('http') ? twitterImage : siteOrigin + twitterImage;
 ---
 
 <!doctype html>
-<html lang="en" class="bg-[#000000] text-white">
+<html lang={meta.htmlLang} class="bg-[#000000] text-white">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,6 +69,10 @@ const twitterImageFull = twitterImage.startsWith('http') ? twitterImage : siteOr
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalFull} />
+    {localeList.map((l) => (
+      <link rel="alternate" hreflang={localeMeta[l].hreflang} href={siteOrigin + translatePath(basePath, l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={siteOrigin + translatePath(basePath, defaultLang)} />
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={ogTitle} />
@@ -67,6 +81,9 @@ const twitterImageFull = twitterImage.startsWith('http') ? twitterImage : siteOr
     <meta property="og:url" content={ogUrlFull} />
     <meta property="og:site_name" content={ogSiteName} />
     <meta property="og:locale" content={ogLocale} />
+    {localeList.filter((l) => l !== lang).map((l) => (
+      <meta property="og:locale:alternate" content={localeMeta[l].ogLocale} />
+    ))}
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={twitterTitle} />
@@ -80,12 +97,12 @@ const twitterImageFull = twitterImage.startsWith('http') ? twitterImage : siteOr
     />
   </head>
   <body class="min-h-screen flex flex-col bg-[#000000] text-white selection:bg-[#FFC000] selection:text-black">
-    <Header activePath={activePath} />
+    <Header activePath={basePath} />
     <main class="flex-grow">
       <slot />
     </main>
-    <Footer />
-      <script>
+    <Footer activePath={basePath} />
+    <script>
       import '../scripts/studio-layout.js';
     </script>
   </body>

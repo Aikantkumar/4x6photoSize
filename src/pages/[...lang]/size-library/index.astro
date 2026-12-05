@@ -1,0 +1,273 @@
+---
+import { getLocaleStaticPaths } from '../../../i18n/utils';
+export const getStaticPaths = getLocaleStaticPaths;
+import Layout from '../../../layouts/Layout.astro';
+
+const libraryDomains = [
+  {
+    title: 'PHOTO SIZES REFERENCE',
+    badge: 'PHOTOGRAPHY',
+    accentColor: '#FFC000',
+    href: '/photo-sizes/',
+    stats: '22 Verified Formats • 300 / 150 / 600 DPI',
+    summary: 'Master dimensional index for standard snapshots, desk frames, wall galleries, and international passport biometrics.',
+    highlights: [
+      'Standard Snapshots: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
+      'Camera Sensor Crop Analysis: 3:2 DSLR vs 4:3 Smartphone',
+      'Large Format Wall Art: 11×14, 16×20, 24×36, Panoramas',
+      'Official Passports: US 2×2", UK/EU 35×45mm, Canada 50×70mm',
+      'Viewing Distance Optical Acuity Formula (DPI = 3438 ÷ Dist)'
+    ],
+    cta: 'EXPLORE PHOTO SIZES'
+  },
+  {
+    title: 'COMMERCIAL PRINT SIZES',
+    badge: 'PREPRESS & PRESS',
+    accentColor: '#29ABE2',
+    href: '/print-sizes/',
+    stats: '18 Commercial Standards • Bleed & Safe Zones',
+    summary: 'The prepress standard for business cards, brochures, direct mail postcards, posters, banners, and USPS EDDM postal mailers.',
+    highlights: [
+      'Business Cards: US 3.5×2 in, UK/EU 85×55 mm, Square 2.5×2.5 in',
+      'Postcards & EDDM: 4×6 First-Class, 6.5×9 & 6×11 EDDM Flats',
+      'Flyers & Collateral: US Letter 8.5×11, Half-Page 5.5×8.5, A4',
+      'Folded Brochures: Tri-Fold panel math, Z-Fold, Bi-Fold 11×17',
+      '0.125" Bleed Rules, Safe Areas, and CMYK Rich Black ink formulas'
+    ],
+    cta: 'EXPLORE PRINT SIZES'
+  },
+  {
+    title: 'PAPER SIZES REFERENCE',
+    badge: 'GLOBAL STANDARDS',
+    accentColor: '#FFFFFF',
+    href: '/paper-sizes/',
+    stats: '35 Global Standards • ISO 216 & ASME Y14.1',
+    summary: 'Comprehensive metric and imperial paper catalog across ISO A-Series, B-Series, US Office, ANSI Engineering, Arch blueprints, and envelopes.',
+    highlights: [
+      'ISO 216 A-Series: A0 through A10 (Lichtenberg 1:√2 Ratio)',
+      'ISO 216 B-Series: B0 to B5 Poster & Textbook Formats',
+      'North American Office: Letter (8.5×11), Legal, Tabloid, Junior Legal',
+      'Engineering & Blueprints: ANSI A–E & Architectural Arch A–E1',
+      'Envelopes: ISO 269 (DL, C4, C5, C6) & US Commercial No. 10'
+    ],
+    cta: 'EXPLORE PAPER SIZES'
+  }
+];
+
+const featuredSizes = [
+  { name: '4×6 Photo Print', category: 'Photo', in: '4.0 × 6.0 in', mm: '101.6 × 152.4 mm', px: '1200 × 1800 px', ratio: '2:3', link: '/photo-sizes/' },
+  { name: '5×7 Photo Print', category: 'Photo', in: '5.0 × 7.0 in', mm: '127.0 × 177.8 mm', px: '1500 × 2100 px', ratio: '5:7', link: '/photo-sizes/' },
+  { name: '8×10 Photo Print', category: 'Photo', in: '8.0 × 10.0 in', mm: '203.2 × 254.0 mm', px: '2400 × 3000 px', ratio: '4:5', link: '/photo-sizes/' },
+  { name: 'US 2×2 Passport', category: 'Biometric', in: '2.0 × 2.0 in', mm: '50.8 × 50.8 mm', px: '600 × 600 px', ratio: '1:1', link: '/photo-sizes/' },
+  { name: 'US Business Card', category: 'Print', in: '3.5 × 2.0 in', mm: '88.9 × 50.8 mm', px: '1125 × 675 px (Bleed)', ratio: '7:4', link: '/print-sizes/' },
+  { name: '4×6 Postcard', category: 'Print', in: '4.0 × 6.0 in', mm: '101.6 × 152.4 mm', px: '1275 × 1875 px (Bleed)', ratio: '2:3', link: '/print-sizes/' },
+  { name: 'US Letter Flyer', category: 'Print', in: '8.5 × 11.0 in', mm: '215.9 × 279.4 mm', px: '2625 × 3375 px (Bleed)', ratio: '1:1.294', link: '/print-sizes/' },
+  { name: 'A4 Paper', category: 'Paper', in: '8.27 × 11.69 in', mm: '210.0 × 297.0 mm', px: '2480 × 3508 px', ratio: '1:√2', link: '/paper-sizes/' },
+  { name: 'US Letter Paper', category: 'Paper', in: '8.5 × 11.0 in', mm: '215.9 × 279.4 mm', px: '2550 × 3300 px', ratio: '1:1.294', link: '/paper-sizes/' },
+  { name: 'A3 Paper', category: 'Paper', in: '11.69 × 16.54 in', mm: '297.0 × 420.0 mm', px: '3508 × 4960 px', ratio: '1:√2', link: '/paper-sizes/' },
+  { name: 'Arch D Blueprint', category: 'Paper', in: '24.0 × 36.0 in', mm: '609.6 × 914.4 mm', px: '7200 × 10800 px', ratio: '2:3', link: '/paper-sizes/' },
+  { name: 'No. 10 Envelope', category: 'Paper', in: '4.125 × 9.5 in', mm: '104.8 × 241.3 mm', px: '1238 × 2850 px', ratio: '1:2.303', link: '/paper-sizes/' },
+];
+---
+
+<Layout
+  title="Size Library: Comprehensive Photo, Print & Paper Dimensions | PrecisionPrint"
+  description="Central Size Library directory for photographic prints, commercial marketing materials, and international ISO / ANSI paper standards. Verified dimensions, pixel calculations, and prepress rules."
+  activePath="/size-library/"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Hero Header -->
+    <div class="mb-14">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-3">
+        <a href="/" class="hover:text-[#FFC000] transition-colors">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">SIZE LIBRARY HUB</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-[#202020] pb-8">
+        <div>
+          <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-2">
+            CANONICAL SIZE DIRECTORY &bull; AUDITED STANDARDS
+          </span>
+          <h1 class="text-3xl sm:text-6xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight">
+            PRECISIONPRINT <span class="text-[#FFC000]">SIZE LIBRARY</span>
+          </h1>
+          <p class="text-sm sm:text-base text-[#969696] mt-3 max-w-3xl leading-relaxed">
+            The authoritative, open-access technical encyclopedia of physical and digital dimensions. Three specialized reference libraries covering photographic formats, commercial print prepress, and international paper engineering standards.
+          </p>
+        </div>
+
+        <div class="bg-[#181818] border border-[#202020] p-4 flex gap-6 text-xs font-mono">
+          <div>
+            <div class="text-[#7D7D7D] text-[10px]">TOTAL FORMATS</div>
+            <div class="text-[#FFC000] text-2xl font-bold">75+</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">CORE DOMAINS</div>
+            <div class="text-white text-2xl font-bold">3 HUBS</div>
+          </div>
+          <div class="border-l border-[#202020] pl-6">
+            <div class="text-[#7D7D7D] text-[10px]">ACCURACY</div>
+            <div class="text-[#29ABE2] text-2xl font-bold">100%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Core Domain Showcases -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+      {libraryDomains.map((domain) => (
+        <div class="bg-[#181818] border border-[#202020] hover:border-[#FFC000] transition-all flex flex-col justify-between group">
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#202020] font-bold text-white tracking-wider">
+                {domain.badge}
+              </span>
+              <span class="w-2.5 h-2.5" style={`background-color: ${domain.accentColor}`}></span>
+            </div>
+
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] group-hover:text-[#FFC000] transition-colors">
+                {domain.title}
+              </h2>
+              <div class="text-xs font-mono text-[#29ABE2] mt-1 font-bold">
+                {domain.stats}
+              </div>
+            </div>
+
+            <p class="text-xs text-[#969696] leading-relaxed font-sans">
+              {domain.summary}
+            </p>
+
+            <div class="border-t border-[#202020] pt-4 space-y-2">
+              <div class="text-[11px] font-mono text-[#7D7D7D] uppercase">Core Coverage:</div>
+              <ul class="space-y-1.5 text-xs text-[#969696] font-mono">
+                {domain.highlights.map((h) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#FFC000] font-bold">&bull;</span>
+                    <span class="text-[11px]">{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 pt-0">
+            <a
+              href={domain.href}
+              class="w-full py-3 bg-[#202020] group-hover:bg-[#FFC000] group-hover:text-black text-white text-xs font-bold font-mono uppercase tracking-wider text-center block transition-colors border border-[#313131] group-hover:border-[#FFC000]"
+            >
+              {domain.cta} &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Quick Reference Index Table -->
+    <div class="mb-16 bg-[#181818] border border-[#202020] p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#202020] pb-4 mb-6">
+        <div>
+          <span class="text-[10px] font-mono uppercase bg-[#202020] text-[#FFC000] px-2 py-0.5">
+            INSTANT LOOKUP
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-1.5">
+            HIGH-INTENT QUICK BENCHMARKS
+          </h2>
+          <p class="text-xs text-[#7D7D7D] mt-0.5 font-mono">
+            Fast side-by-side comparison of the most commonly requested dimensional standards.
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3 font-bold text-white">FORMAT NAME</th>
+              <th class="p-3">DOMAIN</th>
+              <th class="p-3">INCHES</th>
+              <th class="p-3">MILLIMETERS</th>
+              <th class="p-3 text-[#29ABE2]">PIXELS @ 300 DPI</th>
+              <th class="p-3 text-[#FFC000]">RATIO</th>
+              <th class="p-3 text-right">REFERENCE GUIDE</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            {featuredSizes.map((item) => (
+              <tr class="hover:bg-[#202020]/60 transition-colors">
+                <td class="p-3 font-bold text-white">{item.name}</td>
+                <td class="p-3 text-[#7D7D7D]">{item.category}</td>
+                <td class="p-3 text-white">{item.in}</td>
+                <td class="p-3 text-[#969696]">{item.mm}</td>
+                <td class="p-3 text-[#29ABE2] font-bold">{item.px}</td>
+                <td class="p-3 text-[#FFC000] font-bold">{item.ratio}</td>
+                <td class="p-3 text-right">
+                  <a href={item.link} class="text-[#FFC000] hover:underline text-[11px]">
+                    View Specs &rarr;
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Related Prepress & Resizing Tools Callout -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-[10px] font-mono uppercase bg-[#202020] text-[#29ABE2] px-2 py-0.5">
+            CLIENT-SIDE INSTRUMENTS
+          </span>
+          <h3 class="text-xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
+            PRECISION RESIZERS & PREPRESS CALCULATORS
+          </h3>
+          <p class="text-xs text-[#969696] mt-1 max-w-xl">
+            Need to resize an image, check DPI sharpness, solve bleed margins, or measure screen pixels? All tools execute 100% locally in your browser.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <a href="/" class="px-4 py-2 bg-[#FFC000] hover:bg-[#917300] text-black font-bold uppercase transition-colors">
+            4×6 STUDIO
+          </a>
+          <a href="/tools/pixel-ruler/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            PIXEL RULER
+          </a>
+          <a href="/tools/compare-sizes/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            COMPARE SIZES
+          </a>
+          <a href="/tools/dpi-calculator/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            DPI CALCULATOR
+          </a>
+          <a href="/tools/print-bleed-calculator/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+            BLEED CALCULATOR
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authority & Citation Footer -->
+    <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-4">
+        <div>
+          <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#FFC000]"></span>
+            METHODOLOGY & STANDARDS CONFIDENCE
+          </h3>
+          <p class="text-[11px] text-[#7D7D7D] font-mono mt-0.5">
+            Every specification across our Size Library is calculated from physical statutory definitions and audited against governing standards.
+          </p>
+        </div>
+        <div class="text-[11px] font-mono text-[#29ABE2]">
+          ISO 216 &bull; ASME Y14.1 &bull; USPS DMM 201 &bull; ICAO 9303
+        </div>
+      </div>
+      <p class="text-xs text-[#969696] leading-relaxed font-sans">
+        All pixel values use exact mathematical multiplication against stated DPI targets (300, 150, 600). Physical conversions strictly apply <code>1 inch = 25.4000 mm</code> per international agreement. Prepress allowances reflect standard commercial printing industry practices (0.125" / 3.175 mm bleed margin).
+      </p>
+    </div>
+
+  </div>
+</Layout>

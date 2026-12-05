@@ -1,0 +1,605 @@
+---
+import { getLocaleStaticPaths } from '../../../../i18n/utils';
+export const getStaticPaths = getLocaleStaticPaths;
+import { getLangFromUrl, getDict } from '../../../../i18n/utils';
+import { dict as bleedDict } from '../../../../i18n/pages/tools/print-bleed-calculator';
+import Layout from '../../../../layouts/Layout.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = getDict(bleedDict, lang);
+---
+
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  activePath="/tools/print-bleed-calculator/"
+  ogTitle={copy.meta.ogTitle}
+  ogDescription={copy.meta.ogDescription}
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/tools/print-bleed-calculator/"
+  ogSiteName={copy.meta.ogTitle}
+  ogLocale="en_US"
+  twitterCard="summary_large_image"
+  twitterTitle={copy.meta.twitterTitle}
+  twitterDescription={copy.meta.twitterDescription}
+  twitterImage="/favicon.svg"
+  canonical="/tools/print-bleed-calculator/"
+  robots="index, follow"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <span>/</span>
+        <span class="text-[#FFC000]">TOOLS</span>
+        <span>/</span>
+        <span class="text-white">PRINT BLEED CALCULATOR</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+        PRINT BLEED <span class="text-[#FFC000]">CALCULATOR</span>
+      </h1>
+      <p class="text-xs text-[#969696] mt-1 max-w-2xl">
+        Calculate full prepress canvas size including trim borders, bleed allowance (standard 0.125"), and pixel dimensions at 300 DPI.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Inputs (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Trim Size Inputs -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 bg-[#FFC000]"></span>
+              FINISHED TRIM SIZE (CUT SIZE)
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TRIM WIDTH (IN)</label>
+              <input type="number" step="0.1" id="trim-w" value="4.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TRIM HEIGHT (IN)</label>
+              <input type="number" step="0.1" id="trim-h" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div>
+            <span class="text-[10px] text-[#7D7D7D] uppercase block mb-1.5">POPULAR TRIM PRESETS:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-w="4.0" data-h="6.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">4x6 Photo Print</button>
+              <button type="button" data-w="5.0" data-h="7.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">5x7 Greeting Card</button>
+              <button type="button" data-w="8.0" data-h="10.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">8x10 Art Print</button>
+              <button type="button" data-w="3.5" data-h="2.0" class="bleed-preset px-2 py-1 bg-[#202020] hover:bg-[#313131] text-[10px] text-white">Business Card</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bleed Allowance & DPI -->
+        <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
+          <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#29ABE2]"></span>
+            BLEED ALLOWANCE & RESOLUTION
+          </h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">BLEED PER SIDE (IN)</label>
+              <input type="number" step="0.025" id="bleed-side" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">TARGET RESOLUTION (DPI)</label>
+              <input type="number" id="bleed-dpi" value="300" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+          </div>
+          <p class="text-[10px] text-[#7D7D7D]">Standard commercial bleed is 0.125 inches (1/8") on all four outer margins.</p>
+        </div>
+
+      </div>
+
+      <!-- Live Diagram & Calculated Prepress Specs (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Results Card -->
+        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+            <span class="text-white font-bold uppercase">FINAL CANVAS REQUIREMENTS</span>
+            <span class="text-[#FFC000]">FULL BLEED READY</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">OVERALL SIZE WITH BLEED</span>
+              <span id="out-overall-in" class="text-xl text-white font-bold">4.25 &times; 6.25 in</span>
+              <span id="out-overall-mm" class="text-[10px] text-[#7D7D7D] block mt-1">158.8 &times; 108.0 mm</span>
+            </div>
+
+            <div class="bg-[#202020] p-4">
+              <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">CANVAS PIXELS @ 300 DPI</span>
+              <span id="out-overall-px" class="text-xl text-[#FFC000] font-bold">1275 &times; 1875 px</span>
+              <span class="text-[10px] text-[#29ABE2] block mt-1">Photoshop / Canva canvas setup</span>
+            </div>
+          </div>
+
+          <!-- Prepress Diagram Visualization -->
+          <div class="bg-[#000000] border border-[#313131] p-6 flex items-center justify-center min-h-[220px]">
+            <div class="border-2 border-dashed border-[#FFC000] bg-[#FFC000]/10 p-6 relative flex flex-col items-center justify-center">
+              <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#FFC000] uppercase font-bold">
+                BLEED BOX: <span id="diag-bleed-text">4.25" &times; 6.25"</span>
+              </span>
+
+              <!-- Trim Box -->
+              <div class="border-2 border-[#29ABE2] bg-[#29ABE2]/15 p-6 relative flex flex-col items-center justify-center">
+                <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#29ABE2] uppercase font-bold">
+                  TRIM LINE (CUT HERE): <span id="diag-trim-text">4.00" &times; 6.00"</span>
+                </span>
+
+                <!-- Safe Area Box -->
+                <div class="border border-white/50 p-4 text-center">
+                  <span class="text-[10px] text-white block font-bold">SAFE CONTENT ZONE</span>
+                  <span class="text-[9px] text-[#969696] block">Keep critical text & heads inside this area</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SEO Content: Comprehensive Print Bleed Guide -->
+  <section id="print-bleed-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
+    <div class="mb-12">
+      <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
+        PRINT BLEED CALCULATOR RESOURCE
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
+        EVERYTHING YOU NEED TO KNOW ABOUT <span class="text-[#FFC000]">PRINT BLEED</span>
+      </h2>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4">
+        A <strong>print bleed calculator</strong> is an essential prepress tool for designers, photographers, and print buyers who need to prepare files for commercial printing. <strong>Print bleed</strong> is the extra image area that extends beyond the final trim line — it ensures that when the printed sheet is cut to size, there are no unprinted white edges. Our free online <strong>print bleed calculator</strong> instantly computes the <strong>print bleed size</strong> you need, the final canvas dimensions with bleed included, and the exact pixel dimensions at your target DPI for Photoshop, Canva, or any design software.
+      </p>
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl">
+        The industry standard <strong>print bleed size</strong> is 0.125 inches (1/8") on all four sides. This means your canvas must be 0.25 inches wider and 0.25 inches taller than your finished trim size. For a 4x6 photo print, the <strong>print bleed size</strong> adds 0.125" to each edge, making the full canvas 4.25 x 6.25 inches — which at 300 DPI equals 1275 x 1875 pixels. Our calculator handles all the math so you can set up your document correctly the first time.
+      </p>
+    </div>
+
+    <!-- What is Print Bleed -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          WHAT IS PRINT BLEED?
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          <strong>Print bleed</strong> (also called bleed margin or bleed allowance) is the portion of your design that extends past the final trim edge. When a commercial printer cuts a stack of printed sheets to the finished size, the blade can shift microscopically — typically up to 1/16". Without <strong>print bleed</strong>, this shift would reveal a thin white sliver of unprinted paper along one or more edges.
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-6">
+          By extending background colors, images, and patterns 0.125" beyond the trim line on all sides, you guarantee a clean, edge-to-edge result even if the cut isn't perfectly centered. Our <strong>print bleed calculator</strong> visualizes this with three nested boxes: the outer bleed box (full canvas), the middle trim line (where the cut happens), and the inner safe zone (where critical content belongs).
+        </p>
+
+        <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Bleed Box (Full Canvas)</span>
+            <span class="text-[#FFC000] font-bold">Trim + 0.25" total</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Trim Line (Cut Edge)</span>
+            <span class="text-[#29ABE2] font-bold">Finished size</span>
+          </div>
+          <div class="flex justify-between border-b border-[#313131] pb-2">
+            <span class="text-[#7D7D7D]">Safe Zone (Critical Content)</span>
+            <span class="text-white font-bold">Trim - 0.25" to 0.5"</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#7D7D7D]">Standard Bleed Per Side</span>
+            <span class="text-white font-bold">0.125" (1/8 inch)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- How the Calculator Works -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          HOW THE PRINT BLEED CALCULATOR WORKS
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          Our <strong>print bleed calculator</strong> solves the three key prepress dimensions in one step:
+        </p>
+        <div class="space-y-3 text-[#969696] text-sm mb-6">
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#FFC000]">
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-1">1. Overall Size with Bleed</span>
+            <strong>Trim Width + (2 × Bleed)</strong> × <strong>Trim Height + (2 × Bleed)</strong>. For 4x6 at 0.125" bleed: 4.25" × 6.25".
+          </div>
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">2. Canvas Pixels at Target DPI</span>
+            <strong>Overall Inches × DPI</strong>. For 4.25" × 6.25" at 300 DPI: 1275 × 1875 px. This is your Photoshop/Canva canvas size.
+          </div>
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">3. Metric Conversions</span>
+            Automatic mm/cm output for international print specs (1 in = 25.4 mm).
+          </div>
+        </div>
+        <p class="text-[#969696] text-sm leading-relaxed">
+          Enter your trim size, confirm the standard 0.125" bleed (or adjust for specialty jobs), set your DPI (300 for lab prints, 600 for fine art), and get instant results. The visual diagram updates in real time showing bleed box, trim line, and safe zone proportions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Standard Print Bleed Sizes Reference -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        STANDARD <span class="text-[#FFC000]">PRINT BLEED SIZE</span> REFERENCE TABLE
+      </h3>
+      <p class="text-[#969696] text-sm leading-relaxed mb-6">
+        Quick reference for the most common trim sizes with standard 0.125" bleed on all sides at 300 DPI. Use our <strong>print bleed calculator</strong> for custom sizes or different bleed allowances.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3">TRIM SIZE (FINISHED)</th>
+              <th class="p-3">BLEED PER SIDE</th>
+              <th class="p-3 text-[#FFC000]">OVERALL WITH BLEED</th>
+              <th class="p-3 text-[#29ABE2]">CANVAS PX @ 300 DPI</th>
+              <th class="p-3">COMMON USE</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">4 x 6 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">4.25 x 6.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">1275 x 1875 px</td>
+              <td class="p-3 text-[#969696]">Photo prints, postcards</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">5 x 7 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">5.25 x 7.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">1575 x 2175 px</td>
+              <td class="p-3 text-[#969696]">Greeting cards, portraits</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">8 x 10 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">8.25 x 10.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">2475 x 3075 px</td>
+              <td class="p-3 text-[#969696]">Art prints, certificates</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">11 x 14 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">11.25 x 14.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3375 x 4275 px</td>
+              <td class="p-3 text-[#969696]">Posters, gallery prints</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">3.5 x 2 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3.75 x 2.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">1125 x 675 px</td>
+              <td class="p-3 text-[#969696]">Business cards</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">8.5 x 11 in (US Letter)</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">8.75 x 11.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">2625 x 3375 px</td>
+              <td class="p-3 text-[#969696]">Flyers, brochures, docs</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">A4 (8.27 x 11.69 in)</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">8.52 x 11.94 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">2556 x 3582 px</td>
+              <td class="p-3 text-[#969696]">International documents</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">12 x 12 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">0.125 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">12.25 x 12.25 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3675 x 3675 px</td>
+              <td class="p-3 text-[#969696]">Square albums, covers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bleed vs Safe Zone vs Trim -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          <span class="text-[#FFC000]">BLEED BOX</span> (OUTER)
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          The <strong>bleed box</strong> is your full document canvas size in Photoshop, InDesign, Illustrator, or Canva. It equals trim width + 0.25" and trim height + 0.25" (0.125" on each of the four sides).
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          <strong>Background elements MUST extend to this edge:</strong> solid colors, gradients, patterns, full-bleed photos. If your background stops at the trim line, a microscopic cutting shift creates a white hairline.
+        </p>
+        <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
+          <div class="text-[#FFC000] font-bold mb-2">Setup in Design Software:</div>
+          <div class="text-[#969696]">Document Setup → Bleed: 0.125 in (Top, Bottom, Left, Right)</div>
+          <div class="text-[#969696] mt-1">Or set Page Size to Overall dimensions from calculator</div>
+        </div>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          <span class="text-[#29ABE2]">TRIM LINE</span> (CUT EDGE)
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          The <strong>trim line</strong> is the finished size of your printed piece — where the guillotine blade cuts. This is the size your client expects: 4x6, 5x7, 8.5x11, etc. The trim line sits exactly 0.125" inside the bleed box on all sides.
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          In InDesign/Illustrator, this is the "Page Size." In Photoshop, it's a guide. In Canva, it's the edge of the canvas after you download with "Crop marks and bleed" enabled.
+        </p>
+        <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
+          <div class="text-[#29ABE2] font-bold mb-2">Key Point:</div>
+          <div class="text-[#969696]">No critical content (text, logos, faces) should touch this line. Keep 0.125"-0.25" inside.</div>
+        </div>
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          <span class="text-white">SAFE ZONE</span> (INNER)
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          The <strong>safe zone</strong> (also called live area or quiet zone) is the region inside the trim line where all critical content must live. Standard safe margin is 0.125" to 0.25" from the trim line on all sides.
+        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">
+          For a 4x6 print with 0.125" bleed, the safe zone is 3.5 x 5.5 inches (0.25" inset from trim). Keep all text, logos, QR codes, and faces inside this area. Our <strong>print bleed calculator</strong> diagram shows this as the innermost white-bordered box.
+        </p>
+        <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
+          <div class="text-white font-bold mb-2">Safe Zone Formula:</div>
+          <div class="text-[#969696]">Width: Trim W - 0.5" (0.25" each side)</div>
+          <div class="text-[#969696]">Height: Trim H - 0.5" (0.25" each side)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Print Bleed Mistakes -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        COMMON <span class="text-[#FFC000]">PRINT BLEED</span> MISTAKES TO AVOID
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">1. No Bleed at All</span>
+          Submitting a 4x6 file for a 4x6 print. Any cutting shift = white edges. Always add 0.125" bleed using our calculator.
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">2. Text on Trim Line</span>
+          Placing text or logos right at the edge. Cutting variance cuts them off. Keep critical content 0.25" inside trim.
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">3. Background Stops at Trim</span>
+          Color/photo ends at 4x6 instead of extending to 4.25x6.25. Use calculator to get exact bleed box size.
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">4. Wrong Bleed Value</span>
+          Some specialty jobs need 0.25" or 3mm bleed. Adjust bleed per side in our calculator for non-standard specs.
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">5. Low-Res Bleed Area</span>
+          Extending a 72 PPI image into bleed zone. Entire canvas including bleed must be 300 DPI. Calculator gives exact pixel target.
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">6. Forgetting Crop Marks</span>
+          Export PDF with "Crop Marks" and "Use Document Bleed Settings" so the printer knows where to cut.
+        </div>
+      </div>
+    </div>
+
+    <!-- Software Setup Guides -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        SETTING UP <span class="text-[#FFC000]">PRINT BLEED</span> IN DESIGN SOFTWARE
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">ADOBE INDESIGN</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>File → Document Setup → Bleed and Slug</li>
+            <li>Set Top, Bottom, Inside, Outside to 0.125 in</li>
+            <li>Page Size = your trim size (e.g., 4 x 6 in)</li>
+            <li>Export PDF: Marks and Bleeds → Use Document Bleed Settings</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">ADOBE ILLUSTRATOR</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>File → Document Setup → Bleed: 0.125 in all sides</li>
+            <li>Artboard = trim size</li>
+            <li>Extend backgrounds to bleed guides (red lines)</li>
+            <li>Save As PDF: Marks and Bleeds → Use Document Bleed Settings</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">ADOBE PHOTOSHOP</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Use calculator to get Overall Size with Bleed (e.g., 4.25 x 6.25 in)</li>
+            <li>New Document: Width/Height = Overall Size, 300 PPI</li>
+            <li>View → New Guide Layout: 4 columns/rows at 0.125" margins for trim</li>
+            <li>Keep critical content inside inner guides</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">CANVA</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Use calculator Overall Size in pixels (e.g., 1275 x 1875 px)</li>
+            <li>Custom Dimensions: enter pixel values</li>
+            <li>Extend backgrounds to canvas edge</li>
+            <li>Download: PDF Print → Crop marks and bleed → ON</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">AFFINITY PUBLISHER</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Document Setup → Bleed: 0.125 in</li>
+            <li>Page Size = trim dimensions</li>
+            <li>Bleed area shows as outer gray zone</li>
+            <li>Export: PDF (for print) → Include bleed</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">MICROSOFT WORD / POWERPOINT</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Not ideal for full-bleed print; use Publisher or Canva instead</li>
+            <li>If required: Page Setup → Paper Size = Overall Size from calculator</li>
+            <li>Set margins to 0.5"+ for safe zone</li>
+            <li>Save as PDF, verify with printer</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="max-w-4xl mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        FREQUENTLY ASKED QUESTIONS ABOUT PRINT BLEED
+      </h3>
+      <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What is the standard print bleed size?</p>
+          <p class="text-[#969696]">A: The industry standard <strong>print bleed size</strong> is 0.125 inches (1/8") on all four sides. This means your canvas is 0.25" wider and 0.25" taller than the finished trim size.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Do I need bleed for photo prints like 4x6?</p>
+          <p class="text-[#969696]">A: Yes. Even photo labs use trimming. For borderless 4x6 prints, the standard <strong>print bleed</strong> is 0.125" per side. Your 1200x1800 px file becomes 1275x1875 px with bleed. Our calculator handles this automatically.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What is the print bleed size in millimeters?</p>
+          <p class="text-[#969696]">A: 0.125 inches = 3.175 mm (typically rounded to 3 mm in metric workflows). Our <strong>print bleed calculator</strong> shows both inches and millimeters for the overall size with bleed.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Can I use a different bleed amount than 0.125"?</p>
+          <p class="text-[#969696]">A: Yes. Some large-format or specialty printers require 0.25" or 0.1875" bleed. Adjust the "Bleed Per Side" field in our calculator. Always confirm with your print vendor.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What DPI should I use for the bleed area?</p>
+          <p class="text-[#969696]">A: The entire canvas including bleed must be at your target print resolution (typically 300 DPI for photos, 600 DPI for fine art). Our calculator computes the exact pixel dimensions for your chosen DPI.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: What's the difference between trim, bleed, and safe zone?</p>
+          <p class="text-[#969696]">A: <strong>Trim</strong> = finished cut size. <strong>Bleed</strong> = extra 0.125" beyond trim for cutting tolerance. <strong>Safe zone</strong> = 0.25" inside trim where critical content belongs. Our calculator visualizes all three.</p>
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">Q: Is this print bleed calculator free?</p>
+          <p class="text-[#969696]">A: Yes. It runs 100% in your browser. No data is sent to any server. Your dimensions and specs never leave your device.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Tools -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        COMPANION PRECISION TOOLS
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="/tools/dpi-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">DPI / PPI CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Tri-directional solver: verify your bleed-inclusive canvas has enough pixels for 300 DPI print quality.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/aspect-ratio-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">ASPECT RATIO CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Reduce trim dimensions to simplest ratio. Lock aspect ratio when scaling bleed-inclusive canvas sizes.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/compare-sizes/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">COMPARE SIZES</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Visual side-by-side comparison of trim sizes with and without bleed margins.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/pixel-ruler/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">PIXEL RULER</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Measure exact distances in your bleed-inclusive design to verify safe zone compliance.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+        <a href="/tools/kdp-cover-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">KDP COVER CALCULATOR</h4>
+          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Full Amazon KDP cover dimensions including spine, bleed, and wrap calculations for paperback/hardcover.</p>
+          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
+          READY TO CALCULATE BLEED?
+        </span>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+          USE THE <span class="text-[#FFC000]">PRINT BLEED CALCULATOR</span>
+        </h3>
+      </div>
+      <a href="/tools/print-bleed-calculator/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        OPEN CALCULATOR
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const trimW = document.getElementById('trim-w');
+  const trimH = document.getElementById('trim-h');
+  const bleedSide = document.getElementById('bleed-side');
+  const bleedDpi = document.getElementById('bleed-dpi');
+
+  const outOverallIn = document.getElementById('out-overall-in');
+  const outOverallMm = document.getElementById('out-overall-mm');
+  const outOverallPx = document.getElementById('out-overall-px');
+  const diagBleedText = document.getElementById('diag-bleed-text');
+  const diagTrimText = document.getElementById('diag-trim-text');
+  const presets = document.querySelectorAll('.bleed-preset');
+
+  function update() {
+    const tw = parseFloat(trimW.value) || 0;
+    const th = parseFloat(trimH.value) || 0;
+    const b = parseFloat(bleedSide.value) || 0;
+    const dpi = parseFloat(bleedDpi.value) || 300;
+
+    const totalW = tw + (b * 2);
+    const totalH = th + (b * 2);
+
+    const pxW = Math.round(totalW * dpi);
+    const pxH = Math.round(totalH * dpi);
+
+    const mmW = (totalW * 25.4).toFixed(1);
+    const mmH = (totalH * 25.4).toFixed(1);
+
+    outOverallIn.textContent = `${totalW.toFixed(3)}" × ${totalH.toFixed(3)}"`;
+    outOverallMm.textContent = `${mmW} × ${mmH} mm`;
+    outOverallPx.textContent = `${pxW} × ${pxH} px`;
+
+    diagBleedText.textContent = `${totalW.toFixed(2)}" × ${totalH.toFixed(2)}"`;
+    diagTrimText.textContent = `${tw.toFixed(2)}" × ${th.toFixed(2)}"`;
+  }
+
+  trimW.addEventListener('input', update);
+  trimH.addEventListener('input', update);
+  bleedSide.addEventListener('input', update);
+  bleedDpi.addEventListener('input', update);
+
+  presets.forEach(p => {
+    p.addEventListener('click', () => {
+      trimW.value = p.getAttribute('data-w');
+      trimH.value = p.getAttribute('data-h');
+      update();
+    });
+  });
+
+  update();
+</script>
