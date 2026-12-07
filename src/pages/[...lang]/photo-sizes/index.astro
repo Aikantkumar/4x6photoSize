@@ -1,7 +1,12 @@
 ---
 import { getLocaleStaticPaths } from '../../../i18n/utils';
 export const getStaticPaths = getLocaleStaticPaths;
+import { getLangFromUrl, getDict } from '../../../i18n/utils';
+import { dict as photoSizesDict } from '../../../i18n/pages/photo-sizes';
 import Layout from '../../../layouts/Layout.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = getDict(photoSizesDict, lang);
 
 // Comprehensive, verified photo size specifications
 const photoSizes = [
@@ -401,9 +406,21 @@ const viewingDistances = [
 ---
 
 <Layout
-  title="Photo Sizes Reference Library: Dimensions, Pixels & Aspect Ratios | PrecisionPrint"
-  description="Authoritative, verified photo print size reference guide. Exact pixel dimensions at 300, 150, and 600 DPI, sensor aspect ratio compatibility (3:2 vs 4:3), and ICAO biometric standards."
+  title={copy.meta.title}
+  description={copy.meta.description}
   activePath="/photo-sizes/"
+  ogTitle={copy.meta.ogTitle}
+  ogDescription={copy.meta.ogDescription}
+  ogType="website"
+  ogImage="/favicon.svg"
+  ogUrl="/photo-sizes/"
+  ogSiteName={copy.meta.ogTitle}
+  twitterCard="summary_large_image"
+  twitterTitle={copy.meta.twitterTitle}
+  twitterDescription={copy.meta.twitterDescription}
+  twitterImage="/favicon.svg"
+  canonical="/photo-sizes/"
+  robots="index, follow"
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     
@@ -418,30 +435,26 @@ const viewingDistances = [
       </div>
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#202020] pb-6">
         <div>
-          <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-2">
-            CANONICAL REFERENCE &bull; STANDARDS AUDITED 2026
-          </span>
-          <h1 class="text-3xl sm:text-5xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight">
-            PHOTO SIZES <span class="text-[#FFC000]">REFERENCE LIBRARY</span>
-          </h1>
+          <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-2" set:html={copy.eyebrow} />
+          <h1 class="text-3xl sm:text-5xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight" set:html={copy.heading} />
           <p class="text-sm text-[#969696] mt-2 max-w-3xl leading-relaxed">
-            The complete technical index of photographic print formats, exact pixel dimensions at 300, 150, and 600 DPI, camera sensor crop calculations, and international biometric standards.
+            {copy.intro}
           </p>
         </div>
         
         <!-- Quick stats summary card -->
         <div class="bg-[#181818] border border-[#202020] p-4 flex gap-6 text-xs font-mono">
           <div>
-            <div class="text-[#7D7D7D] text-[10px]">VERIFIED FORMATS</div>
-            <div class="text-white text-lg font-bold">22 STANDARDS</div>
+            <div class="text-[#7D7D7D] text-[10px]">{copy.statsFormats}</div>
+            <div class="text-white text-lg font-bold">{copy.statsFormatsValue}</div>
           </div>
           <div class="border-l border-[#202020] pl-6">
-            <div class="text-[#7D7D7D] text-[10px]">LAB BENCHMARK</div>
-            <div class="text-[#29ABE2] text-lg font-bold">300 DPI</div>
+            <div class="text-[#7D7D7D] text-[10px]">{copy.statsBenchmark}</div>
+            <div class="text-[#29ABE2] text-lg font-bold">{copy.statsBenchmarkValue}</div>
           </div>
           <div class="border-l border-[#202020] pl-6">
-            <div class="text-[#7D7D7D] text-[10px]">FLAGSHIP SNAPSHOT</div>
-            <div class="text-[#FFC000] text-lg font-bold">4 × 6 IN (2:3)</div>
+            <div class="text-[#7D7D7D] text-[10px]">{copy.statsFlagship}</div>
+            <div class="text-[#FFC000] text-lg font-bold">{copy.statsFlagshipValue}</div>
           </div>
         </div>
       </div>
@@ -449,29 +462,29 @@ const viewingDistances = [
 
     <!-- Quick Jump Sub-bar -->
     <div class="bg-[#181818] border border-[#202020] p-3 mb-10 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2 text-[#7D7D7D] font-mono text-[11px]">
-        <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="square" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <span>JUMP TO SECTION:</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-        <a href="#master-table" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
-          Master Dimension Table
-        </a>
-        <a href="#sensor-ratios" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
-          Camera Sensor & Crop Guide
-        </a>
-        <a href="#viewing-distance" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
-          Resolution vs Distance
-        </a>
-        <a href="#passport-biometrics" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
-          Biometrics & Passports
-        </a>
-        <a href="#sources" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
-          Audit & Sources
-        </a>
-      </div>
+        <div class="flex items-center gap-2 text-[#7D7D7D] font-mono text-[11px]">
+          <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>{copy.jumpToSection}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <a href="#master-table" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+            {copy.jumpMaster}
+          </a>
+          <a href="#sensor-ratios" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+            {copy.jumpSensor}
+          </a>
+          <a href="#viewing-distance" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+            {copy.jumpDistance}
+          </a>
+          <a href="#passport-biometrics" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+            {copy.jumpBiometric}
+          </a>
+          <a href="#sources" class="px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white transition-colors">
+            {copy.jumpSources}
+          </a>
+        </div>
     </div>
 
     <!-- Interactive Filter & Search Controls -->
@@ -480,10 +493,10 @@ const viewingDistances = [
         <div>
           <h2 class="text-xl sm:text-2xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] flex items-center gap-2">
             <span class="w-2.5 h-2.5 bg-[#FFC000]"></span>
-            MASTER PHOTO PRINT SPECIFICATIONS TABLE
+            {copy.masterHeading}
           </h2>
           <p class="text-xs text-[#7D7D7D] mt-1 font-mono">
-            Physical dimensions, aspect ratios, exact pixel dimensions, and camera sensor crop characteristics.
+            {copy.masterIntro}
           </p>
         </div>
         <!-- Real-time table search input -->
@@ -491,7 +504,7 @@ const viewingDistances = [
           <input
             type="text"
             id="photo-search"
-            placeholder="FILTER SIZES (e.g. 4x6, 8x10)..."
+            placeholder={copy.searchPlaceholder}
             class="w-full bg-[#181818] border border-[#313131] focus:border-[#FFC000] px-3 py-1.5 text-xs text-white placeholder-[#7D7D7D] font-mono outline-none transition-colors"
           />
         </div>
@@ -500,22 +513,22 @@ const viewingDistances = [
       <!-- Category Filter Tabs -->
       <div class="flex flex-wrap gap-1 mb-4 border-b border-[#202020] pb-2 text-xs font-mono" id="category-tabs">
         <button type="button" data-filter="all" class="px-3 py-1.5 bg-[#FFC000] text-black font-bold uppercase transition-colors filter-tab-btn">
-          ALL SIZES (22)
+          {copy.filterAll}
         </button>
         <button type="button" data-filter="standard" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
-          STANDARD PRINTS
+          {copy.filterStandard}
         </button>
         <button type="button" data-filter="large" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
-          WALL & LARGE FORMAT
+          {copy.filterLarge}
         </button>
         <button type="button" data-filter="square" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
-          SQUARE (1:1)
+          {copy.filterSquare}
         </button>
         <button type="button" data-filter="panoramic" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
-          PANORAMIC
+          {copy.filterPanoramic}
         </button>
         <button type="button" data-filter="biometric" class="px-3 py-1.5 bg-[#181818] hover:bg-[#202020] text-[#969696] hover:text-white uppercase transition-colors filter-tab-btn">
-          PASSPORT & BIOMETRIC
+          {copy.filterBiometric}
         </button>
       </div>
 
@@ -524,14 +537,14 @@ const viewingDistances = [
         <table class="w-full text-left text-xs font-mono" id="photo-table">
           <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
             <tr>
-              <th class="p-3.5 font-bold text-white">FORMAT / SIZE</th>
-              <th class="p-3.5">DIMENSIONS (IN / MM)</th>
-              <th class="p-3.5">ASPECT RATIO</th>
-              <th class="p-3.5 text-[#29ABE2]">300 DPI PIXELS (LAB)</th>
-              <th class="p-3.5">150 DPI (MIN)</th>
-              <th class="p-3.5">600 DPI (ARCHIVE)</th>
-              <th class="p-3.5">SENSOR CROP BEHAVIOR</th>
-              <th class="p-3.5 text-right">ACTION</th>
+              <th class="p-3.5 font-bold text-white">{copy.tableHeaders.format}</th>
+              <th class="p-3.5">{copy.tableHeaders.dimensions}</th>
+              <th class="p-3.5">{copy.tableHeaders.ratio}</th>
+              <th class="p-3.5 text-[#29ABE2]">{copy.tableHeaders.px300}</th>
+              <th class="p-3.5">{copy.tableHeaders.px150}</th>
+              <th class="p-3.5">{copy.tableHeaders.px600}</th>
+              <th class="p-3.5">{copy.tableHeaders.sensorCrop}</th>
+              <th class="p-3.5 text-right">{copy.tableHeaders.action}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#202020]">
@@ -542,7 +555,7 @@ const viewingDistances = [
                     <span class="font-bold text-white text-sm">{item.name}</span>
                     {item.isFlagship && (
                       <span class="bg-[#FFC000] text-black font-extrabold text-[9px] px-1.5 py-0.2 tracking-wider">
-                        FLAGSHIP
+                        {copy.flagship}
                       </span>
                     )}
                   </div>
@@ -574,7 +587,7 @@ const viewingDistances = [
                     class="copy-dim-btn px-2.5 py-1 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white text-[10px] uppercase font-mono transition-colors border border-[#313131]"
                     data-copy={`${item.name} | ${item.inches} (${item.mm}) | ${item.px300} @ 300 DPI`}
                   >
-                    COPY
+                    {copy.copyBtn}
                   </button>
                 </td>
               </tr>
@@ -588,13 +601,11 @@ const viewingDistances = [
     <div id="sensor-ratios" class="mt-16 pt-12 border-t border-[#202020]">
       <div class="mb-8">
         <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#29ABE2] px-2 py-0.5">
-          PREPRESS MATHEMATICS
+          {copy.sensorEyebrow}
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
-          CAMERA SENSOR RATIOS VS. <span class="text-[#FFC000]">PRINT SHAPES</span>
-        </h2>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2" set:html={copy.sensorHeading} />
         <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
-          Why do photos get cropped at the print lab? Digital camera sensors and photographic paper sizes originated in different eras with conflicting aspect ratios. Mismatches force either automatic cropping or unwanted white margins.
+          {copy.sensorIntro}
         </p>
       </div>
 
@@ -602,24 +613,24 @@ const viewingDistances = [
         {sensorAspectRatios.map((item) => (
           <div class="bg-[#181818] border border-[#202020] p-6 space-y-3">
             <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-              <span class="text-base font-bold text-white font-mono flex items-center gap-2">
-                <span class="w-2 h-2 bg-[#FFC000]"></span>
-                RATIO: {item.name}
-              </span>
-              <span class="text-[10px] font-mono bg-[#202020] text-[#29ABE2] px-2 py-0.5">
-                HARDWARE STANDARD
-              </span>
+                <span class="text-base font-bold text-white font-mono flex items-center gap-2">
+                  <span class="w-2 h-2 bg-[#FFC000]"></span>
+                  {copy.sensorRatio} {item.name}
+                </span>
+                <span class="text-[10px] font-mono bg-[#202020] text-[#29ABE2] px-2 py-0.5">
+                  {copy.sensorHardware}
+                </span>
             </div>
             <div>
-              <div class="text-[11px] font-mono text-[#7D7D7D]">TYPICAL HARDWARE:</div>
+              <div class="text-[11px] font-mono text-[#7D7D7D]">{copy.sensorTypical}</div>
               <div class="text-xs text-white font-medium mt-0.5">{item.cameras}</div>
             </div>
             <div>
-              <div class="text-[11px] font-mono text-[#7D7D7D]">PERFECT ZERO-CROP PRINTS:</div>
+              <div class="text-[11px] font-mono text-[#7D7D7D]">{copy.sensorPerfectFit}</div>
               <div class="text-xs text-[#FFC000] font-mono font-bold mt-0.5">{item.perfectFit}</div>
             </div>
             <div class="bg-[#202020] p-3 text-xs text-[#969696] leading-relaxed">
-              <strong class="text-white">Crop Risk:</strong> {item.cropNote}
+              <strong class="text-white">{copy.sensorCropRisk}</strong> {item.cropNote}
             </div>
           </div>
         ))}
@@ -627,12 +638,12 @@ const viewingDistances = [
 
       <!-- Photographic Golden Rule Box -->
       <div class="mt-6 bg-[#181818] border-l-4 border-[#FFC000] p-5">
-        <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
-          <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="square" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          THE 4X6 VS 8X10 CROPPING PARADOX EXPLAINED
-        </h3>
+          <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#FFC000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="square" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span set:html={copy.goldenRuleHeading} />
+          </h3>
         <p class="text-xs text-[#969696] mt-2 leading-relaxed font-sans">
           A 4×6 photo has a ratio of <span class="text-white font-mono font-bold">2:3 (1:1.50)</span>, which exactly matches 35mm film and digital SLR/mirrorless sensors. However, an 8×10 photo has a ratio of <span class="text-white font-mono font-bold">4:5 (1:1.25)</span>. When you take an uncropped 35mm camera shot and send it to print as an 8×10, the lab is mathematically forced to slice off <strong class="text-[#FFC000]">16.7%</strong> of the total image width (800 pixels off a 2400×3600 px image). Always frame wider during shooting if planning 8×10 wall portraits.
         </p>
@@ -643,13 +654,11 @@ const viewingDistances = [
     <div id="viewing-distance" class="mt-16 pt-12 border-t border-[#202020]">
       <div class="mb-8">
         <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#29ABE2] px-2 py-0.5">
-          HUMAN VISUAL ACUITY
+          {copy.distanceEyebrow}
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
-          RESOLUTION VS. <span class="text-[#FFC000]">VIEWING DISTANCE</span>
-        </h2>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2" set:html={copy.distanceHeading} />
         <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
-          The human eye resolves approximately 1 arcminute (1/60th of a degree). This optical constant dictates that required DPI drops proportionally as viewing distance increases. A 24×36 inch wall print does not require 300 DPI because nobody examines it from 10 inches away.
+          {copy.distanceIntro}
         </p>
       </div>
 
@@ -657,10 +666,10 @@ const viewingDistances = [
         <table class="w-full text-left text-xs font-mono">
           <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
             <tr>
-              <th class="p-3.5 font-bold text-white">VIEWING DISTANCE</th>
-              <th class="p-3.5">COMMON REAL-WORLD USE CASE</th>
-              <th class="p-3.5 text-[#FFC000]">MINIMUM ACCEPTABLE DPI</th>
-              <th class="p-3.5 text-[#29ABE2]">OPTIMAL RETINA TARGET</th>
+              <th class="p-3.5 font-bold text-white">{copy.distanceTableHeaders.distance}</th>
+              <th class="p-3.5">{copy.distanceTableHeaders.context}</th>
+              <th class="p-3.5 text-[#FFC000]">{copy.distanceTableHeaders.minDpi}</th>
+              <th class="p-3.5 text-[#29ABE2]">{copy.distanceTableHeaders.targetPpi}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#202020]">
@@ -678,8 +687,7 @@ const viewingDistances = [
 
       <div class="bg-[#181818] border border-[#202020] p-4 text-xs font-mono text-[#969696] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span class="text-white font-bold">OPTICAL FORMULA:</span>
-          <span class="text-[#FFC000] ml-2">DPI ≈ 3438 ÷ (Distance in inches)</span>
+          <span class="text-white font-bold">{copy.opticalFormula}</span>
         </div>
         <div class="text-[11px] text-[#7D7D7D]">
           Example: At 36 inches (3 ft viewing distance), required DPI = 3438 / 36 = 95.5 DPI.
@@ -691,13 +699,11 @@ const viewingDistances = [
     <div id="passport-biometrics" class="mt-16 pt-12 border-t border-[#202020]">
       <div class="mb-8">
         <span class="text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2 py-0.5">
-          GOVERNMENT & TRAVEL SPECIFICATIONS
+          {copy.biometricEyebrow}
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
-          INTERNATIONAL <span class="text-[#FFC000]">PASSPORT & BIOMETRIC</span> STANDARDS
-        </h2>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] mt-2" set:html={copy.biometricHeading} />
         <p class="text-xs sm:text-sm text-[#969696] mt-1 max-w-3xl leading-relaxed">
-          Biometric identity documentation strictly regulates head size, eye level height, facial expression, and background neutrality. Submitting incorrect physical or pixel dimensions causes immediate passport rejection.
+          {copy.biometricIntro}
         </p>
       </div>
 
@@ -705,15 +711,15 @@ const viewingDistances = [
         <!-- US Standard -->
         <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">UNITED STATES</h3>
-            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">STATE DEPT</span>
+            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryUs}</h3>
+            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryUsBadge}</span>
           </div>
           <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">2.0 × 2.0 in (51 × 51 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">600 × 600 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">1.0 – 1.375 in (25 – 35 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">EYE LINE FROM BASE:</span> <span class="text-white">1.125 – 1.375 in (28 – 35 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Plain White / Off-white</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">2.0 × 2.0 in (51 × 51 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">600 × 600 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">1.0 – 1.375 in (25 – 35 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.eyeLine}</span> <span class="text-white">1.125 – 1.375 in (28 – 35 mm)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Plain White / Off-white</span></div>
           </div>
           <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
             Applies to US Passports, Green Cards, Visas, and Naturalization. Spectacles/glasses prohibited since 2016.
@@ -723,15 +729,15 @@ const viewingDistances = [
         <!-- UK / Schengen Standard -->
         <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">UK & EU SCHENGEN</h3>
-            <span class="text-[9px] bg-[#29ABE2] text-black font-extrabold px-1.5 py-0.2 font-mono">ICAO 9303</span>
+            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryEu}</h3>
+            <span class="text-[9px] bg-[#29ABE2] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryEuBadge}</span>
           </div>
           <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">35 × 45 mm (1.38 × 1.77 in)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">413 × 531 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">32 – 36 mm (70% – 80%)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">TOP MARGIN:</span> <span class="text-white">Minimum 3 mm above hair</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Light Grey / Cream</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">35 × 45 mm (1.38 × 1.77 in)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">413 × 531 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">32 – 36 mm (70% – 80%)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.topMargin}</span> <span class="text-white">Minimum 3 mm above hair</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Light Grey / Cream</span></div>
           </div>
           <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
             Standard for UK HMPO, 29 European Schengen nations, India (Passport & OCI), Australia, and New Zealand.
@@ -741,15 +747,15 @@ const viewingDistances = [
         <!-- Canada Standard -->
         <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
           <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">CANADA</h3>
-            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">PASSPORT CAN</span>
+            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryCa}</h3>
+            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryCaBadge}</span>
           </div>
           <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">SIZE:</span> <span class="text-white font-bold">50 × 70 mm (1.97 × 2.76 in)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">PIXELS @ 300 DPI:</span> <span class="text-[#29ABE2] font-bold">591 × 827 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">HEAD HEIGHT:</span> <span class="text-white">31 – 36 mm (chin to crown)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">REVERSE STAMP:</span> <span class="text-white">Studio name & date required</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">BACKGROUND:</span> <span class="text-white">Plain White or Light color</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">50 × 70 mm (1.97 × 2.76 in)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">591 × 827 px</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">31 – 36 mm (chin to crown)</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.reverseStamp}</span> <span class="text-white">Studio name & date required</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Plain White or Light color</span></div>
           </div>
           <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
             Must be taken in person by a commercial photographer with date stamped and guarantor signature on reverse.
@@ -763,28 +769,19 @@ const viewingDistances = [
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <span class="text-[10px] font-mono uppercase bg-[#202020] text-[#FFC000] px-2 py-0.5">
-            CLIENT-SIDE PRECISION TOOLS
+            {copy.toolsEyebrow}
           </span>
-          <h3 class="text-xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-2">
-            NEED TO RESIZE OR CROP A PHOTO TO EXACT SPECS?
-          </h3>
+          <h3 class="text-xl font-bold uppercase text-white font-['Chakra_Petch',sans-serif] mt-2" set:html={copy.toolsHeading} />
           <p class="text-xs text-[#969696] mt-1 max-w-xl">
-            Use our 100% private in-browser resizing studios with zero server upload. Instant pixel perfection, bleed guides, and print packaging.
+            {copy.toolsIntro}
           </p>
         </div>
         <div class="flex flex-wrap gap-2 font-mono text-xs">
-          <a href="/" class="px-4 py-2 bg-[#FFC000] hover:bg-[#917300] text-black font-bold uppercase transition-colors">
-            4x6 STUDIO
-          </a>
-          <a href="/photo-sizes/5x7/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
-            5x7 STUDIO
-          </a>
-          <a href="/photo-sizes/8x10/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
-            8x10 STUDIO
-          </a>
-          <a href="/photo-sizes/2x2-passport/" class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
-            PASSPORT 2x2
-          </a>
+          {copy.tools.map((tool) => (
+            <a href={tool.href} class="px-4 py-2 bg-[#202020] hover:bg-[#FFC000] hover:text-black text-white font-bold uppercase transition-colors border border-[#313131]">
+              {tool.label}
+            </a>
+          ))}
         </div>
       </div>
     </div>
@@ -796,66 +793,36 @@ const viewingDistances = [
           <div>
             <h3 class="text-sm font-bold uppercase text-white font-mono flex items-center gap-2">
               <span class="w-2 h-2 bg-[#FFC000]"></span>
-              DATA AUDIT, STANDARDS & CITATIONS
+              {copy.sourcesHeading}
             </h3>
             <p class="text-[11px] text-[#7D7D7D] font-mono mt-0.5">
-              Source confidence: Derived directly from statutory dimensional standards and optical physics formulas.
+              {copy.sourcesSubtext}
             </p>
           </div>
           <div class="flex items-center gap-3 font-mono text-[11px]">
             <span class="px-2 py-0.5 bg-[#202020] border border-[#313131] text-[#29ABE2]">
-              CONFIDENCE: 100% VERIFIED
+              {copy.confidenceLabel}
             </span>
             <span class="text-[#7D7D7D]">
-              AUDITED: NOV 2026
+              {copy.auditedLabel}
             </span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs font-mono">
+        {copy.sources.map((src) => (
           <div class="space-y-1.5">
-            <div class="text-[#FFC000] font-bold">U.S. STATE DEPARTMENT</div>
-            <p class="text-[11px] text-[#969696] font-sans">
-              Bureau of Consular Affairs 22 C.F.R. § 51.26 guidelines for biometric traveler identification images.
-            </p>
-            <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
-              travel.state.gov/photos &rarr;
+            <div class="text-[#FFC000] font-bold">{src.name}</div>
+            <p class="text-[11px] text-[#969696] font-sans">{src.desc}</p>
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
+              {new URL(src.url).hostname} &rarr;
             </a>
           </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[#FFC000] font-bold">ICAO DOC 9303 STANDARDS</div>
-            <p class="text-[11px] text-[#969696] font-sans">
-              International Civil Aviation Organization Part 3: Specifications for machine-readable biometric passports.
-            </p>
-            <a href="https://www.icao.int/Security/FAL/PKD/Pages/Doc9303.aspx" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
-              icao.int/Doc9303 &rarr;
-            </a>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[#FFC000] font-bold">ISO 12234-1 IMAGING</div>
-            <p class="text-[11px] text-[#969696] font-sans">
-              Electronic still-picture imaging removable memory standards and dimensional raster pixel ratios.
-            </p>
-            <a href="https://www.iso.org/standard/32463.html" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
-              iso.org/standard/32463 &rarr;
-            </a>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[#FFC000] font-bold">NIST HANDBOOK 44</div>
-            <p class="text-[11px] text-[#969696] font-sans">
-              National Institute of Standards and Technology Specifications for physical dimensional conversion (1 in = 25.4 mm).
-            </p>
-            <a href="https://www.nist.gov/pml/weights-and-measures/publications/nist-handbooks/handbook-44" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#29ABE2] hover:underline block">
-              nist.gov/handbook-44 &rarr;
-            </a>
-          </div>
+        ))}
         </div>
 
         <div class="text-[11px] text-[#7D7D7D] font-mono border-t border-[#202020] pt-4 leading-relaxed">
-          <strong>Methodology Note:</strong> Pixel values are calculated using exact formula: <code>Pixels = Dimension (inches) × PPI</code>. Exact metric conversion follows the international treaty definition 1 inch = 25.4 mm. When sending files to commercial minilabs (Fuji Frontier, Noritsu QSS), allow for standard 1% to 2% mechanical print bleed border overcut.
+          <strong class="text-white">{copy.methodologyNote}</strong>
         </div>
       </div>
     </div>

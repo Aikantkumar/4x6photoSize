@@ -1,4 +1,4 @@
-import type { Lang } from '../../../ui';
+import type { Lang } from '../ui';
 
 export interface InfoPageCopy {
   meta: {
@@ -81,5 +81,85 @@ export const dict: Record<Lang, InfoPageCopy> = {
     philosophyBody: '我们相信打印应该是可预测的。手机照片在照相亭被裁剪是因为宽高比不匹配。',
     designTitle: '兰博基尼灵感设计',
     designBody: '我们的界面遵循兰博基尼建筑规则：锐利的角度、空气动力学级精度、零延迟性能。',
+  },
+  fr: {
+    meta: {
+      title: 'À Propos — PrécisionPrint',
+      description: 'À propos de PrécisionPrint : un convertisseur de format photo 4x6 et outil de mesure prépresse conçu avec une précision aérodynamique et une confidentialité 100% locale.',
+      ogTitle: 'À Propos — PrécisionPrint',
+      ogDescription: 'À propos de PrécisionPrint. Convertisseur photo 4x6 100% côté client.',
+      twitterTitle: 'À Propos — PrécisionPrint',
+      twitterDescription: 'Convertisseur photo 4x6 100% côté client sans envoi serveur.',
+    },
+    eyebrow: 'ENTREPRISE',
+    heading: 'À PROPOS',
+    philosophyTitle: 'NOTRE PHILOSOPHIE',
+    philosophyBody: 'Nous pensons que l’impression doit être prévisible. Les photos de téléphone sont recadrées aux bornes à cause des différences de ratio. PrécisionPrint vous donne un contrôle total.',
+    designTitle: 'DESIGN INSPIRÉ DE LAMBORGHINI',
+    designBody: 'Notre interface suit les règles architecturales Lamborghini : angles nets, précision aérodynamique, latence zéro et esthétique sombre épurée.',
+  },
+  de: {
+    meta: {
+      title: 'Über uns — PräzisionPrint',
+      description: 'Über PräzisionPrint: ein präziser 4x6-Fotoformat-Konverter und Druckvorstufen-Messtool mit Lamborghini-inspiriertem Design und 100% lokaler Privatsphäre.',
+      ogTitle: 'Über uns — PräzisionPrint',
+      ogDescription: 'Über PräzisionPrint. Präziser 4x6 Foto-Konverter mit 100% lokaler Verarbeitung.',
+      twitterTitle: 'Über uns — PräzisionPrint',
+      twitterDescription: 'Präziser 4x6 Foto-Konverter ohne Server-Upload.',
+    },
+    eyebrow: 'UNTERNEHMEN',
+    heading: 'ÜBER UNS',
+    philosophyTitle: 'UNSERE PHILOSOPHIE',
+    philosophyBody: 'Wir glauben, dass Druck vorhersagbar sein sollte. Handyfotos werden an Kiosken beschnitten, weil Seitenverhältnisse nicht passen. PräzisionPrint gibt Ihnen volle Kontrolle.',
+    designTitle: 'LAMBORGHINI-INSPIRIERTES DESIGN',
+    designBody: 'Unsere Oberfläche folgt Lamborghini-Architekturregeln: scharfe Winkel, aerodynamische Präzision, Null-Latenz-Performance und dunkle Ästhetik.',
+  },
+  pt: {
+    meta: {
+      title: 'Sobre Nós — PrecisãoPrint',
+      description: 'Sobre a PrecisãoPrint: um conversor de tamanho de foto 4x6 e ferramenta de medição pré-impressão com design inspirado na Lamborghini e privacidade 100% local.',
+      ogTitle: 'Sobre Nós — PrecisãoPrint',
+      ogDescription: 'Sobre a PrecisãoPrint. Conversor de fotos 4x6 com privacidade 100% no navegador.',
+      twitterTitle: 'Sobre Nós — PrecisãoPrint',
+      twitterDescription: 'Conversor de fotos 4x6 100% local sem envio ao servidor.',
+    },
+    eyebrow: 'EMPRESA',
+    heading: 'SOBRE NÓS',
+    philosophyTitle: 'NOSSA FILOSOFIA',
+    philosophyBody: 'Acreditamos que a impressão deve ser previsível. Fotos de celular são cortadas em quiosques porque as proporções não coincidem. A PrecisãoPrint dá controle total.',
+    designTitle: 'DESIGN INSPIRADO NA LAMBORGHINI',
+    designBody: 'Nossa interface segue regras arquitetônicas Lamborghini: ângulos precisos, desempenho de latência zero e estética escura focada.',
+  },
+  ko: {
+    meta: {
+      title: '회사 소개 — 정밀프린트',
+      description: '정밀프린트 소개: 람보르기니 스타일의 정밀 디자인과 100% 클라이언트 측 개인정보 보호를 갖춘 4x6 사진 크기 변환기 및 프리프레스 측정 도구.',
+      ogTitle: '회사 소개 — 정밀프린트',
+      ogDescription: '정밀프린트. 100% 브라우저 로컬 처리 4x6 사진 크기 변환기.',
+      twitterTitle: '회사 소개 — 정밀프린트',
+      twitterDescription: '서버 업로드 없는 100% 로컬 4x6 사진 변환기.',
+    },
+    eyebrow: '회사',
+    heading: '회사 소개',
+    philosophyTitle: '우리의 철학',
+    philosophyBody: '인쇄 결과는 예측 가능해야 합니다. 스마트폰 사진은 화면비 차이로 키오스크에서 잘리기 쉽습니다. 정밀프린트는 크롭, 해상도, 도련을 완벽히 제어합니다.',
+    designTitle: '람보르기니 스타일 디자인',
+    designBody: '날카로운 각도, 공기역학적 정밀함, 지연 없는 성능, 사진에 집중할 수 있는 다크 UI 아키텍처를 따릅니다.',
+  },
+  it: {
+    meta: {
+      title: 'Chi Siamo — PrecisionePrint',
+      description: 'Chi siamo: PrecisionePrint è un convertitore formato foto 4x6 e strumento di misura prestampa con design ispirato a Lamborghini e privacy 100% locale.',
+      ogTitle: 'Chi Siamo — PrecisionePrint',
+      ogDescription: 'PrecisionePrint. Convertitore foto 4x6 100% lato client.',
+      twitterTitle: 'Chi Siamo — PrecisionePrint',
+      twitterDescription: 'Convertitore foto 4x6 senza caricamento su server.',
+    },
+    eyebrow: 'AZIENDA',
+    heading: 'CHI SIAMO',
+    philosophyTitle: 'LA NOSTRA FILOSOFIA',
+    philosophyBody: 'Crediamo che la stampa debba essere prevedibile. Le foto da smartphone vengono tagliate ai chioschi per via delle proporzioni diverse. PrecisionePrint ti dà il controllo completo.',
+    designTitle: 'DESIGN ISPIRATO A LAMBORGHINI',
+    designBody: 'La nostra interfaccia segue regole architettoniche Lamborghini: angoli netti, precisione aerodinamica, latenza zero ed estetica scura essenziale.',
   },
 };

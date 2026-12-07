@@ -19,7 +19,6 @@ const copy = getDict(kdpDict, lang);
   ogImage="/favicon.svg"
   ogUrl="/tools/kdp-cover-calculator/"
   ogSiteName={copy.meta.ogTitle}
-  ogLocale="en_US"
   twitterCard="summary_large_image"
   twitterTitle={copy.meta.twitterTitle}
   twitterDescription={copy.meta.twitterDescription}
@@ -30,16 +29,16 @@ const copy = getDict(kdpDict, lang);
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <!-- Header -->
     <div class="mb-8">
-      <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
-        <a href="/" class="hover:text-[#FFC000]">HOME</a>
-        <span>/</span>
-        <span class="text-[#FFC000]">TOOLS</span>
-        <span>/</span>
-        <span class="text-white">AMAZON KDP COVER CALCULATOR</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
-        KDP COVER <span class="text-[#FFC000]">CALCULATOR</span>
-      </h1>
+        <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
+          <a href="/" class="hover:text-[#FFC000]">{copy.home}</a>
+          <span>/</span>
+          <span class="text-[#FFC000]">{copy.tools}</span>
+          <span>/</span>
+          <span class="text-white">{copy.heading}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
+          {copy.heading}
+        </h1>
       <p class="text-xs text-[#969696] mt-1 max-w-2xl">
         Calculate precise wrap-around paperback and hardcover print cover dimensions for Amazon Kindle Direct Publishing (KDP).
       </p>

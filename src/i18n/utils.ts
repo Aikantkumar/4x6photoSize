@@ -54,11 +54,18 @@ export function getLocaleStaticPaths() {
 }
 
 /**
- * Helper to resolve a per-page localized dictionary with automatic fallback to English.
+ * Helper to resolve a per-page localized dictionary with automatic key-level fallback to English.
  */
 export function getDict<T extends Record<string, any>>(
-  dict: Record<Lang, T> | (Partial<Record<Lang, T>> & { en: T }),
+  dict: Record<Lang, T> | (Partial<Record<Lang, Partial<T>>> & { en: T }),
   lang: Lang
 ): T {
-  return (dict[lang] ?? dict.en) as T;
+  if (lang === defaultLang || !dict[lang]) return dict.en;
+  const base = dict.en;
+  const override = dict[lang] as Partial<T>;
+  const merged = { ...base, ...override } as T;
+  if (base.meta && override.meta) {
+    (merged as any).meta = { ...base.meta, ...override.meta };
+  }
+  return merged;
 }

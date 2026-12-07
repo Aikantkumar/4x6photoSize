@@ -1,4 +1,4 @@
-import type { Lang } from '../../../ui';
+import type { Lang } from '../ui';
 
 export interface InfoPageCopy {
   meta: {

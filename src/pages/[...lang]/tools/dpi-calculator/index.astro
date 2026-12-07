@@ -1,12 +1,13 @@
 ---
 import { getLocaleStaticPaths } from '../../../../i18n/utils';
 export const getStaticPaths = getLocaleStaticPaths;
-import { getLangFromUrl, getDict } from '../../../../i18n/utils';
+import { getLangFromUrl, getDict, useTranslatedPath } from '../../../../i18n/utils';
 import { dict as dpiDict } from '../../../../i18n/pages/tools/dpi-calculator';
 import Layout from '../../../../layouts/Layout.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const copy = getDict(dpiDict, lang);
+const translatePath = useTranslatedPath(lang);
 ---
 
 <Layout
@@ -19,7 +20,6 @@ const copy = getDict(dpiDict, lang);
   ogImage="/favicon.svg"
   ogUrl="/tools/dpi-calculator/"
   ogSiteName={copy.meta.ogTitle}
-  ogLocale="en_US"
   twitterCard="summary_large_image"
   twitterTitle={copy.meta.twitterTitle}
   twitterDescription={copy.meta.twitterDescription}
@@ -31,17 +31,17 @@ const copy = getDict(dpiDict, lang);
     <!-- Header -->
     <div class="mb-8">
       <div class="flex items-center gap-2 text-xs font-mono text-[#7D7D7D] mb-1">
-        <a href="/" class="hover:text-[#FFC000]">HOME</a>
+        <a href={translatePath('/')} class="hover:text-[#FFC000]">{copy.home}</a>
         <span>/</span>
-        <span class="text-[#FFC000]">TOOLS</span>
+        <span class="text-[#FFC000]">{copy.tools}</span>
         <span>/</span>
-        <span class="text-white">DPI / PPI CALCULATOR</span>
+        <span class="text-white">{copy.breadcrumbCurrent}</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
-        DPI / PPI <span class="text-[#FFC000]">CALCULATOR</span>
+        {copy.h1Prefix} <span class="text-[#FFC000]">{copy.h1Highlight}</span>
       </h1>
       <p class="text-xs text-[#969696] mt-1 max-w-2xl">
-        Tri-directional print resolution solver. Determine whether your image has enough pixels for a sharp physical print at 300 DPI.
+        {copy.introSubtitle}
       </p>
     </div>
 
@@ -54,7 +54,7 @@ const copy = getDict(dpiDict, lang);
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <span class="w-2 h-2 bg-[#FFC000]"></span>
-              CALCULATOR MODE
+              {copy.modeHeading}
             </h2>
           </div>
 
@@ -62,24 +62,24 @@ const copy = getDict(dpiDict, lang);
             <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
               <input type="radio" name="dpi-mode" value="find-dpi" checked class="accent-[#FFC000]" />
               <div class="text-xs">
-                <span class="font-bold text-white block">FIND DPI / PPI</span>
-                <span class="text-[#7D7D7D] text-[10px]">Given Pixels and Physical Size (Check Quality)</span>
+                <span class="font-bold text-white block">{copy.modeFindDpiTitle}</span>
+                <span class="text-[#7D7D7D] text-[10px]">{copy.modeFindDpiDesc}</span>
               </div>
             </label>
 
             <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
               <input type="radio" name="dpi-mode" value="find-pixels" class="accent-[#FFC000]" />
               <div class="text-xs">
-                <span class="font-bold text-white block">FIND REQUIRED PIXELS</span>
-                <span class="text-[#7D7D7D] text-[10px]">Given Print Size and desired DPI (e.g. 300)</span>
+                <span class="font-bold text-white block">{copy.modeFindPixelsTitle}</span>
+                <span class="text-[#7D7D7D] text-[10px]">{copy.modeFindPixelsDesc}</span>
               </div>
             </label>
 
             <label class="flex items-center gap-3 p-3 bg-[#202020] border border-[#313131] cursor-pointer hover:border-[#FFC000]">
               <input type="radio" name="dpi-mode" value="find-size" class="accent-[#FFC000]" />
               <div class="text-xs">
-                <span class="font-bold text-white block">FIND MAX PRINT SIZE</span>
-                <span class="text-[#7D7D7D] text-[10px]">Given Pixel Dimensions and target DPI</span>
+                <span class="font-bold text-white block">{copy.modeFindSizeTitle}</span>
+                <span class="text-[#7D7D7D] text-[10px]">{copy.modeFindSizeDesc}</span>
               </div>
             </label>
           </div>
@@ -89,28 +89,28 @@ const copy = getDict(dpiDict, lang);
         <div class="bg-[#181818] border border-[#202020] p-5 space-y-4 font-mono text-xs">
           <h2 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
             <span class="w-2 h-2 bg-[#29ABE2]"></span>
-            PARAMETERS
+            {copy.parametersHeading}
           </h2>
 
           <div id="field-pixels">
-            <label class="text-[#7D7D7D] block mb-1">PIXEL WIDTH (PX)</label>
+            <label class="text-[#7D7D7D] block mb-1">{copy.pixelWidthLabel}</label>
             <input type="number" id="input-px" value="1800" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
           </div>
 
           <div id="field-physical">
             <div class="flex justify-between items-center mb-1">
-              <label class="text-[#7D7D7D]">PHYSICAL WIDTH</label>
+              <label class="text-[#7D7D7D]">{copy.physicalWidthLabel}</label>
               <select id="unit-select" class="bg-[#000000] border border-[#313131] text-white text-[10px] px-2 py-0.5">
-                <option value="in" selected>INCHES (IN)</option>
-                <option value="cm">CENTIMETERS (CM)</option>
-                <option value="mm">MILLIMETERS (MM)</option>
+                <option value="in" selected>{copy.unitIn}</option>
+                <option value="cm">{copy.unitCm}</option>
+                <option value="mm">{copy.unitMm}</option>
               </select>
             </div>
             <input type="number" step="0.1" id="input-phys" value="6.0" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
           </div>
 
           <div id="field-dpi" class="hidden">
-            <label class="text-[#7D7D7D] block mb-1">TARGET DPI / PPI</label>
+            <label class="text-[#7D7D7D] block mb-1">{copy.targetDpiLabel}</label>
             <input type="number" id="input-dpi" value="300" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
           </div>
         </div>
@@ -123,21 +123,21 @@ const copy = getDict(dpiDict, lang);
         <!-- Result Readout -->
         <div class="bg-[#181818] border border-[#202020] p-6 space-y-5">
           <div class="flex items-center justify-between border-b border-[#202020] pb-3 text-xs font-mono">
-            <span class="text-white font-bold uppercase">CALCULATED RESULT</span>
-            <span class="text-[#29ABE2]">DETERMINISTIC FORMULA</span>
+            <span class="text-white font-bold uppercase">{copy.resultHeading}</span>
+            <span class="text-[#29ABE2]">{copy.resultBadge}</span>
           </div>
 
           <div class="text-center py-4 bg-[#202020] border border-[#313131]">
-            <span id="result-label" class="text-[11px] font-mono text-[#7D7D7D] uppercase block mb-1">CALCULATED RESOLUTION</span>
+            <span id="result-label" class="text-[11px] font-mono text-[#7D7D7D] uppercase block mb-1">{copy.resultLabelInitial}</span>
             <span id="result-val" class="text-4xl sm:text-5xl font-black text-[#FFC000] font-mono block">300 DPI</span>
-            <span id="result-formula" class="text-xs font-mono text-[#969696] mt-2 block">Formula: 1800 px / 6.0 in = 300 DPI</span>
+            <span id="result-formula" class="text-xs font-mono text-[#969696] mt-2 block">{copy.resultFormulaInitial}</span>
           </div>
 
           <!-- Quality Meter -->
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-mono">
-              <span class="text-[#7D7D7D]">PRINT QUALITY CLASS:</span>
-              <span id="quality-tag" class="text-[#29ABE2] font-bold">COMMERCIAL LAB QUALITY (300+ DPI)</span>
+              <span class="text-[#7D7D7D]">{copy.qualityClassLabel}</span>
+              <span id="quality-tag" class="text-[#29ABE2] font-bold">{copy.qualityTagInitial}</span>
             </div>
 
             <!-- Progress Bar Bar -->
@@ -146,10 +146,10 @@ const copy = getDict(dpiDict, lang);
             </div>
 
             <div class="flex justify-between text-[10px] font-mono text-[#555555]">
-              <span>72 DPI (SCREEN)</span>
-              <span>150 DPI (FAIR)</span>
-              <span>300 DPI (OPTIMAL)</span>
-              <span>600 DPI (FINE ART)</span>
+              <span>{copy.scale72}</span>
+              <span>{copy.scale150}</span>
+              <span>{copy.scale300}</span>
+              <span>{copy.scale600}</span>
             </div>
           </div>
         </div>
@@ -157,25 +157,15 @@ const copy = getDict(dpiDict, lang);
         <!-- Reference Table of Benchmark DPIs -->
         <div class="bg-[#181818] border border-[#202020] p-5 font-mono text-xs">
           <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-3">
-            STANDARD DPI BENCHMARKS
+            {copy.benchmarksHeading}
           </h3>
           <div class="divide-y divide-[#202020]">
-            <div class="py-2 flex justify-between">
-              <span class="text-[#FFC000] font-bold">300 DPI</span>
-              <span class="text-white">Gold Standard for 4x6, 5x7, 8x10 lab prints</span>
-            </div>
-            <div class="py-2 flex justify-between">
-              <span class="text-[#29ABE2] font-bold">600 DPI</span>
-              <span class="text-[#969696]">Archival fine art museum prints, giclée</span>
-            </div>
-            <div class="py-2 flex justify-between">
-              <span class="text-yellow-400 font-bold">150-200 DPI</span>
-              <span class="text-[#969696]">Magazines, trade paperbacks, home inkjets</span>
-            </div>
-            <div class="py-2 flex justify-between">
-              <span class="text-[#7D7D7D] font-bold">72-96 DPI</span>
-              <span class="text-[#7D7D7D]">Web & desktop monitors (unsuitable for print)</span>
-            </div>
+            {copy.benchmarks.map((b) => (
+              <div class="py-2 flex justify-between">
+                <span class={`${b.colorClass} font-bold`}>{b.dpi}</span>
+                <span class={b.descClass}>{b.desc}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -188,48 +178,38 @@ const copy = getDict(dpiDict, lang);
   <section id="dpi-calculator-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
     <div class="mb-12">
       <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
-        DPI CALCULATOR RESOURCE
+        {copy.guide.badge}
       </span>
-      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
-        EVERYTHING YOU NEED TO KNOW ABOUT <span class="text-[#FFC000]">DPI & PPI</span>
-      </h2>
-      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4">
-        A <strong>DPI calculator</strong> (also called a <strong>PPI calculator</strong>) is an essential tool for photographers, designers, and anyone preparing images for print. DPI (dots per inch) and PPI (pixels per inch) describe the same concept — the density of pixels or ink dots in a physical inch — but DPI refers to printed output while PPI refers to digital image resolution. Our free online <strong>DPI calculator</strong> solves three critical prepress questions instantly: what is your actual <strong>300 DPI or PPI</strong> resolution, how many pixels you need for a target print size, or how large you can print at professional quality.
-      </p>
-      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl">
-        The confusion between <strong>72 PPI or DPI</strong> (screen resolution) and <strong>300 DPI or PPI</strong> (print resolution) is the #1 reason photos come out blurry from the lab. A photo that looks razor-sharp on your 72 PPI monitor may only have 150 PPI at 4x6 inches — far below the 300 PPI threshold for commercial lab quality. Our <strong>DPI / PPI calculator</strong> eliminates guesswork with a live quality meter that rates your resolution from "Poor" to "Commercial Lab Quality" in real time.
-      </p>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4" set:html={copy.guide.headingHtml} />
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4" set:html={copy.guide.p1Html} />
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl" set:html={copy.guide.p2Html} />
     </div>
 
     <!-- What is DPI/PPI -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
       <div class="bg-[#181818] border border-[#202020] p-8">
         <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          DPI vs PPI: WHAT IS THE DIFFERENCE?
+          {copy.guide.diffTitle}
         </h3>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          <strong>PPI (Pixels Per Inch)</strong> measures the pixel density of a digital image or screen. It tells you how many pixels fit into one inch of your image file. <strong>DPI (Dots Per Inch)</strong> measures the ink dot density of a physical print. In practice, when people ask "what is the DPI of my image?" they mean PPI — the pixel density that will translate to print DPI.
-        </p>
-        <p class="text-[#969696] text-sm leading-relaxed mb-6">
-          The terms are used interchangeably in prepress because the relationship is 1:1 for modern inkjet and laser printers. Our <strong>DPI calculator</strong> treats them identically: enter your pixel dimensions and physical size, and it computes the effective resolution regardless of terminology.
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.diffP1Html} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-6" set:html={copy.guide.diffP2Html} />
 
         <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
           <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">PPI (Digital)</span>
-            <span class="text-[#FFC000] font-bold">Pixels per inch in image file</span>
+            <span class="text-[#7D7D7D]">{copy.guide.matrixPpiLabel}</span>
+            <span class="text-[#FFC000] font-bold">{copy.guide.matrixPpiValue}</span>
           </div>
           <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">DPI (Print)</span>
-            <span class="text-[#29ABE2] font-bold">Ink dots per inch on paper</span>
+            <span class="text-[#7D7D7D]">{copy.guide.matrixDpiLabel}</span>
+            <span class="text-[#29ABE2] font-bold">{copy.guide.matrixDpiValue}</span>
           </div>
           <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">Screen Standard</span>
-            <span class="text-white font-bold">72-96 PPI</span>
+            <span class="text-[#7D7D7D]">{copy.guide.matrixScreenLabel}</span>
+            <span class="text-white font-bold">{copy.guide.matrixScreenValue}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-[#7D7D7D]">Print Standard</span>
-            <span class="text-white font-bold">300 DPI / PPI</span>
+            <span class="text-[#7D7D7D]">{copy.guide.matrixPrintLabel}</span>
+            <span class="text-white font-bold">{copy.guide.matrixPrintValue}</span>
           </div>
         </div>
       </div>
@@ -237,107 +217,63 @@ const copy = getDict(dpiDict, lang);
       <!-- How the Calculator Works -->
       <div class="bg-[#181818] border border-[#202020] p-8">
         <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          HOW THE DPI CALCULATOR WORKS
+          {copy.guide.howWorksTitle}
         </h3>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          Our <strong>DPI calculator</strong> uses a tri-directional solver based on the fundamental formula:
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.howWorksP1Html} />
         <div class="bg-[#202020] border border-[#313131] p-5 mt-4 mb-6 font-mono text-center text-lg">
-          <span class="text-[#FFC000] font-bold">DPI = Pixel Dimension ÷ Physical Dimension (inches)</span>
+          <span class="text-[#FFC000] font-bold">{copy.guide.formulaBox}</span>
         </div>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          The three modes answer every prepress scenario:
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4">{copy.guide.howWorksP2}</p>
         <div class="space-y-3 text-[#969696] text-sm mb-6">
           <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#FFC000]">
-            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-1">Mode 1: Find DPI / PPI</span>
-            You have an image (e.g., 1800 px wide) and know the print size (e.g., 6 in). The calculator divides: 1800 ÷ 6 = <strong>300 DPI</strong>. The quality meter instantly rates it.
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-1">{copy.guide.mode1Title}</span>
+            <span set:html={copy.guide.mode1BodyHtml} />
           </div>
           <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
-            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">Mode 2: Find Required Pixels</span>
-            You want a 4x6 print at <strong>300 DPI</strong>. The calculator multiplies: 4 × 300 = 1200 px, 6 × 300 = 1800 px. You now know the exact pixel target.
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">{copy.guide.mode2Title}</span>
+            <span set:html={copy.guide.mode2BodyHtml} />
           </div>
           <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
-            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">Mode 3: Find Max Print Size</span>
-            You have a 2400 × 3600 px image and need 300 DPI. The calculator divides: 2400 ÷ 300 = 8 in, 3600 ÷ 300 = 12 in. Maximum sharp size is 8x12 inches.
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">{copy.guide.mode3Title}</span>
+            <span set:html={copy.guide.mode3BodyHtml} />
           </div>
         </div>
-        <p class="text-[#969696] text-sm leading-relaxed">
-          All modes support inches, centimeters, and millimeters. The <strong>DPI / PPI calculator</strong> handles unit conversion automatically.
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.howWorksP3Html} />
       </div>
     </div>
 
     <!-- 300 DPI vs 72 PPI Deep Dive -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
       <div class="bg-[#181818] border border-[#202020] p-8">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          WHY <span class="text-[#FFC000]">300 DPI OR PPI</span> IS THE GOLD STANDARD
-        </h3>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          <strong>300 DPI</strong> (or <strong>300 PPI</strong>) has been the industry benchmark for commercial photo lab prints since the rise of digital minilabs. At 300 dots/pixels per inch, the human eye cannot resolve individual dots at normal viewing distance (10-12 inches for a 4x6 print). This is the threshold where prints transition from "noticeably pixelated" to "photographic quality."
-        </p>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          Every major retail lab (Walgreens, CVS, Walmart, Costco) and online service (Shutterfly, Snapfish, Mpix) expects <strong>300 DPI</strong> files for standard prints. Our <strong>DPI calculator</strong> defaults to 300 DPI in "Find Required Pixels" mode because it is the universal target.
-        </p>
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.guide.goldTitleHtml} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.goldP1Html} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.goldP2Html} />
         <div class="space-y-2 text-[#969696] text-sm font-mono mb-6">
-          <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
-            <span class="text-[#7D7D7D]">4x6 Print @ 300 DPI</span>
-            <span class="text-[#FFC000] font-bold">1200 × 1800 px</span>
-          </div>
-          <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
-            <span class="text-[#7D7D7D]">5x7 Print @ 300 DPI</span>
-            <span class="text-[#FFC000] font-bold">1500 × 2100 px</span>
-          </div>
-          <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
-            <span class="text-[#7D7D7D]">8x10 Print @ 300 DPI</span>
-            <span class="text-[#FFC000] font-bold">2400 × 3000 px</span>
-          </div>
-          <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
-            <span class="text-[#7D7D7D]">11x14 Print @ 300 DPI</span>
-            <span class="text-[#FFC000] font-bold">3300 × 4200 px</span>
-          </div>
-          <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
-            <span class="text-[#7D7D7D]">2x2 Passport @ 300 DPI</span>
-            <span class="text-[#FFC000] font-bold">600 × 600 px</span>
-          </div>
+          {copy.guide.goldPrintRows.map((r) => (
+            <div class="bg-[#202020] p-3 border border-[#313131] flex justify-between">
+              <span class="text-[#7D7D7D]">{r.label}</span>
+              <span class="text-[#FFC000] font-bold">{r.value}</span>
+            </div>
+          ))}
         </div>
-        <p class="text-[#969696] text-sm leading-relaxed">
-          For fine-art giclée prints, some labs request 360-600 DPI. Use our <strong>PPI calculator</strong> in Mode 2 with your target DPI to get exact pixel requirements for any quality tier.
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.guide.goldP3Html} />
       </div>
 
       <div class="bg-[#181818] border border-[#202020] p-8">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          THE <span class="text-[#FFC000]">72 PPI OR DPI</span> MYTH: SCREEN ≠ PRINT
-        </h3>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          <strong>72 PPI</strong> (often cited as <strong>72 DPI</strong>) originated as the standard screen resolution for early Macintosh displays. For decades, it was mistakenly treated as a "web resolution" requirement. Modern screens are 150-400+ PPI (Retina, 4K, 5K), but the 72 PPI myth persists.
-        </p>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          <strong>72 PPI is never sufficient for print.</strong> A 1800 px wide image at 72 PPI would print at 25 inches wide — but the detail would be visible as coarse dots. At 4x6 inches, that same 1800 px image is 300 PPI (sharp). The pixel count didn't change; the physical size did. Our <strong>DPI calculator</strong> makes this relationship visible instantly.
-        </p>
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.guide.mythTitleHtml} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.mythP1Html} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.guide.mythP2Html} />
         <div class="bg-[#202020] border border-[#313131] p-5 mt-6 font-mono text-xs space-y-3">
           <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">Same 1800 px Image</span>
-            <span class="text-white font-bold">Different Physical Sizes</span>
+            <span class="text-[#7D7D7D]">{copy.guide.mythHeaderLeft}</span>
+            <span class="text-white font-bold">{copy.guide.mythHeaderRight}</span>
           </div>
-          <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">@ 72 PPI (Screen)</span>
-            <span class="text-[#7D7D7D] font-bold">25.0 inches wide</span>
-          </div>
-          <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">@ 150 PPI (Minimum Print)</span>
-            <span class="text-yellow-400 font-bold">12.0 inches wide</span>
-          </div>
-          <div class="flex justify-between border-b border-[#313131] pb-2">
-            <span class="text-[#7D7D7D]">@ 300 PPI (Lab Quality)</span>
-            <span class="text-[#FFC000] font-bold">6.0 inches wide (4x6)</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-[#7D7D7D]">@ 600 PPI (Fine Art)</span>
-            <span class="text-[#29ABE2] font-bold">3.0 inches wide</span>
-          </div>
+          {copy.guide.mythRows.map((r, idx) => (
+            <div class={`flex justify-between${idx < copy.guide.mythRows.length - 1 ? ' border-b border-[#313131] pb-2' : ''}`}>
+              <span class="text-[#7D7D7D]">{r.label}</span>
+              <span class={r.valueClass}>{r.value}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -345,58 +281,30 @@ const copy = getDict(dpiDict, lang);
     <!-- Print Quality Classes -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
       <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        PRINT QUALITY CLASSES EXPLAINED
+        {copy.guide.qualityTitle}
       </h3>
-      <p class="text-[#969696] text-sm leading-relaxed mb-6">
-        Our <strong>DPI calculator</strong> features a live quality meter that categorizes your resolution into five classes. Here is what each means for real-world output:
-      </p>
+      <p class="text-[#969696] text-sm leading-relaxed mb-6" set:html={copy.guide.qualityIntroHtml} />
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs font-mono">
           <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
             <tr>
-              <th class="p-3">QUALITY CLASS</th>
-              <th class="p-3">DPI / PPI RANGE</th>
-              <th class="p-3 text-[#FFC000]">COLOR</th>
-              <th class="p-3 text-[#29ABE2]">SUITABLE FOR</th>
-              <th class="p-3">NOT RECOMMENDED FOR</th>
+              <th class="p-3">{copy.guide.thClass}</th>
+              <th class="p-3">{copy.guide.thRange}</th>
+              <th class="p-3 text-[#FFC000]">{copy.guide.thColor}</th>
+              <th class="p-3 text-[#29ABE2]">{copy.guide.thSuitable}</th>
+              <th class="p-3">{copy.guide.thNotFor}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#202020]">
-            <tr class="bg-[#FFC000]/10">
-              <td class="p-3 text-white font-bold">COMMERCIAL LAB QUALITY</td>
-              <td class="p-3 text-[#FFC000] font-bold">300+ DPI</td>
-              <td class="p-3 text-[#29ABE2] font-bold">GREEN</td>
-              <td class="p-3 text-[#969696]">All lab prints: 4x6, 5x7, 8x10, wallets, posters</td>
-              <td class="p-3 text-[#7D7D7D]">—</td>
-            </tr>
-            <tr>
-              <td class="p-3 text-white font-bold">GOOD PRINT QUALITY</td>
-              <td class="p-3 text-[#FFCE3E] font-bold">200-299 DPI</td>
-              <td class="p-3 text-[#FFCE3E] font-bold">YELLOW</td>
-              <td class="p-3 text-[#969696]">Large prints viewed at distance, canvas wraps</td>
-              <td class="p-3 text-[#7D7D7D]">Close-viewing photos, portfolios</td>
-            </tr>
-            <tr>
-              <td class="p-3 text-white font-bold">FAIR / MINIMUM</td>
-              <td class="p-3 text-yellow-500 font-bold">150-199 DPI</td>
-              <td class="p-3 text-yellow-500 font-bold">AMBER</td>
-              <td class="p-3 text-[#969696]">Newspaper, trade paperbacks, billboards (far view)</td>
-              <td class="p-3 text-[#7D7D7D]">Photo lab prints, fine art</td>
-            </tr>
-            <tr>
-              <td class="p-3 text-white font-bold">POOR RESOLUTION</td>
-              <td class="p-3 text-red-400 font-bold"><150 DPI</td>
-              <td class="p-3 text-red-400 font-bold">RED</td>
-              <td class="p-3 text-[#969696]">Screen display only, thumbnails, drafts</td>
-              <td class="p-3 text-[#7D7D7D]">Any physical print</td>
-            </tr>
-            <tr>
-              <td class="p-3 text-white font-bold">FINE ART / ARCHIVAL</td>
-              <td class="p-3 text-[#29ABE2] font-bold">600+ DPI</td>
-              <td class="p-3 text-[#29ABE2] font-bold">BLUE</td>
-              <td class="p-3 text-[#969696]">Museum giclée, limited editions, archival</td>
-              <td class="p-3 text-[#7D7D7D]">Standard lab prints (overkill)</td>
-            </tr>
+            {copy.guide.qualityRows.map((row) => (
+              <tr class={row.highlight ? 'bg-[#FFC000]/10' : undefined}>
+                <td class="p-3 text-white font-bold">{row.label}</td>
+                <td class={`p-3 ${row.colorClass} font-bold`}>{row.range}</td>
+                <td class={`p-3 ${row.colorClass} font-bold`}>{row.color}</td>
+                <td class="p-3 text-[#969696]">{row.suitableFor}</td>
+                <td class="p-3 text-[#7D7D7D]">{row.notFor}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -404,105 +312,45 @@ const copy = getDict(dpiDict, lang);
 
     <!-- Common Use Cases -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
-      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        WHEN TO USE THE <span class="text-[#FFC000]">DPI / PPI CALCULATOR</span>
-      </h3>
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.guide.useCasesTitleHtml} />
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">1. Pre-Flight Lab Orders</span>
-          Check if your 2400×3600 px file is enough for 8x10 at <strong>300 DPI</strong> before uploading to Walgreens/CVS.
-        </div>
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">2. Design Spec Compliance</span>
-          Verify client assets meet 300 PPI minimum for brochures, flyers, and magazine ads.
-        </div>
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">3. Scan Resolution Planning</span>
-          Calculate required scanner DPI to hit 300 PPI at target print size (e.g., scan 4x6 at 600 DPI for 8x10 output).
-        </div>
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">4. Camera Purchase Decisions</span>
-          Determine max print size from sensor megapixels (24 MP = 6000×4000 = 20×13.3 in @ 300 DPI).
-        </div>
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">5. Cross-Unit Workflows</span>
-          Convert cm/mm specs to inches for DPI calculation (EU print specs often use metric).
-        </div>
-        <div class="bg-[#202020] border border-[#313131] p-5">
-          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">6. Screen-to-Print Reality Check</span>
-          Debunk the <strong>72 PPI</strong> myth — see exactly how your screen-resolution image would print.
-        </div>
+        {copy.guide.useCases.map((uc) => (
+          <div class="bg-[#202020] border border-[#313131] p-5">
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{uc.title}</span>
+            <span set:html={uc.bodyHtml} />
+          </div>
+        ))}
       </div>
     </div>
 
     <!-- FAQ Section -->
     <div class="max-w-4xl mb-16">
       <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        FREQUENTLY ASKED QUESTIONS ABOUT DPI & PPI
+        {copy.guide.faqTitle}
       </h3>
       <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: What is the difference between DPI and PPI?</p>
-          <p class="text-[#969696]">A: PPI (pixels per inch) describes digital image resolution. DPI (dots per inch) describes printed ink density. In modern prepress they are 1:1 equivalents — a 300 PPI image prints at 300 DPI. Our <strong>DPI calculator</strong> uses the terms interchangeably.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: Is 300 DPI the same as 300 PPI?</p>
-          <p class="text-[#969696]">A: For all practical purposes, yes. <strong>300 DPI or PPI</strong> means 300 pixels/dots per inch. The industry uses both terms for the same print quality threshold.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: Can I print at 72 DPI?</p>
-          <p class="text-[#969696]">A: You can, but it will look pixelated and blurry. <strong>72 PPI or DPI</strong> is a screen resolution standard, not a print standard. For any physical print viewed at normal distance, 300 DPI is the minimum for photographic quality.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: My image is 72 PPI in Photoshop. Is it low quality?</p>
-          <p class="text-[#969696]">A: The PPI metadata in Photoshop is just a tag — it does not change pixel count. A 3000×2000 px image tagged as 72 PPI is still 3000×2000 px. Use our <strong>PPI calculator</strong> (Mode 1) with your actual pixel dimensions and desired print size to find the real effective resolution.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: How many megapixels do I need for 8x10 at 300 DPI?</p>
-          <p class="text-[#969696]">A: 8x10 @ 300 DPI = 2400 × 3000 px = 7.2 megapixels. Any modern 12+ MP camera exceeds this. Use Mode 2 of our <strong>DPI calculator</strong> with 8 in, 10 in, and 300 DPI to confirm.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: Does this calculator work for centimeters and millimeters?</p>
-          <p class="text-[#969696]">A: Yes. Select CM or MM from the unit dropdown. The <strong>DPI / PPI calculator</strong> converts to inches internally (1 in = 2.54 cm = 25.4 mm) and computes correct DPI/PPI regardless of input unit.</p>
-        </div>
-        <div class="bg-[#181818] border border-[#202020] p-5">
-          <p class="text-white font-bold mb-2">Q: Is this DPI calculator free and private?</p>
-          <p class="text-[#969696]">A: Yes. It runs 100% in your browser using client-side JavaScript. No data is sent to any server. Your image dimensions never leave your device.</p>
-        </div>
+        {copy.guide.faqs.map((faq) => (
+          <div class="bg-[#181818] border border-[#202020] p-5">
+            <p class="text-white font-bold mb-2">{faq.q}</p>
+            <p class="text-[#969696]" set:html={faq.aHtml} />
+          </div>
+        ))}
       </div>
     </div>
 
     <!-- Related Tools -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
       <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        COMPANION PRECISION TOOLS
+        {copy.guide.companionTitle}
       </h3>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="/tools/aspect-ratio-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">ASPECT RATIO CALCULATOR</h4>
-          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Reduce dimensions to simplest ratio (1920x1080 → 16:9). Lock ratio to resize while preserving proportions.</p>
-          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
-        </a>
-        <a href="/tools/compare-sizes/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">COMPARE SIZES</h4>
-          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Visual side-by-side scale comparator for paper, screen, photo, and print formats with proportional rendering.</p>
-          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
-        </a>
-        <a href="/tools/pixel-ruler/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">PIXEL RULER</h4>
-          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Measure exact distances, bounding boxes, and coordinates on any uploaded image with zoom and pan.</p>
-          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
-        </a>
-        <a href="/tools/print-bleed-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">PRINT BLEED CALCULATOR</h4>
-          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Calculate trim, bleed margins (0.125"), and final canvas pixels for prepress-ready files.</p>
-          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
-        </a>
-        <a href="/tools/kdp-cover-calculator/" class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">KDP COVER CALCULATOR</h4>
-          <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">Full Amazon KDP paperback/hardcover dimensions, spine thickness, and bleed for self-publishers.</p>
-          <span class="text-[10px] font-mono text-[#FFC000] uppercase">LAUNCH TOOL &rarr;</span>
-        </a>
+        {copy.guide.companions.map((tool) => (
+          <a href={translatePath(tool.href)} class="group block bg-[#202020] border border-[#313131] hover:border-[#FFC000] p-6 transition-all">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-white group-hover:text-[#FFC000] mb-2">{tool.title}</h4>
+            <p class="text-xs text-[#7D7D7D] leading-relaxed mb-4">{tool.desc}</p>
+            <span class="text-[10px] font-mono text-[#FFC000] uppercase">{copy.guide.launchTool}</span>
+          </a>
+        ))}
       </div>
     </div>
 
@@ -510,20 +358,21 @@ const copy = getDict(dpiDict, lang);
     <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
-          READY TO CHECK YOUR RESOLUTION?
+          {copy.guide.ctaEyebrow}
         </span>
-        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
-          USE THE <span class="text-[#FFC000]">DPI / PPI CALCULATOR</span>
-        </h3>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]" set:html={copy.guide.ctaHeadingHtml} />
       </div>
-      <a href="/tools/dpi-calculator/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
-        OPEN CALCULATOR
+      <a href={translatePath('/tools/dpi-calculator/')} class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        {copy.guide.ctaButton}
       </a>
     </div>
   </section>
 </Layout>
 
+<script type="application/json" id="dpi-calc-i18n" set:html={JSON.stringify(copy.js)}></script>
+
 <script>
+  const I18N = JSON.parse(document.getElementById('dpi-calc-i18n')?.textContent || '{}');
   let mode = 'find-dpi'; // 'find-dpi', 'find-pixels', 'find-size'
   let unit = 'in';
 
@@ -564,45 +413,45 @@ const copy = getDict(dpiDict, lang);
     if (mode === 'find-dpi') {
       if (physIn > 0) {
         const computedDpi = Math.round(px / physIn);
-        resultLabel.textContent = 'CALCULATED DPI / PPI';
+        resultLabel.textContent = I18N.labelCalculatedDpi || 'CALCULATED DPI / PPI';
         resultVal.textContent = `${computedDpi} DPI`;
-        resultFormula.textContent = `Formula: ${px} px / ${physIn.toFixed(2)} in = ${computedDpi} DPI`;
+        resultFormula.textContent = `${I18N.formulaPrefix || 'Formula:'} ${px} px / ${physIn.toFixed(2)} in = ${computedDpi} DPI`;
 
         const pct = Math.min(100, Math.max(10, (computedDpi / 300) * 100));
         qualityBar.style.width = `${pct}%`;
 
         if (computedDpi >= 300) {
-          qualityTag.textContent = 'COMMERCIAL LAB QUALITY (300+ DPI)';
+          qualityTag.textContent = I18N.qualityCommercial || 'COMMERCIAL LAB QUALITY (300+ DPI)';
           qualityTag.className = 'text-[#29ABE2] font-bold';
           qualityBar.className = 'h-full bg-[#29ABE2]';
         } else if (computedDpi >= 200) {
-          qualityTag.textContent = 'GOOD PRINT QUALITY (200-299 DPI)';
+          qualityTag.textContent = I18N.qualityGood || 'GOOD PRINT QUALITY (200-299 DPI)';
           qualityTag.className = 'text-[#FFCE3E] font-bold';
           qualityBar.className = 'h-full bg-[#FFCE3E]';
         } else if (computedDpi >= 150) {
-          qualityTag.textContent = 'FAIR / MINIMUM PRINT QUALITY (150-199 DPI)';
+          qualityTag.textContent = I18N.qualityFair || 'FAIR / MINIMUM PRINT QUALITY (150-199 DPI)';
           qualityTag.className = 'text-yellow-500 font-bold';
           qualityBar.className = 'h-full bg-yellow-500';
         } else {
-          qualityTag.textContent = 'POOR RESOLUTION FOR PRINT (<150 DPI)';
+          qualityTag.textContent = I18N.qualityPoor || 'POOR RESOLUTION FOR PRINT (<150 DPI)';
           qualityTag.className = 'text-red-400 font-bold';
           qualityBar.className = 'h-full bg-red-500';
         }
       }
     } else if (mode === 'find-pixels') {
       const neededPx = Math.round(physIn * dpi);
-      resultLabel.textContent = 'REQUIRED PIXELS';
+      resultLabel.textContent = I18N.labelRequiredPixels || 'REQUIRED PIXELS';
       resultVal.textContent = `${neededPx} PX`;
-      resultFormula.textContent = `Formula: ${physIn.toFixed(2)} in × ${dpi} DPI = ${neededPx} px`;
-      qualityTag.textContent = `TARGET: ${dpi} DPI`;
+      resultFormula.textContent = `${I18N.formulaPrefix || 'Formula:'} ${physIn.toFixed(2)} in × ${dpi} DPI = ${neededPx} px`;
+      qualityTag.textContent = (I18N.targetTag || 'TARGET: {dpi} DPI').replace('{dpi}', String(dpi));
       qualityBar.style.width = '100%';
     } else if (mode === 'find-size') {
       const maxIn = px / dpi;
       const displaySize = fromInches(maxIn, unit);
-      resultLabel.textContent = `MAXIMUM SHARP PRINT SIZE (${unit.toUpperCase()})`;
+      resultLabel.textContent = (I18N.labelMaxSize || 'MAXIMUM SHARP PRINT SIZE ({unit})').replace('{unit}', unit.toUpperCase());
       resultVal.textContent = `${displaySize} ${unit.toUpperCase()}`;
-      resultFormula.textContent = `Formula: ${px} px / ${dpi} DPI = ${displaySize} ${unit}`;
-      qualityTag.textContent = `GUARANTEED SHARP AT ${dpi} DPI`;
+      resultFormula.textContent = `${I18N.formulaPrefix || 'Formula:'} ${px} px / ${dpi} DPI = ${displaySize} ${unit}`;
+      qualityTag.textContent = (I18N.guaranteedTag || 'GUARANTEED SHARP AT {dpi} DPI').replace('{dpi}', String(dpi));
       qualityBar.style.width = '100%';
     }
   }
