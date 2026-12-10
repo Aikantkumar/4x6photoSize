@@ -140,13 +140,13 @@ export interface HomePageCopy {
 export const dict: Record<Lang, HomePageCopy> = {
   en: {
     meta: {
-      title: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI (4x6 inch photo size in pixels) | PrecisionPrint',
+      title: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI (4x6 inch photo size in pixels) | 4x6photosize',
       description:
         'Free 4x6 photo size converter and resizer. Get exact 4x6 inch photo size in cm (10.16 × 15.24 cm), mm (101.6 × 152.4 mm), and pixels (1200 × 1800 px @ 300 DPI). Online 4x6 photo size converter — private, in-browser, no server upload. Formatted for Walgreens, CVS, Walmart, Costco kiosks.',
-      ogTitle: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI | PrecisionPrint',
+      ogTitle: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Free online 4x6 photo size converter. 4x6 inch photo size in cm, mm, and pixels. Resize to exact 4x6 print dimensions (1200 × 1800 px @ 300 DPI). 100% private in-browser — no server upload.',
-      twitterTitle: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: '4x6 Photo Size Converter — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Free online 4x6 photo size converter. 4x6 inch photo size in cm, mm, and pixels. Resize to exact 4x6 print dimensions (1200 × 1800 px @ 300 DPI). 100% private in-browser.',
     },
@@ -169,7 +169,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       croppedP1Html:
         'Most modern smartphones (iPhones and Android devices) capture photos in a <strong>4:3 aspect ratio</strong>. However, standard photo paper is <strong>2:3 (4x6)</strong>. When you send a 4:3 photo to print at Walgreens, CVS, or Walmart, their automated machines zoom in and slice off up to 12% of your photo—frequently cutting off foreheads, hairstyles, or feet.',
       croppedP2Html:
-        'By using our <strong>Precision 4x6 Studio</strong>, you can either custom-frame your crop with full control, or choose <em>"Fit &amp; Border"</em> to preserve every pixel with a clean classic white border.',
+        'By using our <strong>4x6photosize Studio</strong>, you can either custom-frame your crop with full control, or choose <em>"Fit &amp; Border"</em> to preserve every pixel with a clean classic white border.',
       benchmarksBadge: 'REFERENCE BENCHMARKS',
       benchmarksHeading: 'POPULAR PHOTO PRINT SIZES',
       ratioLabel: 'Ratio:',
@@ -317,7 +317,7 @@ export const dict: Record<Lang, HomePageCopy> = {
           },
           {
             q: 'Q: Is there a free 4x6 photo size converter online?',
-            a: 'A: Yes. PrecisionPrint offers a free 4x6 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
+            a: 'A: Yes. 4x6photosize offers a free 4x6 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
           },
           {
             q: 'Q: What is the aspect ratio of a 4x6 photo?',
@@ -377,13 +377,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   es: {
     meta: {
-      title: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm en píxeles) | PrecisiónPrint',
+      title: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm en píxeles) | 4x6photosize',
       description:
         'Conversor y redimensionador gratuito de tamaño foto 4x6. Obtén las medidas exactas de foto 4x6 pulgadas en cm (10,16 × 15,24 cm), mm (101,6 × 152,4 mm) y píxeles (1200 × 1800 px @ 300 DPI). 100% privado en tu navegador, sin subir archivos.',
-      ogTitle: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisiónPrint',
+      ogTitle: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamaño foto 4x6 en cm, mm y píxeles. Ajusta tus imágenes a 1200 × 1800 px @ 300 DPI en el navegador con privacidad total.',
-      twitterTitle: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisiónPrint',
+      twitterTitle: 'Conversor de Tamaño Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Conversor online gratuito de tamaño foto 4x6 en cm, mm y píxeles. Redimensiona a 1200 × 1800 px @ 300 DPI sin subir fotos al servidor.',
     },
@@ -546,7 +546,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'P: ¿Cuál es el tamaño de foto 4x6 en píxeles?', a: 'R: A 300 DPI estándar, el tamaño 4x6 en píxeles es 1200 × 1800 px. Con sangrado de 0,125″ para impresión sin bordes es 1275 × 1875 px.' },
           { q: 'P: ¿Cuál es el tamaño de foto 4x6 en cm?', a: 'R: El tamaño 4x6 en cm es 10,16 × 15,24 cm (conocido comercialmente como 10x15 cm). En milímetros es 101,6 × 152,4 mm.' },
-          { q: 'P: ¿Hay un conversor gratuito de foto 4x6 online?', a: 'R: Sí. PrecisiónPrint ofrece un conversor gratuito que funciona 100% en tu navegador sin subir imágenes a ningún servidor.' },
+          { q: 'P: ¿Hay un conversor gratuito de foto 4x6 online?', a: 'R: Sí. 4x6photosize ofrece un conversor gratuito que funciona 100% en tu navegador sin subir imágenes a ningún servidor.' },
           { q: 'P: ¿Qué relación de aspecto tiene una foto 4x6?', a: 'R: Tiene proporción 2:3 (1 : 1,50). Las fotos del móvil suelen ser 4:3, por eso se recortan si no se ajustan antes.' },
           { q: 'P: ¿Qué DPI debo usar para imprimir 4x6?', a: 'R: Usa 300 DPI (1200 × 1800 px) para quioscos y laboratorios estándar, o 600 DPI (2400 × 3600 px) para impresión artística.' },
         ],
@@ -599,13 +599,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   ja: {
     meta: {
-      title: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI (KGサイズ・ピクセル換算) | 精密プリント',
+      title: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI (KGサイズ・ピクセル換算) | 4x6photosize',
       description:
         '無料の4x6写真サイズ（KG判・はがき大）リサイズ＆変換ツール。4x6インチの正確なcm（10.16 × 15.24 cm）、mm（101.6 × 152.4 mm）、ピクセル数（1200 × 1800 px @ 300 DPI）に対応。サーバー送信なし・ブラウザ完結で安全。',
-      ogTitle: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI | 精密プリント',
+      ogTitle: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '4x6写真サイズ（KG判）を300 DPIの1200 × 1800 pxにブラウザ上で高速リサイズ。100%ローカル処理でプライバシー保護。',
-      twitterTitle: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI | 精密プリント',
+      twitterTitle: '4x6 写真サイズ変換ツール — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '4x6写真サイズをcm・mm・ピクセルで解説＆無料リサイズ。1200 × 1800 px @ 300 DPIに簡単変換。',
     },
@@ -738,7 +738,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'Q: 4x6写真サイズのピクセル数は？', a: 'A: 標準の300 DPIでは 1200 × 1800 px です。フチなし印刷用の0.125インチ塗り足しを含めると 1275 × 1875 px になります。' },
           { q: 'Q: 4x6写真サイズは何cmですか？', a: 'A: 10.16 × 15.24 cm（101.6 × 152.4 mm）です。' },
-          { q: 'Q: 無料で使えるオンライン4x6変換ツールはありますか？', a: 'A: はい。精密プリントの4x6変換ツールは完全無料・ブラウザ完結で、画像をサーバーに送信しません。' },
+          { q: 'Q: 無料で使えるオンライン4x6変換ツールはありますか？', a: 'A: はい。4x6photosizeの4x6変換ツールは完全無料・ブラウザ完結で、画像をサーバーに送信しません。' },
           { q: 'Q: 4x6写真のアスペクト比は？', a: 'A: 2:3（1 : 1.50）です。スマホの4:3とは異なるため事前のリサイズが推奨されます。' },
           { q: 'Q: 4x6プリントに適したDPIは？', a: 'A: 店頭・一般ラボは 300 DPI（1200 × 1800 px）、美術印刷は 600 DPI（2400 × 3600 px）が推奨です。' },
         ],
@@ -790,13 +790,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   zh: {
     meta: {
-      title: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI (6寸照片像素与厘米换算) | 精准印艺',
+      title: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI (6寸照片像素与厘米换算) | 4x6photosize',
       description:
         '免费在线 4x6 照片尺寸转换与调整工具。获取精确的 4x6 英寸照片厘米尺寸（10.16 × 15.24 cm）、毫米尺寸（101.6 × 152.4 mm）与像素尺寸（1200 × 1800 px @ 300 DPI）。100% 浏览器本地处理，无需上传服务器。',
-      ogTitle: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI | 精准印艺',
+      ogTitle: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '免费在线 4x6 照片尺寸转换器，支持 1200 × 1800 px @ 300 DPI 精准裁切与白边适配，100% 本地隐私保护。',
-      twitterTitle: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI | 精准印艺',
+      twitterTitle: '4x6 照片尺寸转换器 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '在线调整 4x6 照片尺寸（10.16 × 15.24 cm / 1200 × 1800 px @ 300 DPI），完全在浏览器内完成。',
     },
@@ -929,7 +929,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: '问：4x6 照片是多少像素？', a: '答：在标准 300 DPI 下为 1200 × 1800 px；若包含 0.125″ 无边距出血位，则为 1275 × 1875 px。' },
           { q: '问：4x6 照片是多少厘米？', a: '答：精确为 10.16 × 15.24 cm，即 101.6 × 152.4 mm。' },
-          { q: '问：有免费的在线 4x6 照片转换工具吗？', a: '答：有。精准印艺提供完全免费且在浏览器本地运行的 4x6 转换器，不上传任何图片。' },
+          { q: '问：有免费的在线 4x6 照片转换工具吗？', a: '答：有。4x6photosize提供完全免费且在浏览器本地运行的 4x6 转换器，不上传任何图片。' },
           { q: '问：4x6 照片的宽高比是多少？', a: '答：宽高比为 2:3（1 : 1.50）。手机照片通常为 4:3，冲印前建议先调整比例。' },
           { q: '问：冲印 4x6 应该用多少 DPI？', a: '答：普通冲印店推荐 300 DPI（1200 × 1800 px），高端艺术微喷推荐 600 DPI（2400 × 3600 px）。' },
         ],
@@ -981,13 +981,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   fr: {
     meta: {
-      title: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI (10x15 cm en pixels) | PrécisionPrint',
+      title: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI (10x15 cm en pixels) | 4x6photosize',
       description:
         'Convertisseur et redimensionneur gratuit de format photo 4x6. Obtenez les dimensions exactes en cm (10,16 × 15,24 cm), mm (101,6 × 152,4 mm) et pixels (1200 × 1800 px @ 300 DPI). 100% privé dans votre navigateur, sans envoi serveur.',
-      ogTitle: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI | PrécisionPrint',
+      ogTitle: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertisseur en ligne gratuit format photo 4x6 (10x15 cm). Redimensionnez à 1200 × 1800 px @ 300 DPI localement sans envoi sur serveur.',
-      twitterTitle: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI | PrécisionPrint',
+      twitterTitle: 'Convertisseur Format Photo 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Format photo 4x6 en cm, mm et pixels. Redimensionnez vos images à 1200 × 1800 px @ 300 DPI en toute confidentialité.',
     },
@@ -1120,7 +1120,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'Q : Quelle est la taille d’une photo 4x6 en pixels ?', a: 'R : À 300 DPI, c’est 1200 × 1800 px. Avec 0,125″ de fond perdu pour l’impression sans bord, c’est 1275 × 1875 px.' },
           { q: 'Q : Quelle est la taille d’une photo 4x6 en cm ?', a: 'R : Exactement 10,16 × 15,24 cm (soit 101,6 × 152,4 mm).' },
-          { q: 'Q : Existe-t-il un convertisseur photo 4x6 gratuit en ligne ?', a: 'R : Oui. PrécisionPrint propose un outil 100 % navigateur, gratuit et sans envoi sur serveur.' },
+          { q: 'Q : Existe-t-il un convertisseur photo 4x6 gratuit en ligne ?', a: 'R : Oui. 4x6photosize propose un outil 100 % navigateur, gratuit et sans envoi sur serveur.' },
           { q: 'Q : Quel est le ratio d’aspect d’une photo 4x6 ?', a: 'R : Le ratio est 2:3 (1 : 1,50). Les photos de smartphone sont généralement en 4:3.' },
           { q: 'Q : Quel DPI choisir pour imprimer en 4x6 ?', a: 'R : 300 DPI (1200 × 1800 px) pour les bornes et labos, ou 600 DPI (2400 × 3600 px) pour les tirages d’art.' },
         ],
@@ -1172,13 +1172,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   de: {
     meta: {
-      title: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI (10x15 cm in Pixeln) | PräzisionPrint',
+      title: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI (10x15 cm in Pixeln) | 4x6photosize',
       description:
         'Kostenloser 4x6 Fotoformat-Konverter. Exakte Maße für 4x6 Zoll Fotos in cm (10,16 × 15,24 cm), mm (101,6 × 152,4 mm) und Pixeln (1200 × 1800 px @ 300 DPI). 100% privat im Browser ohne Server-Upload.',
-      ogTitle: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI | PräzisionPrint',
+      ogTitle: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Kostenloser Online-Konverter für 4x6 Fotoformat (10x15 cm). Auf 1200 × 1800 px @ 300 DPI lokal im Browser zuschneiden.',
-      twitterTitle: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI | PräzisionPrint',
+      twitterTitle: '4x6 Fotoformat Konverter — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '4x6 Fotoformat in cm, mm und Pixeln. Bilder kostenlos auf 1200 × 1800 px @ 300 DPI anpassen.',
     },
@@ -1311,7 +1311,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'F: Wie groß ist 4x6 in Pixeln?', a: 'A: Bei 300 DPI sind es 1200 × 1800 px. Mit 0,125″ Beschnitt für randlosen Druck sind es 1275 × 1875 px.' },
           { q: 'F: Wie groß ist 4x6 in cm?', a: 'A: Exakt 10,16 × 15,24 cm bzw. 101,6 × 152,4 mm.' },
-          { q: 'F: Gibt es einen kostenlosen Online-Konverter?', a: 'A: Ja, PräzisionPrint arbeitet 100 % lokal im Browser ohne Server-Upload.' },
+          { q: 'F: Gibt es einen kostenlosen Online-Konverter?', a: 'A: Ja, 4x6photosize arbeitet 100 % lokal im Browser ohne Server-Upload.' },
           { q: 'F: Welches Seitenverhältnis hat 4x6?', a: 'A: 2:3 (1 : 1,50), während Handyfotos meist 4:3 haben.' },
           { q: 'F: Welche DPI-Zahl für 4x6-Drucke?', a: 'A: 300 DPI (1200 × 1800 px) für Standardlabore, 600 DPI (2400 × 3600 px) für Fine-Art.' },
         ],
@@ -1363,13 +1363,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   pt: {
     meta: {
-      title: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm em pixels) | PrecisãoPrint',
+      title: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm em pixels) | 4x6photosize',
       description:
         'Conversor e redimensionador gratuito de tamanho foto 4x6. Obtenha medidas exatas de foto 4x6 polegadas em cm (10,16 × 15,24 cm), mm (101,6 × 152,4 mm) e pixels (1200 × 1800 px @ 300 DPI). 100% privado no navegador.',
-      ogTitle: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisãoPrint',
+      ogTitle: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamanho foto 4x6 (10x15 cm). Redimensione para 1200 × 1800 px @ 300 DPI no navegador sem enviar arquivos.',
-      twitterTitle: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisãoPrint',
+      twitterTitle: 'Conversor de Tamanho Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Tamanho foto 4x6 em cm, mm e pixels. Redimensione suas imagens para 1200 × 1800 px @ 300 DPI com privacidade total.',
     },
@@ -1502,7 +1502,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'P: Qual é o tamanho foto 4x6 em pixels?', a: 'R: A 300 DPI é 1200 × 1800 px. Com sangria de 0,125″ para impressão sem bordas, é 1275 × 1875 px.' },
           { q: 'P: Qual é o tamanho foto 4x6 em cm?', a: 'R: 10,16 × 15,24 cm (ou 101,6 × 152,4 mm).' },
-          { q: 'P: Existe um conversor 4x6 online gratuito?', a: 'R: Sim. O PrecisãoPrint roda 100% no navegador sem enviar fotos ao servidor.' },
+          { q: 'P: Existe um conversor 4x6 online gratuito?', a: 'R: Sim. O 4x6photosize roda 100% no navegador sem enviar fotos ao servidor.' },
           { q: 'P: Qual a proporção de uma foto 4x6?', a: 'R: 2:3 (1 : 1,50). Fotos de celular costumam ser 4:3.' },
           { q: 'P: Qual DPI usar para cópias 4x6?', a: 'R: 300 DPI (1200 × 1800 px) para quiosques e 600 DPI (2400 × 3600 px) para fine-art.' },
         ],
@@ -1554,13 +1554,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   ko: {
     meta: {
-      title: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI (4x6 인치 픽셀·cm 환산) | 정밀프린트',
+      title: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI (4x6 인치 픽셀·cm 환산) | 4x6photosize',
       description:
         '무료 4x6 사진 크기 변환 및 리사이즈 도구. 정확한 4x6 인치 사진의 cm(10.16 × 15.24 cm), mm(101.6 × 152.4 mm), 픽셀(1200 × 1800 px @ 300 DPI) 규격을 지원합니다. 서버 업로드 없이 100% 브라우저에서 안전하게 처리.',
-      ogTitle: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI | 정밀프린트',
+      ogTitle: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '무료 온라인 4x6 사진 크기 변환기. 1200 × 1800 px @ 300 DPI 규격으로 브라우저에서 즉시 변환하세요.',
-      twitterTitle: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI | 정밀프린트',
+      twitterTitle: '4x6 사진 크기 변환기 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '4x6 사진 크기(cm, mm, 픽셀) 안내 및 1200 × 1800 px @ 300 DPI 무료 변환 도구.',
     },
@@ -1693,7 +1693,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'Q: 4x6 사진 크기는 몇 픽셀인가요?', a: 'A: 표준 300 DPI 기준 1200 × 1800 px입니다. 여백 없는 인쇄용 0.125″ 도련 포함 시 1275 × 1875 px입니다.' },
           { q: 'Q: 4x6 사진 크기는 몇 cm인가요?', a: 'A: 10.16 × 15.24 cm(101.6 × 152.4 mm)입니다.' },
-          { q: 'Q: 무료 온라인 4x6 변환기가 있나요?', a: 'A: 네, 정밀프린트는 서버 업로드 없이 브라우저에서 100% 무료로 작동합니다.' },
+          { q: 'Q: 무료 온라인 4x6 변환기가 있나요?', a: 'A: 네, 4x6photosize는 서버 업로드 없이 브라우저에서 100% 무료로 작동합니다.' },
           { q: 'Q: 4x6 사진의 비율은?', a: 'A: 2:3(1 : 1.50)입니다. 스마트폰 사진은 주로 4:3이므로 사전 변환이 필요합니다.' },
           { q: 'Q: 4x6 인화에 적합한 DPI는?', a: 'A: 일반 인화소는 300 DPI(1200 × 1800 px), 고급 아트 출력은 600 DPI(2400 × 3600 px)가 좋습니다.' },
         ],
@@ -1745,13 +1745,13 @@ export const dict: Record<Lang, HomePageCopy> = {
 
   it: {
     meta: {
-      title: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm in pixel) | PrecisionPrint',
+      title: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI (10x15 cm in pixel) | 4x6photosize',
       description:
         'Convertitore e ridimensionatore gratuito per formato foto 4x6. Ottieni le misure esatte in cm (10,16 × 15,24 cm), mm (101,6 × 152,4 mm) e pixel (1200 × 1800 px @ 300 DPI). 100% privato nel browser, senza caricamenti sul server.',
-      ogTitle: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisionPrint',
+      ogTitle: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertitore online gratuito formato foto 4x6 (10x15 cm). Ridimensiona a 1200 × 1800 px @ 300 DPI localmente nel browser.',
-      twitterTitle: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: 'Convertitore Formato Foto 4x6 — 1200x1800 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Formato foto 4x6 in cm, mm e pixel. Prepara le tue foto a 1200 × 1800 px @ 300 DPI in totale privacy.',
     },
@@ -1884,7 +1884,7 @@ export const dict: Record<Lang, HomePageCopy> = {
         items: [
           { q: 'D: Qual è il formato foto 4x6 in pixel?', a: 'R: A 300 DPI standard è 1200 × 1800 px. Con abbondanza di 0,125″ per stampa senza bordi è 1275 × 1875 px.' },
           { q: 'D: Qual è il formato foto 4x6 in cm?', a: 'R: 10,16 × 15,24 cm (ovvero 101,6 × 152,4 mm).' },
-          { q: 'D: Esiste un convertitore 4x6 online gratuito?', a: 'R: Sì. PrecisionPrint funziona al 100% nel browser senza caricare immagini su alcun server.' },
+          { q: 'D: Esiste un convertitore 4x6 online gratuito?', a: 'R: Sì. 4x6photosize funziona al 100% nel browser senza caricare immagini su alcun server.' },
           { q: 'D: Qual è il rapporto d’aspetto di una foto 4x6?', a: 'R: 2:3 (1 : 1,50). Le foto da smartphone sono di solito 4:3.' },
           { q: 'D: Quale DPI usare per stampe 4x6?', a: 'R: 300 DPI (1200 × 1800 px) per chioschi e laboratori, 600 DPI (2400 × 3600 px) per fine-art.' },
         ],

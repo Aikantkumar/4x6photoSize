@@ -42,11 +42,11 @@ export interface PaperSizesCopy {
 export const dict: Record<Lang, PaperSizesCopy> = {
   en: {
     meta: {
-      title: 'Paper Sizes Reference — ISO 216, ANSI, ARCH & Envelopes — PrecisionPrint',
+      title: 'Paper Sizes Reference — ISO 216, ANSI, ARCH & Envelopes — 4x6photosize',
       description: 'Complete paper size reference guide: ISO 216 A-series (A0-A10), B-series, ANSI/ASME, ARCH, and envelope sizes. Includes dimensions in mm, cm, inches, pixels at 300 DPI, area, and weight facts.',
-      ogTitle: 'Paper Sizes Reference — PrecisionPrint',
+      ogTitle: 'Paper Sizes Reference — 4x6photosize',
       ogDescription: 'ISO 216, ANSI, ARCH paper sizes and envelope standards with mm, cm, inches, pixels, area and weight information.',
-      twitterTitle: 'Paper Sizes Reference — PrecisionPrint',
+      twitterTitle: 'Paper Sizes Reference — 4x6photosize',
       twitterDescription: 'Paper size reference: ISO A-series, B-series, ANSI, ARCH and envelopes with dimensions in mm, cm, inches and pixels.',
     },
     eyebrow: 'PAPER SIZES',
@@ -81,11 +81,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   es: {
     meta: {
-      title: 'Referencia de Tamaños de Papel — ISO 216, ANSI, ARCH y Sobres — PrecisiónPrint',
+      title: 'Referencia de Tamaños de Papel — ISO 216, ANSI, ARCH y Sobres — 4x6photosize',
       description: 'Guía de referencia completa de tamaños de papel: ISO 216 serie A (A0-A10), serie B, ANSI/ASME, ARCH y tamaños de sobre.',
-      ogTitle: 'Referencia de Tamaños de Papel — PrecisiónPrint',
+      ogTitle: 'Referencia de Tamaños de Papel — 4x6photosize',
       ogDescription: 'Estándares de papel ISO 216, ANSI, ARCH y sobres con dimensiones en mm, cm, pulgadas, píxeles, área y peso.',
-      twitterTitle: 'Referencia de Tamaños de Papel — PrecisiónPrint',
+      twitterTitle: 'Referencia de Tamaños de Papel — 4x6photosize',
       twitterDescription: 'Referencia de tamaños de papel: serie A ISO, serie B, ANSI, ARCH y sobres.',
     },
     eyebrow: 'TAMAÑOS DE PAPEL',
@@ -120,11 +120,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   ja: {
     meta: {
-      title: '用紙サイズリファレンス — ISO 216, ANSI, ARCH, 封筒 — 精密プリント',
+      title: '用紙サイズリファレンス — ISO 216, ANSI, ARCH, 封筒 — 4x6photosize',
       description: '用紙サイズの完全リファレンスガイド: ISO 216 Aシリーズ (A0-A10), Bシリーズ, ANSI/ASME, ARCH, 封筒サイズ.',
-      ogTitle: '用紙サイズリファレンス — 精密プリント',
+      ogTitle: '用紙サイズリファレンス — 4x6photosize',
       ogDescription: 'ISO 216, ANSI, ARCH 用紙サイズと封筒規格. ミリメートル, センチメートル, インチ, ピクセル, 面積, 重量.',
-      twitterTitle: '用紙サイズリファレンス — 精密プリント',
+      twitterTitle: '用紙サイズリファレンス — 4x6photosize',
       twitterDescription: '用紙サイズリファレンス: ISO Aシリーズ, Bシリーズ, ANSI, ARCH 封筒.',
     },
     eyebrow: '用紙サイズ',
@@ -159,11 +159,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   zh: {
     meta: {
-      title: '纸张尺寸参考 — ISO 216, ANSI, ARCH & 信封 — 精准印艺',
+      title: '纸张尺寸参考 — ISO 216, ANSI, ARCH & 信封 — 4x6photosize',
       description: '纸张尺寸完整参考指南：ISO 216 A系列 (A0-A10), B系列, ANSI/ASME, ARCH 和信封尺寸。',
-      ogTitle: '纸张尺寸参考 — 精准印艺',
+      ogTitle: '纸张尺寸参考 — 4x6photosize',
       ogDescription: 'ISO 216, ANSI, ARCH 纸张尺寸和信封标准，mm, cm, 英寸, 像素, 面积, 重量.',
-      twitterTitle: '纸张尺寸参考 — 精准印艺',
+      twitterTitle: '纸张尺寸参考 — 4x6photosize',
       twitterDescription: '纸张尺寸参考: ISO A系列, B系列, ANSI, ARCH 信封.',
     },
     eyebrow: '纸张尺寸',
@@ -198,11 +198,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   fr: {
     meta: {
-      title: 'Référence des Formats Papier — ISO 216, ANSI, ARCH & Enveloppes — PrécisionPrint',
+      title: 'Référence des Formats Papier — ISO 216, ANSI, ARCH & Enveloppes — 4x6photosize',
       description: 'Guide de référence complet des formats papier : ISO 216 série A (A0-A10), série B, ANSI/ASME, ARCH et formats d’enveloppes.',
-      ogTitle: 'Référence des Formats Papier — PrécisionPrint',
+      ogTitle: 'Référence des Formats Papier — 4x6photosize',
       ogDescription: 'Standards de papier ISO 216, ANSI, ARCH et enveloppes avec dimensions en mm, cm, pouces, pixels, surface et poids.',
-      twitterTitle: 'Référence des Formats Papier — PrécisionPrint',
+      twitterTitle: 'Référence des Formats Papier — 4x6photosize',
       twitterDescription: 'Référence des formats papier : série A ISO, série B, ANSI, ARCH et enveloppes.',
     },
     eyebrow: 'FORMATS PAPIER',
@@ -237,11 +237,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   de: {
     meta: {
-      title: 'Papierformate Referenz — ISO 216, ANSI, ARCH & Umschläge — PräzisionPrint',
+      title: 'Papierformate Referenz — ISO 216, ANSI, ARCH & Umschläge — 4x6photosize',
       description: 'Vollständiges Referenzhandbuch für Papierformate: ISO 216 A-Reihe (A0-A10), B-Reihe, ANSI/ASME, ARCH und Umschlagformate.',
-      ogTitle: 'Papierformate Referenz — PräzisionPrint',
+      ogTitle: 'Papierformate Referenz — 4x6photosize',
       ogDescription: 'Papierstandards ISO 216, ANSI, ARCH und Umschläge mit Maßen in mm, cm, Zoll, Pixeln, Fläche und Gewicht.',
-      twitterTitle: 'Papierformate Referenz — PräzisionPrint',
+      twitterTitle: 'Papierformate Referenz — 4x6photosize',
       twitterDescription: 'Papierformate Referenz: ISO A-Reihe, B-Reihe, ANSI, ARCH und Umschläge.',
     },
     eyebrow: 'PAPIERFORMATE',
@@ -276,11 +276,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   pt: {
     meta: {
-      title: 'Referência de Tamanhos de Papel — ISO 216, ANSI, ARCH & Envelopes — PrecisãoPrint',
+      title: 'Referência de Tamanhos de Papel — ISO 216, ANSI, ARCH & Envelopes — 4x6photosize',
       description: 'Guia de referência completo de tamanhos de papel: ISO 216 série A (A0-A10), série B, ANSI/ASME, ARCH e tamanhos de envelopes.',
-      ogTitle: 'Referência de Tamanhos de Papel — PrecisãoPrint',
+      ogTitle: 'Referência de Tamanhos de Papel — 4x6photosize',
       ogDescription: 'Padrões de papel ISO 216, ANSI, ARCH e envelopes com dimensões em mm, cm, polegadas, pixels, área e peso.',
-      twitterTitle: 'Referência de Tamanhos de Papel — PrecisãoPrint',
+      twitterTitle: 'Referência de Tamanhos de Papel — 4x6photosize',
       twitterDescription: 'Referência de tamanhos de papel: série A ISO, série B, ANSI, ARCH e envelopes.',
     },
     eyebrow: 'TAMANHOS DE PAPEL',
@@ -315,11 +315,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   ko: {
     meta: {
-      title: '용지 규격 참조 — ISO 216, ANSI, ARCH & 봉투 — 정밀프린트',
+      title: '용지 규격 참조 — ISO 216, ANSI, ARCH & 봉투 — 4x6photosize',
       description: '용지 규격 전체 참조 가이드: ISO 216 A시리즈 (A0-A10), B시리즈, ANSI/ASME, ARCH 및 봉투 크기.',
-      ogTitle: '용지 규격 참조 — 정밀프린트',
+      ogTitle: '용지 규격 참조 — 4x6photosize',
       ogDescription: 'ISO 216, ANSI, ARCH 용지 규격과 봉투 표준, mm, cm, 인치, 픽셀, 면적, 무게.',
-      twitterTitle: '용지 규격 참조 — 정밀프린트',
+      twitterTitle: '용지 규격 참조 — 4x6photosize',
       twitterDescription: '용지 규격 참조: ISO A시리즈, B시리즈, ANSI, ARCH 봉투.',
     },
     eyebrow: '용지 규격',
@@ -354,11 +354,11 @@ export const dict: Record<Lang, PaperSizesCopy> = {
   },
   it: {
     meta: {
-      title: 'Referenza Formati Carta — ISO 216, ANSI, ARCH & Buste — PrecisionePrint',
+      title: 'Referenza Formati Carta — ISO 216, ANSI, ARCH & Buste — 4x6photosize',
       description: 'Guida di riferimento completa per i formati carta: ISO 216 serie A (A0-A10), serie B, ANSI/ASME, ARCH e formati busta.',
-      ogTitle: 'Referenza Formati Carta — PrecisionePrint',
+      ogTitle: 'Referenza Formati Carta — 4x6photosize',
       ogDescription: 'Standard carta ISO 216, ANSI, ARCH e buste con dimensioni in mm, cm, pollici, pixel, area e peso.',
-      twitterTitle: 'Referenza Formati Carta — PrecisionePrint',
+      twitterTitle: 'Referenza Formati Carta — 4x6photosize',
       twitterDescription: 'Referenza formati carta: serie A ISO, serie B, ANSI, ARCH e buste.',
     },
     eyebrow: 'FORMATI CARTA',

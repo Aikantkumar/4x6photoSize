@@ -58,11 +58,11 @@ export interface ToolCopy {
 export const dict: Record<Lang, ToolCopy> = {
   en: {
     meta: {
-      title: 'Compare Sizes — Side-by-Side Visual Scale Comparator | PrecisionPrint',
+      title: 'Compare Sizes — Side-by-Side Visual Scale Comparator | 4x6photosize',
       description: 'Free online size comparison tool. Compare paper, screen, print, and photo formats side by side with proportional visual scale. 100% private in-browser.',
-      ogTitle: 'Compare Sizes — Side-by-Side Visual Scale Comparator | PrecisionPrint',
+      ogTitle: 'Compare Sizes — Side-by-Side Visual Scale Comparator | 4x6photosize',
       ogDescription: 'Compare sizes side by side with proportional visual scale. Paper, screen, print, and photo formats.',
-      twitterTitle: 'Compare Sizes — Side-by-Side Visual Scale Comparator | PrecisionPrint',
+      twitterTitle: 'Compare Sizes — Side-by-Side Visual Scale Comparator | 4x6photosize',
       twitterDescription: 'Free online size comparator. Compare paper, screen, print and photo formats side by side.',
     },
     eyebrow: 'COMPARE SIZES',
@@ -112,11 +112,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   es: {
     meta: {
-      title: 'Comparar Tamaños — Comparador Visual de Escala Lado a Lado | PrecisiónPrint',
+      title: 'Comparar Tamaños — Comparador Visual de Escala Lado a Lado | 4x6photosize',
       description: 'Herramienta gratuita de comparación de tamaños online. Compara formatos de papel, pantalla, impresión y foto lado a lado con escala visual proporcional.',
-      ogTitle: 'Comparar Tamaños — Comparador Visual de Escala | PrecisiónPrint',
+      ogTitle: 'Comparar Tamaños — Comparador Visual de Escala | 4x6photosize',
       ogDescription: 'Compara tamaños lado a lado con escala visual proporcional.',
-      twitterTitle: 'Comparar Tamaños — Comparador Visual de Escala | PrecisiónPrint',
+      twitterTitle: 'Comparar Tamaños — Comparador Visual de Escala | 4x6photosize',
       twitterDescription: 'Comparador de tamaños online gratuito. Compara formatos lado a lado.',
     },
     eyebrow: 'COMPARAR TAMAÑOS',
@@ -166,11 +166,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ja: {
     meta: {
-      title: 'サイズ比較 — サイドバイサイド視覚スケール比較ツール | 精密プリント',
+      title: 'サイズ比較 — サイドバイサイド視覚スケール比較ツール | 4x6photosize',
       description: '用紙、画面、印刷、写真フォーマットを並べて比較する無料オンラインサイズ比較ツール。',
-      ogTitle: 'サイズ比較 — 視覚スケール比較ツール | 精密プリント',
+      ogTitle: 'サイズ比較 — 視覚スケール比較ツール | 4x6photosize',
       ogDescription: 'サイズを並べて比例スケールで比較。用紙、画面、印刷、写真フォーマット。',
-      twitterTitle: 'サイズ比較 — 視覚スケール比較ツール | 精密プリント',
+      twitterTitle: 'サイズ比較 — 視覚スケール比較ツール | 4x6photosize',
       twitterDescription: '無料オンラインサイズ比較ツール。フォーマットを並べて比較。',
     },
     eyebrow: 'サイズ比較',
@@ -220,11 +220,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   zh: {
     meta: {
-      title: '尺寸对比 — 并排视觉比例对比工具 | 精准印艺',
+      title: '尺寸对比 — 并排视觉比例对比工具 | 4x6photosize',
       description: '免费在线尺寸对比工具。并排比较纸张、屏幕、印刷和照片格式，带有比例视觉对比。',
-      ogTitle: '尺寸对比 — 并排视觉比例对比 | 精准印艺',
+      ogTitle: '尺寸对比 — 并排视觉比例对比 | 4x6photosize',
       ogDescription: '并排比较尺寸，带比例视觉对比。纸张、屏幕、印刷、照片格式。',
-      twitterTitle: '尺寸对比 — 并排视觉比例对比 | 精准印艺',
+      twitterTitle: '尺寸对比 — 并排视觉比例对比 | 4x6photosize',
       twitterDescription: '免费在线尺寸对比工具。并排比较各种格式。',
     },
     eyebrow: '尺寸对比',
@@ -274,11 +274,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   fr: {
     meta: {
-      title: 'Comparer les Tailles — Comparateur d’Échelle Visuel Côté à Côté | PrécisionPrint',
+      title: 'Comparer les Tailles — Comparateur d’Échelle Visuel Côté à Côté | 4x6photosize',
       description: 'Outil gratuit de comparaison de tailles en ligne. Comparez les formats papier, écran, impression et photo côte à côte avec une échelle visuelle proportionnelle.',
-      ogTitle: 'Comparer les Tailles — Comparateur d’Échelle Visuel | PrécisionPrint',
+      ogTitle: 'Comparer les Tailles — Comparateur d’Échelle Visuel | 4x6photosize',
       ogDescription: 'Comparez les tailles côte à côte avec une échelle visuelle proportionnelle.',
-      twitterTitle: 'Comparer les Tailles — Comparateur d’Échelle Visuel | PrécisionPrint',
+      twitterTitle: 'Comparer les Tailles — Comparateur d’Échelle Visuel | 4x6photosize',
       twitterDescription: 'Comparateur de tailles en ligne gratuit. Comparez les formats côte à côte.',
     },
     eyebrow: 'COMPARER LES TAILLES',
@@ -328,11 +328,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   de: {
     meta: {
-      title: 'Formate Vergleichen — Seiten-by-Seiten-Visueller Skalenvergleich | PräzisionPrint',
+      title: 'Formate Vergleichen — Seiten-by-Seiten-Visueller Skalenvergleich | 4x6photosize',
       description: 'Kostenloses Online-Größevergleich-Tool. Vergleichen Sie Papier-, Bildschirm-, Druck- und Fotoformate nebeneinander mit proportionaler visueller Skala.',
-      ogTitle: 'Formate Vergleichen — Visueller Skalenvergleich | PräzisionPrint',
+      ogTitle: 'Formate Vergleichen — Visueller Skalenvergleich | 4x6photosize',
       ogDescription: 'Vergleichen Sie Formate nebeneinander mit proportionaler visueller Skala.',
-      twitterTitle: 'Formate Vergleichen — Visueller Skalenvergleich | PräzisionPrint',
+      twitterTitle: 'Formate Vergleichen — Visueller Skalenvergleich | 4x6photosize',
       twitterDescription: 'Kostenloses Online-Größevergleich-Tool.',
     },
     eyebrow: 'FORMATE VERGLEICHEN',
@@ -382,11 +382,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   pt: {
     meta: {
-      title: 'Comparar Tamanhos — Comparador Visual de Escala Lado a Lado | PrecisãoPrint',
+      title: 'Comparar Tamanhos — Comparador Visual de Escala Lado a Lado | 4x6photosize',
       description: 'Ferramenta gratuita de comparação de tamanhos online. Compare formatos de papel, tela, impressão e foto lado a lado com escala visual proporcional.',
-      ogTitle: 'Comparar Tamanhos — Comparador Visual de Escala | PrecisãoPrint',
+      ogTitle: 'Comparar Tamanhos — Comparador Visual de Escala | 4x6photosize',
       ogDescription: 'Compare tamanhos lado a lado com escala visual proporcional.',
-      twitterTitle: 'Comparar Tamanhos — Comparador Visual de Escala | PrecisãoPrint',
+      twitterTitle: 'Comparar Tamanhos — Comparador Visual de Escala | 4x6photosize',
       twitterDescription: 'Comparador de tamanhos online gratuito.',
     },
     eyebrow: 'COMPARAR TAMANHOS',
@@ -436,11 +436,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ko: {
     meta: {
-      title: '크기 비교 — 나란히 시각 스케일 비교기 | 정밀프린트',
+      title: '크기 비교 — 나란히 시각 스케일 비교기 | 4x6photosize',
       description: '종이, 화면, 인쇄, 사진 규격을 비례 시각 스케일로 나란히 비교하는 무료 온라인 크기 비교 도구입니다.',
-      ogTitle: '크기 비교 — 시각 스케일 비교기 | 정밀프린트',
+      ogTitle: '크기 비교 — 시각 스케일 비교기 | 4x6photosize',
       ogDescription: '크기를 비례 시각 스케일로 나란히 비교하세요.',
-      twitterTitle: '크기 비교 — 시각 스케일 비교기 | 정밀프린트',
+      twitterTitle: '크기 비교 — 시각 스케일 비교기 | 4x6photosize',
       twitterDescription: '무료 온라인 크기 비교 도구.',
     },
     eyebrow: '크기 비교',
@@ -490,11 +490,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   it: {
     meta: {
-      title: 'Confronta Formati — Comparatore Visivo di Scala Affiancato | PrecisionePrint',
+      title: 'Confronta Formati — Comparatore Visivo di Scala Affiancato | 4x6photosize',
       description: 'Strumento gratuito per confrontare formati di carta, schermo, stampa e foto affiancati con scala visiva proporzionale.',
-      ogTitle: 'Confronta Formati — Comparatore Visivo di Scala | PrecisionePrint',
+      ogTitle: 'Confronta Formati — Comparatore Visivo di Scala | 4x6photosize',
       ogDescription: 'Confronta formati affiancati con scala visiva proporzionale.',
-      twitterTitle: 'Confronta Formati — Comparatore Visivo di Scala | PrecisionePrint',
+      twitterTitle: 'Confronta Formati — Comparatore Visivo di Scala | 4x6photosize',
       twitterDescription: 'Comparatore di formati online gratuito.',
     },
     eyebrow: 'CONFRONTA FORMATI',

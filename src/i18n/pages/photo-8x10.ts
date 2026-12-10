@@ -82,13 +82,13 @@ export interface Photo8x10Copy {
 export const dict: Record<Lang, Photo8x10Copy> = {
   en: {
     seo: {
-      title: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI (8x10 inch photo size in pixels) | PrecisionPrint',
+      title: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI (8x10 inch photo size in pixels) | 4x6photosize',
       description:
         'Free 8x10 photo size converter and resizer. Get exact 8x10 inch photo size in cm (20.32 × 25.40 cm), mm (203.2 × 254.0 mm), and pixels (2400 × 3000 px @ 300 DPI). Online 8x10 photo size converter — private, in-browser, no server upload. Formatted for frames, wall art, diplomas, portraits.',
-      ogTitle: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI | PrecisionPrint',
+      ogTitle: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Free online 8x10 photo size converter. 8x10 inch photo size in cm, mm, and pixels. Resize to exact 8x10 print dimensions (2400 × 3000 px @ 300 DPI). 100% private in-browser — no server upload.',
-      twitterTitle: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: '8x10 Photo Size Converter — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Free online 8x10 photo size converter. 8x10 inch photo size in cm, mm, and pixels. Resize to exact 8x10 print dimensions (2400 × 3000 px @ 300 DPI). 100% private in-browser.',
     },
@@ -203,7 +203,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'Q: Is there a free 8x10 photo size converter online?',
-        a: 'A: Yes. PrecisionPrint offers a free 8x10 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
+        a: 'A: Yes. 4x6photosize offers a free 8x10 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
       },
       {
         q: 'Q: What is the aspect ratio of an 8x10 photo?',
@@ -253,13 +253,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   es: {
     seo: {
-      title: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm en píxeles) | PrecisiónPrint',
+      title: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm en píxeles) | 4x6photosize',
       description:
         'Conversor gratuito de tamaño foto 8x10 (20x25 cm). Obtén las dimensiones exactas de 8x10 pulgadas en cm (20,32 × 25,40 cm), mm (203,2 × 254,0 mm) y píxeles (2400 × 3000 px a 300 DPI). 100% privado en tu navegador, sin subidas al servidor. Ideal para cuadros, diplomas y retratos.',
-      ogTitle: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisiónPrint',
+      ogTitle: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamaño foto 8x10. Medidas en cm, mm y píxeles (2400 × 3000 px a 300 DPI). 100% privado en tu navegador.',
-      twitterTitle: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisiónPrint',
+      twitterTitle: 'Conversor de Tamaño Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Conversor online gratuito de tamaño foto 8x10. Medidas en cm, mm y píxeles (2400 × 3000 px a 300 DPI). 100% privado en tu navegador.',
     },
@@ -374,7 +374,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'P: ¿Hay algún conversor gratuito de tamaño foto 8x10 online?',
-        a: 'R: Sí. PrecisiónPrint ofrece un conversor 8x10 gratuito que funciona 100 % en el navegador. No se sube ninguna imagen a servidores externos.',
+        a: 'R: Sí. 4x6photosize ofrece un conversor 8x10 gratuito que funciona 100 % en el navegador. No se sube ninguna imagen a servidores externos.',
       },
       {
         q: 'P: ¿Cuál es la relación de aspecto de una foto 8x10?',
@@ -424,13 +424,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   ja: {
     seo: {
-      title: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI (六切サイズ・ピクセル換算) | 精密プリント',
+      title: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI (六切サイズ・ピクセル換算) | 4x6photosize',
       description:
         '無料の8x10（六切）写真サイズ変換・リサイズツール。8x10インチの正確なcm（20.32 × 25.40 cm）、mm（203.2 × 254.0 mm）、ピクセル数（2400 × 3000 px @ 300 DPI）に対応。ブラウザ完結・サーバー送信なしで安全。額縁、壁掛け、賞状、ポートレートに最適。',
-      ogTitle: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI | 精密プリント',
+      ogTitle: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '無料のオンライン8x10写真サイズ変換。cm・mm・ピクセル（2400 × 3000 px @ 300 DPI）に即座にリサイズ。100%ブラウザ内処理でプライバシー保護。',
-      twitterTitle: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI | 精密プリント',
+      twitterTitle: '8x10 写真サイズ変換ツール — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '無料のオンライン8x10写真サイズ変換。cm・mm・ピクセル（2400 × 3000 px @ 300 DPI）に即座にリサイズ。100%ブラウザ内処理。',
     },
@@ -545,7 +545,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'Q: 無料でオンライン変換できる 8x10 ツールはありますか？',
-        a: 'A: はい。精密プリントの8x10変換ツールは完全無料・ブラウザ完結で、画像をサーバーにアップロードしないため安全です。',
+        a: 'A: はい。4x6photosizeの8x10変換ツールは完全無料・ブラウザ完結で、画像をサーバーにアップロードしないため安全です。',
       },
       {
         q: 'Q: 8x10 写真のアスペクト比は？',
@@ -595,13 +595,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   zh: {
     seo: {
-      title: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI (8x10英寸照片像素与厘米换算) | 精准印艺',
+      title: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI (8x10英寸照片像素与厘米换算) | 4x6photosize',
       description:
         '免费在线 8x10 照片尺寸（10寸）转换与裁剪工具。获取精确的 8x10 英寸厘米尺寸（20.32 × 25.40 cm）、毫米（203.2 × 254.0 mm）及像素尺寸（2400 × 3000 px @ 300 DPI）。100% 浏览器本地处理，无需上传服务器，适合相框、墙面挂画、证书与正式人像。',
-      ogTitle: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI | 精准印艺',
+      ogTitle: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '免费在线 8x10 照片尺寸转换器。支持厘米、毫米与像素换算，一键调整为 2400 × 3000 px @ 300 DPI。100% 本地处理，保护隐私。',
-      twitterTitle: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI | 精准印艺',
+      twitterTitle: '8x10 照片尺寸转换器 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '免费在线 8x10 照片尺寸转换器。支持厘米、毫米与像素换算，一键调整为 2400 × 3000 px @ 300 DPI。100% 本地处理。',
     },
@@ -716,7 +716,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: '问：有免费在线的 8x10 照片尺寸转换器吗？',
-        a: '答：有的。精准印艺提供完全免费的在线 8x10 转换器，100% 在浏览器本地运行，不上传服务器。',
+        a: '答：有的。4x6photosize提供完全免费的在线 8x10 转换器，100% 在浏览器本地运行，不上传服务器。',
       },
       {
         q: '问：8x10 照片的宽高比是多少？',
@@ -766,13 +766,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   fr: {
     seo: {
-      title: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI (20x25 cm en pixels) | PrécisionPrint',
+      title: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI (20x25 cm en pixels) | 4x6photosize',
       description:
         'Convertisseur et outil de recadrage gratuit au format photo 8x10 (20x25 cm). Obtenez les dimensions exactes en cm (20,32 × 25,40 cm), mm (203,2 × 254,0 mm) et pixels (2400 × 3000 px à 300 DPI). 100% privé dans votre navigateur, sans envoi serveur. Idéal pour cadres, diplômes et portraits.',
-      ogTitle: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI | PrécisionPrint',
+      ogTitle: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertisseur en ligne gratuit pour format photo 8x10. Dimensions exactes en cm, mm et pixels (2400 × 3000 px @ 300 DPI). 100% local dans votre navigateur.',
-      twitterTitle: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI | PrécisionPrint',
+      twitterTitle: 'Convertisseur Format Photo 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Convertisseur en ligne gratuit pour format photo 8x10. Dimensions exactes en cm, mm et pixels (2400 × 3000 px @ 300 DPI). 100% local.',
     },
@@ -887,7 +887,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'Q : Existe-t-il un convertisseur photo 8x10 gratuit en ligne ?',
-        a: 'R : Oui. PrécisionPrint propose un convertisseur 8x10 gratuit 100 % dans le navigateur, sans aucun envoi vers un serveur.',
+        a: 'R : Oui. 4x6photosize propose un convertisseur 8x10 gratuit 100 % dans le navigateur, sans aucun envoi vers un serveur.',
       },
       {
         q: 'Q : Quel est le ratio d’aspect d’une photo 8x10 ?',
@@ -937,13 +937,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   de: {
     seo: {
-      title: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI (20x25 cm in Pixeln) | PräzisionPrint',
+      title: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI (20x25 cm in Pixeln) | 4x6photosize',
       description:
         'Kostenloser 8x10 Fotoformat Konverter (20x25 cm). Exakte Maße in cm (20,32 × 25,40 cm), mm (203,2 × 254,0 mm) und Pixeln (2400 × 3000 px @ 300 DPI). 100% privat im Browser ohne Server-Upload. Ideal für Bilderrahmen, Wandkunst, Urkunden und Porträts.',
-      ogTitle: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI | PräzisionPrint',
+      ogTitle: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Kostenloser Online-Konverter für 8x10 Fotoformate. Maße in cm, mm und Pixeln (2400 × 3000 px @ 300 DPI). 100% lokal im Browser.',
-      twitterTitle: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI | PräzisionPrint',
+      twitterTitle: '8x10 Fotoformat Konverter — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Kostenloser Online-Konverter für 8x10 Fotoformate. Maße in cm, mm und Pixeln (2400 × 3000 px @ 300 DPI). 100% lokal.',
     },
@@ -1058,7 +1058,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'F: Gibt es einen kostenlosen Online-Konverter für 8x10?',
-        a: 'A: Ja. PräzisionPrint bietet einen kostenlosen 8x10-Konverter, der 100 % lokal im Browser ohne Server-Upload arbeitet.',
+        a: 'A: Ja. 4x6photosize bietet einen kostenlosen 8x10-Konverter, der 100 % lokal im Browser ohne Server-Upload arbeitet.',
       },
       {
         q: 'F: Welches Seitenverhältnis hat ein 8x10-Foto?',
@@ -1108,13 +1108,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   pt: {
     seo: {
-      title: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm em pixels) | PrecisãoPrint',
+      title: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm em pixels) | 4x6photosize',
       description:
         'Conversor gratuito de tamanho de foto 8x10 (20x25 cm). Obtenha medidas exatas de 8x10 polegadas em cm (20,32 × 25,40 cm), mm (203,2 × 254,0 mm) e pixels (2400 × 3000 px @ 300 DPI). 100% privado no navegador, sem envio ao servidor. Ideal para quadros, diplomas e retratos.',
-      ogTitle: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisãoPrint',
+      ogTitle: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamanho de foto 8x10. Medidas em cm, mm e pixels (2400 × 3000 px @ 300 DPI). 100% privado no navegador.',
-      twitterTitle: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisãoPrint',
+      twitterTitle: 'Conversor de Tamanho Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Conversor online gratuito de tamanho de foto 8x10. Medidas em cm, mm e pixels (2400 × 3000 px @ 300 DPI). 100% privado no navegador.',
     },
@@ -1229,7 +1229,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'P: Existe um conversor de foto 8x10 online gratuito?',
-        a: 'R: Sim. A PrecisãoPrint oferece um conversor 8x10 gratuito que roda 100% no navegador, sem envio ao servidor.',
+        a: 'R: Sim. A 4x6photosize oferece um conversor 8x10 gratuito que roda 100% no navegador, sem envio ao servidor.',
       },
       {
         q: 'P: Qual é a proporção de uma foto 8x10?',
@@ -1279,13 +1279,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   ko: {
     seo: {
-      title: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI (8x10 인치 픽셀·cm 변환) | 정밀프린트',
+      title: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI (8x10 인치 픽셀·cm 변환) | 4x6photosize',
       description:
         '무료 온라인 8x10 사진 크기 변환 및 자르기 도구. 정확한 8x10인치 cm(20.32 × 25.40 cm), mm(203.2 × 254.0 mm), 픽셀(2400 × 3000 px @ 300 DPI) 지원. 서버 업로드 없이 브라우저에서 100% 안전하게 처리됩니다. 액자, 벽걸이, 상장, 인물 사진에 최적화.',
-      ogTitle: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI | 정밀프린트',
+      ogTitle: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '무료 온라인 8x10 사진 크기 변환기. cm, mm, 픽셀(2400 × 3000 px @ 300 DPI)로 즉시 변환. 100% 브라우저 로컬 처리.',
-      twitterTitle: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI | 정밀프린트',
+      twitterTitle: '8x10 사진 크기 변환기 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '무료 온라인 8x10 사진 크기 변환기. cm, mm, 픽셀(2400 × 3000 px @ 300 DPI)로 즉시 변환. 100% 브라우저 로컬 처리.',
     },
@@ -1400,7 +1400,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'Q: 무료 온라인 8x10 사진 크기 변환기가 있나요?',
-        a: 'A: 네, 정밀프린트에서 서버 업로드 없이 브라우저에서 100% 동작하는 무료 8x10 변환기를 제공합니다.',
+        a: 'A: 네, 4x6photosize에서 서버 업로드 없이 브라우저에서 100% 동작하는 무료 8x10 변환기를 제공합니다.',
       },
       {
         q: 'Q: 8x10 사진의 종횡비는 얼마인가요?',
@@ -1450,13 +1450,13 @@ export const dict: Record<Lang, Photo8x10Copy> = {
 
   it: {
     seo: {
-      title: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm in pixel) | PrecisionePrint',
+      title: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI (20x25 cm in pixel) | 4x6photosize',
       description:
         'Convertitore gratuito di formato foto 8x10 (20x25 cm). Ottieni le dimensioni esatte di 8x10 pollici in cm (20,32 × 25,40 cm), mm (203,2 × 254,0 mm) e pixel (2400 × 3000 px a 300 DPI). 100% privato nel browser, senza caricamento su server. Ideale per cornici, diplomi e ritratti.',
-      ogTitle: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisionePrint',
+      ogTitle: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertitore online gratuito per formato foto 8x10. Misure in cm, mm e pixel (2400 × 3000 px @ 300 DPI). 100% privato nel browser.',
-      twitterTitle: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI | PrecisionePrint',
+      twitterTitle: 'Convertitore Formato Foto 8x10 — 2400x3000 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Convertitore online gratuito per formato foto 8x10. Misure in cm, mm e pixel (2400 × 3000 px @ 300 DPI). 100% privato nel browser.',
     },
@@ -1571,7 +1571,7 @@ export const dict: Record<Lang, Photo8x10Copy> = {
       },
       {
         q: 'D: Esiste un convertitore foto 8x10 gratuito online?',
-        a: 'R: Sì. PrecisionePrint offre un convertitore 8x10 gratuito che funziona al 100% nel browser senza caricamenti su server.',
+        a: 'R: Sì. 4x6photosize offre un convertitore 8x10 gratuito che funziona al 100% nel browser senza caricamenti su server.',
       },
       {
         q: 'D: Qual è il rapporto d’aspetto di una foto 8x10?',

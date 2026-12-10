@@ -112,11 +112,11 @@ export interface ToolCopy {
 export const dict: Record<Lang, ToolCopy> = {
   en: {
     meta: {
-      title: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | PrecisionPrint',
+      title: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | 4x6photosize',
       description: 'Free online aspect ratio calculator. Instantly reduce arbitrary dimensions to simplest integer ratios with ratio lock. Supports 1920x1080 to 16:9 and more.',
-      ogTitle: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | PrecisionPrint',
+      ogTitle: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | 4x6photosize',
       ogDescription: 'Aspect ratio calculator for reducing dimensions to simplest integer ratios with ratio lock.',
-      twitterTitle: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | PrecisionPrint',
+      twitterTitle: 'Aspect Ratio Calculator — Reduce Dimensions to Simplest Ratio | 4x6photosize',
       twitterDescription: 'Free online aspect ratio calculator with ratio lock.',
     },
     eyebrow: 'ASPECT RATIO CALCULATOR',
@@ -253,11 +253,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   es: {
     meta: {
-      title: 'Calculadora de Proporción — Reducir Dimensiones a la Relación Más Simple | PrecisiónPrint',
+      title: 'Calculadora de Proporción — Reducir Dimensiones a la Relación Más Simple | 4x6photosize',
       description: 'Calculadora de proporción gratuita online. Reduce dimensiones arbitrarias a la relación entera más simple con bloqueo de proporción.',
-      ogTitle: 'Calculadora de Proporción — Relación Más Simple | PrecisiónPrint',
+      ogTitle: 'Calculadora de Proporción — Relación Más Simple | 4x6photosize',
       ogDescription: 'Calculadora de proporción para reducir dimensiones a la relación entera más simple.',
-      twitterTitle: 'Calculadora de Proporción — Relación Más Simple | PrecisiónPrint',
+      twitterTitle: 'Calculadora de Proporción — Relación Más Simple | 4x6photosize',
       twitterDescription: 'Calculadora de proporción gratuita online con bloqueo de proporción.',
     },
     eyebrow: 'CALCULADORA DE PROPORCIÓN',
@@ -394,11 +394,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ja: {
     meta: {
-      title: 'アスペクト比計算機 — 寸法を最小整数比に約分 | 精密プリント',
+      title: 'アスペクト比計算機 — 寸法を最小整数比に約分 | 4x6photosize',
       description: '任意の寸法を最小整数比に瞬時に約分する無料オンラインアスペクト比計算機。比率ロック機能付き。',
-      ogTitle: 'アスペクト比計算機 — 最小整数比 | 精密プリント',
+      ogTitle: 'アスペクト比計算機 — 最小整数比 | 4x6photosize',
       ogDescription: '寸法を最小整数比に約分するアスペクト比計算機。',
-      twitterTitle: 'アスペクト比計算機 — 最小整数比 | 精密プリント',
+      twitterTitle: 'アスペクト比計算機 — 最小整数比 | 4x6photosize',
       twitterDescription: '無料オンラインアスペクト比計算機。比率ロック機能付き。',
     },
     eyebrow: 'アスペクト比計算機',
@@ -535,11 +535,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   zh: {
     meta: {
-      title: '宽高比计算器 — 将尺寸约分为最简单整数比 | 精准印艺',
+      title: '宽高比计算器 — 将尺寸约分为最简单整数比 | 4x6photosize',
       description: '将任意尺寸瞬间约分为最简单整数比的免费在线宽高比计算器，带比例锁定功能。',
-      ogTitle: '宽高比计算器 — 最简单整数比 | 精准印艺',
+      ogTitle: '宽高比计算器 — 最简单整数比 | 4x6photosize',
       ogDescription: '将尺寸约分为最简单整数比的宽高比计算器。',
-      twitterTitle: '宽高比计算器 — 最简单整数比 | 精准印艺',
+      twitterTitle: '宽高比计算器 — 最简单整数比 | 4x6photosize',
       twitterDescription: '免费在线宽高比计算器，带比例锁定功能。',
     },
     eyebrow: '宽高比计算器',
@@ -676,11 +676,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   fr: {
     meta: {
-      title: 'Calculateur de Ratio d’Aspect — Réduire les Dimensions au Ratio le Plus Simple | PrécisionPrint',
+      title: 'Calculateur de Ratio d’Aspect — Réduire les Dimensions au Ratio le Plus Simple | 4x6photosize',
       description: 'Calculateur de ratio d’aspect gratuit en ligne. Réduit instantanément des dimensions arbitraires aux ratios entiers les plus simples avec verrouillage de proportion.',
-      ogTitle: 'Calculateur de Ratio d’Aspect — Ratio le Plus Simple | PrécisionPrint',
+      ogTitle: 'Calculateur de Ratio d’Aspect — Ratio le Plus Simple | 4x6photosize',
       ogDescription: 'Calculateur de ratio d’aspect pour réduire les dimensions aux ratios entiers les plus simples.',
-      twitterTitle: 'Calculateur de Ratio d’Aspect — Ratio le Plus Simple | PrécisionPrint',
+      twitterTitle: 'Calculateur de Ratio d’Aspect — Ratio le Plus Simple | 4x6photosize',
       twitterDescription: 'Calculateur de ratio d’aspect gratuit en ligne.',
     },
     eyebrow: 'CALCULATEUR RATIO D’ASPECT',
@@ -817,11 +817,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   de: {
     meta: {
-      title: 'Seitenverhältnis-Rechner — Maße auf Einfachstes Verhältnis Reduzieren | PräzisionPrint',
+      title: 'Seitenverhältnis-Rechner — Maße auf Einfachstes Verhältnis Reduzieren | 4x6photosize',
       description: 'Kostenloser Online-Seitenverhältnis-Rechner. Reduziert beliebige Maße sofort auf das einfachste Ganzzahl-Verhältnis mit Verhältnis-Sperre.',
-      ogTitle: 'Seitenverhältnis-Rechner — Einfachstes Verhältnis | PräzisionPrint',
+      ogTitle: 'Seitenverhältnis-Rechner — Einfachstes Verhältnis | 4x6photosize',
       ogDescription: 'Seitenverhältnis-Rechner zur Reduzierung von Maßen auf das einfachste Ganzzahl-Verhältnis.',
-      twitterTitle: 'Seitenverhältnis-Rechner — Einfachstes Verhältnis | PräzisionPrint',
+      twitterTitle: 'Seitenverhältnis-Rechner — Einfachstes Verhältnis | 4x6photosize',
       twitterDescription: 'Kostenloser Online-Seitenverhältnis-Rechner.',
     },
     eyebrow: 'SEITENVERHÄLTNIS-RECHNER',
@@ -958,11 +958,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   pt: {
     meta: {
-      title: 'Calculadora de Proporção — Reduzir Dimensões para a Proporção Mais Simples | PrecisãoPrint',
+      title: 'Calculadora de Proporção — Reduzir Dimensões para a Proporção Mais Simples | 4x6photosize',
       description: 'Calculadora de proporção gratuita online. Reduz dimensões arbitrárias instantaneamente para a proporção inteira mais simples com bloqueio de proporção.',
-      ogTitle: 'Calculadora de Proporção — Proporção Mais Simples | PrecisãoPrint',
+      ogTitle: 'Calculadora de Proporção — Proporção Mais Simples | 4x6photosize',
       ogDescription: 'Calculadora de proporção para reduzir dimensões para a proporção inteira mais simples.',
-      twitterTitle: 'Calculadora de Proporção — Proporção Mais Simples | PrecisãoPrint',
+      twitterTitle: 'Calculadora de Proporção — Proporção Mais Simples | 4x6photosize',
       twitterDescription: 'Calculadora de proporção gratuita online.',
     },
     eyebrow: 'CALCULADORA DE PROPORÇÃO',
@@ -1099,11 +1099,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ko: {
     meta: {
-      title: '화면비 계산기 — 차원을 가장 간단한 정수 비율로 축소 | 정밀프린트',
+      title: '화면비 계산기 — 차원을 가장 간단한 정수 비율로 축소 | 4x6photosize',
       description: '임의의 차원을 가장 간단한 정수 비율로 즉시 축소하는 무료 온라인 화면비 계산기입니다. 비율 고정 기능 포함.',
-      ogTitle: '화면비 계산기 — 가장 간단한 정수 비율 | 정밀프린트',
+      ogTitle: '화면비 계산기 — 가장 간단한 정수 비율 | 4x6photosize',
       ogDescription: '차원을 가장 간단한 정수 비율로 축소하는 화면비 계산기.',
-      twitterTitle: '화면비 계산기 — 가장 간단한 정수 비율 | 정밀프린트',
+      twitterTitle: '화면비 계산기 — 가장 간단한 정수 비율 | 4x6photosize',
       twitterDescription: '무료 온라인 화면비 계산기.',
     },
     eyebrow: '화면비 계산기',
@@ -1240,11 +1240,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   it: {
     meta: {
-      title: 'Calcolatore Proporzioni — Riduci Dimensioni al Rapporto più Semplice | PrecisionePrint',
+      title: 'Calcolatore Proporzioni — Riduci Dimensioni al Rapporto più Semplice | 4x6photosize',
       description: 'Calcolatore di proporzioni gratuito online. Riduce dimensioni arbitrarie istantaneamente al rapporto intero più semplice con blocco proporzione.',
-      ogTitle: 'Calcolatore Proporzioni — Rapporto più Semplice | PrecisionePrint',
+      ogTitle: 'Calcolatore Proporzioni — Rapporto più Semplice | 4x6photosize',
       ogDescription: 'Calcolatore di proporzioni per ridurre dimensioni al rapporto intero più semplice.',
-      twitterTitle: 'Calcolatore Proporzioni — Rapporto più Semplice | PrecisionePrint',
+      twitterTitle: 'Calcolatore Proporzioni — Rapporto più Semplice | 4x6photosize',
       twitterDescription: 'Calcolatore di proporzioni gratuito online.',
     },
     eyebrow: 'CALCOLATORE PROPORZIONI',

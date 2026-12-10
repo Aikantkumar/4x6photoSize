@@ -239,9 +239,7 @@ const copy = getDict(pixelRulerDict, lang);
     <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
       {copy.seoEyebrow}
     </span>
-    <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
-      {copy.seoHeading}
-    </h2>
+    <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4" set:html={copy.seoHeading} />
     <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4" set:html={copy.seoIntroP1} />
     <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl" set:html={copy.seoIntroP2} />
   </div>
@@ -322,27 +320,27 @@ const copy = getDict(pixelRulerDict, lang);
     <ol class="list-decimal list-inside space-y-4 text-[#969696] text-sm leading-relaxed max-w-3xl">
       <li>
         <span class="text-white font-bold">{copy.howToStep1Lead}</span>
-        {copy.howToStep1Body}
+        <p set:html={copy.howToStep1Body} />
       </li>
       <li>
         <span class="text-white font-bold">{copy.howToStep2Lead}</span>
-        {copy.howToStep2Body}
+        <p set:html={copy.howToStep2Body} />
       </li>
       <li>
         <span class="text-white font-bold">{copy.howToStep3Lead}</span>
-        {copy.howToStep3Body}
+        <p set:html={copy.howToStep3Body} />
       </li>
       <li>
         <span class="text-white font-bold">{copy.howToStep4Lead}</span>
-        {copy.howToStep4Body}
+        <p set:html={copy.howToStep4Body} />
       </li>
       <li>
         <span class="text-white font-bold">{copy.howToStep5Lead}</span>
-        {copy.howToStep5Body}
+        <p set:html={copy.howToStep5Body} />
       </li>
       <li>
         <span class="text-white font-bold">{copy.howToStep6Lead}</span>
-        {copy.howToStep6Body}
+        <p set:html={copy.howToStep6Body} />
       </li>
     </ol>
   </div>
@@ -499,9 +497,7 @@ const copy = getDict(pixelRulerDict, lang);
         <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
           {copy.calcHeading}
         </h3>
-        <p class="text-[#969696] text-sm leading-relaxed mb-4">
-          {copy.calcP1}
-        </p>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.calcP1} />
         <div class="bg-[#202020] border border-[#313131] p-5 font-mono text-xs space-y-3 mb-5">
           <div class="text-[#FFC000] font-bold">{copy.calcFormulaPixels}</div>
           <div class="text-[#FFC000] font-bold">{copy.calcFormulaInches}</div>
@@ -526,27 +522,27 @@ const copy = getDict(pixelRulerDict, lang);
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp1Title}</span>
-          {copy.bp1Body}
+          <p set:html={copy.bp1Body} />
         </div>
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp2Title}</span>
-          {copy.bp2Body}
+          <p set:html={copy.bp2Body} />
         </div>
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp3Title}</span>
-          {copy.bp3Body}
+          <p set:html={copy.bp3Body} />
         </div>
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp4Title}</span>
-          {copy.bp4Body}
+          <p set:html={copy.bp4Body} />
         </div>
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp5Title}</span>
-          {copy.bp5Body}
+          <p set:html={copy.bp5Body} />
         </div>
         <div class="bg-[#202020] border border-[#313131] p-5">
           <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.bp6Title}</span>
-          {copy.bp6Body}
+          <p set:html={copy.bp6Body} />
         </div>
       </div>
   </div>
@@ -556,9 +552,7 @@ const copy = getDict(pixelRulerDict, lang);
       <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
         {copy.ctaBadge2}
       </span>
-      <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
-        {copy.ctaHeading2}
-      </h3>
+      <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]" set:html={copy.ctaHeading2} />
     </div>
     <a href="/tools/pixel-ruler/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
       {copy.ctaButton}

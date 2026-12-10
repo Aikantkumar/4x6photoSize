@@ -127,11 +127,11 @@ export interface ToolCopy {
 export const dict: Record<Lang, ToolCopy> = {
   en: {
     meta: {
-      title: 'DPI / PPI Calculator — Print Resolution & Sharpness Solver | PrecisionPrint',
+      title: 'DPI / PPI Calculator — Print Resolution & Sharpness Solver | 4x6photosize',
       description: 'Free online DPI/PPI calculator. Check print sharpness across pixels, physical inches/cm, and DPI quality thresholds. Tri-directional resolution solver.',
-      ogTitle: 'DPI / PPI Calculator — Print Resolution & Sharpness | PrecisionPrint',
+      ogTitle: 'DPI / PPI Calculator — Print Resolution & Sharpness | 4x6photosize',
       ogDescription: 'DPI/PPI calculator for print resolution and sharpness thresholds.',
-      twitterTitle: 'DPI / PPI Calculator — Print Resolution & Sharpness | PrecisionPrint',
+      twitterTitle: 'DPI / PPI Calculator — Print Resolution & Sharpness | 4x6photosize',
       twitterDescription: 'Free online DPI/PPI calculator for print resolution and sharpness.',
     },
     eyebrow: 'DPI / PPI CALCULATOR',
@@ -283,11 +283,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   es: {
     meta: {
-      title: 'Calculadora DPI / PPI — Solucionador de Resolución y Nitidez de Impresión | PrecisiónPrint',
+      title: 'Calculadora DPI / PPI — Solucionador de Resolución y Nitidez de Impresión | 4x6photosize',
       description: 'Calculadora DPI/PPI gratuita online. Comprueba la nitidez de impresión entre píxeles, pulgadas/cm y umbrales de calidad DPI.',
-      ogTitle: 'Calculadora DPI / PPI — Resolución y Nitidez | PrecisiónPrint',
+      ogTitle: 'Calculadora DPI / PPI — Resolución y Nitidez | 4x6photosize',
       ogDescription: 'Calculadora DPI/PPI para resolución y umbrales de nitidez de impresión.',
-      twitterTitle: 'Calculadora DPI / PPI — Resolución y Nitidez | PrecisiónPrint',
+      twitterTitle: 'Calculadora DPI / PPI — Resolución y Nitidez | 4x6photosize',
       twitterDescription: 'Calculadora DPI/PPI gratuita online.',
     },
     eyebrow: 'CALCULADORA DPI / PPI',
@@ -439,11 +439,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ja: {
     meta: {
-      title: 'DPI / PPI 計算機 — 印刷解像度とシャープネス計算機 | 精密プリント',
+      title: 'DPI / PPI 計算機 — 印刷解像度とシャープネス計算機 | 4x6photosize',
       description: 'ピクセル、実寸（インチ/cm）、DPI品質基準で印刷の鮮明さをチェックする無料オンラインDPI/PPI計算機。',
-      ogTitle: 'DPI / PPI 計算機 — 印刷解像度 | 精密プリント',
+      ogTitle: 'DPI / PPI 計算機 — 印刷解像度 | 4x6photosize',
       ogDescription: '印刷解像度と鮮明さのためのDPI/PPI計算機。',
-      twitterTitle: 'DPI / PPI 計算機 — 印刷解像度 | 精密プリント',
+      twitterTitle: 'DPI / PPI 計算機 — 印刷解像度 | 4x6photosize',
       twitterDescription: '無料オンラインDPI/PPI計算機。',
     },
     eyebrow: 'DPI / PPI 計算機',
@@ -595,11 +595,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   zh: {
     meta: {
-      title: 'DPI / PPI 计算器 — 打印分辨率与清晰度计算器 | 精准印艺',
+      title: 'DPI / PPI 计算器 — 打印分辨率与清晰度计算器 | 4x6photosize',
       description: '在像素、实尺寸（英寸/厘米）和DPI质量阈值下检查打印清晰度的免费在线DPI/PPI计算器。',
-      ogTitle: 'DPI / PPI 计算器 — 打印分辨率 | 精准印艺',
+      ogTitle: 'DPI / PPI 计算器 — 打印分辨率 | 4x6photosize',
       ogDescription: '打印分辨率和清晰度的DPI/PPI计算器。',
-      twitterTitle: 'DPI / PPI 计算器 — 打印分辨率 | 精准印艺',
+      twitterTitle: 'DPI / PPI 计算器 — 打印分辨率 | 4x6photosize',
       twitterDescription: '免费在线DPI/PPI计算器。',
     },
     eyebrow: 'DPI / PPI 计算器',
@@ -751,11 +751,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   fr: {
     meta: {
-      title: 'Calculateur DPI / PPI — Solveur de Résolution et de Netteté d’Impression | PrécisionPrint',
+      title: 'Calculateur DPI / PPI — Solveur de Résolution et de Netteté d’Impression | 4x6photosize',
       description: 'Calculateur DPI/PPI gratuit en ligne. Vérifiez la netteté d’impression à travers les pixels, les pouces/cm et les seuils de qualité DPI.',
-      ogTitle: 'Calculateur DPI / PPI — Résolution et Netteté | PrécisionPrint',
+      ogTitle: 'Calculateur DPI / PPI — Résolution et Netteté | 4x6photosize',
       ogDescription: 'Calculateur DPI/PPI pour la résolution et la netteté d’impression.',
-      twitterTitle: 'Calculateur DPI / PPI — Résolution et Netteté | PrécisionPrint',
+      twitterTitle: 'Calculateur DPI / PPI — Résolution et Netteté | 4x6photosize',
       twitterDescription: 'Calculateur DPI/PPI gratuit en ligne.',
     },
     eyebrow: 'CALCULATEUR DPI / PPI',
@@ -907,11 +907,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   de: {
     meta: {
-      title: 'DPI / PPI Rechner — Druckauflösungs- & Schärfe-Löser | PräzisionPrint',
+      title: 'DPI / PPI Rechner — Druckauflösungs- & Schärfe-Löser | 4x6photosize',
       description: 'Kostenloser Online-DPI/PPI-Rechner. Überprüfen Sie die Druckschärfe über Pixel, physische Zoll/cm und DPI-Qualitätsschwellen.',
-      ogTitle: 'DPI / PPI Rechner — Druckauflösung & Schärfe | PräzisionPrint',
+      ogTitle: 'DPI / PPI Rechner — Druckauflösung & Schärfe | 4x6photosize',
       ogDescription: 'DPI/PPI-Rechner für Druckauflösung und Schärfe.',
-      twitterTitle: 'DPI / PPI Rechner — Druckauflösung & Schärfe | PräzisionPrint',
+      twitterTitle: 'DPI / PPI Rechner — Druckauflösung & Schärfe | 4x6photosize',
       twitterDescription: 'Kostenloser Online-DPI/PPI-Rechner.',
     },
     eyebrow: 'DPI / PPI RECHNER',
@@ -1063,11 +1063,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   pt: {
     meta: {
-      title: 'Calculadora DPI / PPI — Solucionador de Resolução e Nitidez de Impressão | PrecisãoPrint',
+      title: 'Calculadora DPI / PPI — Solucionador de Resolução e Nitidez de Impressão | 4x6photosize',
       description: 'Calculadora DPI/PPI gratuita online. Verifique a nitidez de impressão entre pixels, polegadas/cm e limiares de qualidade DPI.',
-      ogTitle: 'Calculadora DPI / PPI — Resolução e Nitidez | PrecisãoPrint',
+      ogTitle: 'Calculadora DPI / PPI — Resolução e Nitidez | 4x6photosize',
       ogDescription: 'Calculadora DPI/PPI para resolução e nitidez de impressão.',
-      twitterTitle: 'Calculadora DPI / PPI — Resolução e Nitidez | PrecisãoPrint',
+      twitterTitle: 'Calculadora DPI / PPI — Resolução e Nitidez | 4x6photosize',
       twitterDescription: 'Calculadora DPI/PPI gratuita online.',
     },
     eyebrow: 'CALCULADORA DPI / PPI',
@@ -1219,11 +1219,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   ko: {
     meta: {
-      title: 'DPI / PPI 계산기 — 인쇄 해상도 및 선명도 계산기 | 정밀프린트',
+      title: 'DPI / PPI 계산기 — 인쇄 해상도 및 선명도 계산기 | 4x6photosize',
       description: '픽셀, 실치수(인치/cm), DPI 품질 기준에서 인쇄 선명도를 확인하는 무료 온라인 DPI/PPI 계산기입니다.',
-      ogTitle: 'DPI / PPI 계산기 — 인쇄 해상도 | 정밀프린트',
+      ogTitle: 'DPI / PPI 계산기 — 인쇄 해상도 | 4x6photosize',
       ogDescription: '인쇄 해상도와 선명도를 위한 DPI/PPI 계산기.',
-      twitterTitle: 'DPI / PPI 계산기 — 인쇄 해상도 | 정밀프린트',
+      twitterTitle: 'DPI / PPI 계산기 — 인쇄 해상도 | 4x6photosize',
       twitterDescription: '무료 온라인 DPI/PPI 계산기.',
     },
     eyebrow: 'DPI / PPI 계산기',
@@ -1375,11 +1375,11 @@ export const dict: Record<Lang, ToolCopy> = {
   },
   it: {
     meta: {
-      title: 'Calcolatore DPI / PPI — Risolutore di Risoluzione e Nitidezza di Stampa | PrecisionePrint',
+      title: 'Calcolatore DPI / PPI — Risolutore di Risoluzione e Nitidezza di Stampa | 4x6photosize',
       description: 'Calcolatore DPI/PPI gratuito online. Verifica la nitidezza di stampa attraverso pixel, pollici/cm e soglie di qualità DPI.',
-      ogTitle: 'Calcolatore DPI / PPI — Risoluzione e Nitidezza | PrecisionePrint',
+      ogTitle: 'Calcolatore DPI / PPI — Risoluzione e Nitidezza | 4x6photosize',
       ogDescription: 'Calcolatore DPI/PPI per la risoluzione e nitidezza di stampa.',
-      twitterTitle: 'Calcolatore DPI / PPI — Risoluzione e Nitidezza | PrecisionePrint',
+      twitterTitle: 'Calcolatore DPI / PPI — Risoluzione e Nitidezza | 4x6photosize',
       twitterDescription: 'Calcolatore DPI/PPI gratuito online.',
     },
     eyebrow: 'CALCOLATORE DPI / PPI',

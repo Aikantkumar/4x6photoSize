@@ -110,13 +110,13 @@ export interface Photo5x7Copy {
 export const dict: Record<Lang, Photo5x7Copy> = {
   en: {
     seo: {
-      title: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI (5x7 inch photo size in pixels) | PrecisionPrint',
+      title: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI (5x7 inch photo size in pixels) | 4x6photosize',
       description:
         'Free 5x7 photo size converter and resizer. Get exact 5x7 inch photo size in cm (12.70 × 17.78 cm), mm (127.0 × 177.8 mm), and pixels (1500 × 2100 px @ 300 DPI). Online 5x7 photo size converter — private, in-browser, no server upload. Formatted for Walgreens, CVS, Shutterfly frames.',
-      ogTitle: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI | PrecisionPrint',
+      ogTitle: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Free online 5x7 photo size converter. 5x7 inch photo size in cm, mm, and pixels. Resize to exact 5x7 print dimensions (1500 × 2100 px @ 300 DPI). 100% private in-browser — no server upload.',
-      twitterTitle: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: '5x7 Photo Size Converter — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Free online 5x7 photo size converter. 5x7 inch photo size in cm, mm, and pixels. Resize to exact 5x7 print dimensions (1500 × 2100 px @ 300 DPI). 100% private in-browser.',
     },
@@ -245,7 +245,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'Q: Is there a free 5x7 photo size converter online?',
-          a: 'A: Yes. PrecisionPrint offers a free 5x7 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
+          a: 'A: Yes. 4x6photosize offers a free 5x7 photo size online converter that runs 100% in-browser. No images are uploaded to a server, so your photos stay private.',
         },
         {
           q: 'Q: What is the aspect ratio of a 5x7 photo?',
@@ -296,13 +296,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   es: {
     seo: {
-      title: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI (5x7 pulgadas en píxeles y cm) | PrecisiónPrint',
+      title: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI (5x7 pulgadas en píxeles y cm) | 4x6photosize',
       description:
         'Conversor y redimensionador gratuito de tamaño de foto 5x7 (13x18 cm). Obtén el tamaño exacto de foto 5x7 en cm (12,70 × 17,78 cm), mm (127,0 × 177,8 mm) y píxeles (1500 × 2100 px @ 300 DPI). 100% privado en tu navegador, sin subir archivos.',
-      ogTitle: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisiónPrint',
+      ogTitle: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamaño foto 5x7. Dimensiones exactas en cm, mm y píxeles (1500 × 2100 px @ 300 DPI). 100% privado en el navegador.',
-      twitterTitle: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisiónPrint',
+      twitterTitle: 'Conversor de Tamaño Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Conversor online gratuito de tamaño foto 5x7. Dimensiones exactas en cm, mm y píxeles (1500 × 2100 px @ 300 DPI). 100% privado en el navegador.',
     },
@@ -431,7 +431,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'P: ¿Existe un conversor online gratuito de tamaño foto 5x7?',
-          a: 'R: Sí. PrecisiónPrint ofrece un conversor online gratuito de tamaño foto 5x7 que funciona 100% en tu navegador. No se sube ninguna imagen a servidores.',
+          a: 'R: Sí. 4x6photosize ofrece un conversor online gratuito de tamaño foto 5x7 que funciona 100% en tu navegador. No se sube ninguna imagen a servidores.',
         },
         {
           q: 'P: ¿Cuál es la relación de aspecto de una foto 5x7?',
@@ -482,13 +482,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   ja: {
     seo: {
-      title: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI (2L判・cm・mm・ピクセル) | 精密プリント',
+      title: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI (2L判・cm・mm・ピクセル) | 4x6photosize',
       description:
         '無料の5x7写真サイズ変換・リサイズツール。5x7インチの正確なcm (12.70 × 17.78 cm)、mm (127.0 × 177.8 mm)、ピクセル数 (1500 × 2100 px @ 300 DPI) に対応。サーバー送信なしの100%ブラウザ処理でプライバシーも安心。',
-      ogTitle: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI | 精密プリント',
+      ogTitle: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '無料のオンライン5x7写真サイズ変換。cm・mm・ピクセル単位で正確な5x7プリント寸法 (1500 × 2100 px @ 300 DPI) にリサイズ。100%ローカル処理。',
-      twitterTitle: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI | 精密プリント',
+      twitterTitle: '5x7 写真サイズ変換ツール — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '無料のオンライン5x7写真サイズ変換。cm・mm・ピクセル単位で正確な5x7プリント寸法 (1500 × 2100 px @ 300 DPI) にリサイズ。100%ローカル処理。',
     },
@@ -617,7 +617,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'Q: 無料で使えるオンライン5x7サイズ変換ツールはありますか？',
-          a: 'A: はい。精密プリントの5x7変換ツールは100%ブラウザ上で動作し、サーバーへの画像送信なしで無料・安全にご利用いただけます。',
+          a: 'A: はい。4x6photosizeの5x7変換ツールは100%ブラウザ上で動作し、サーバーへの画像送信なしで無料・安全にご利用いただけます。',
         },
         {
           q: 'Q: 5x7 写真のアスペクト比は？',
@@ -668,13 +668,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   zh: {
     seo: {
-      title: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI (7寸照片厘米/毫米/像素) | 精准印艺',
+      title: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI (7寸照片厘米/毫米/像素) | 4x6photosize',
       description:
         '免费在线 5x7 照片尺寸转换器与调整工具（对应国内大7寸/5x7英寸）。精准获取 5x7 厘米 (12.70 × 17.78 cm)、毫米 (127.0 × 177.8 mm) 与像素尺寸 (1500 × 2100 px @ 300 DPI)。100% 浏览器本地处理，无需上传服务器。',
-      ogTitle: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI | 精准印艺',
+      ogTitle: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '免费在线 5x7 照片尺寸转换器。精准转换 5x7 英寸照片为厘米、毫米及像素 (1500 × 2100 px @ 300 DPI)，100% 本地隐私处理。',
-      twitterTitle: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI | 精准印艺',
+      twitterTitle: '5x7 照片尺寸转换器 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '免费在线 5x7 照片尺寸转换器。精准转换 5x7 英寸照片为厘米、毫米及像素 (1500 × 2100 px @ 300 DPI)，100% 本地隐私处理。',
     },
@@ -803,7 +803,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: '问：有免费的在线 5x7 照片尺寸转换器吗？',
-          a: '答：有的。精准印艺提供的 5x7 在线转换器完全在浏览器本地运行，无需上传服务器，免费且充分保护隐私。',
+          a: '答：有的。4x6photosize提供的 5x7 在线转换器完全在浏览器本地运行，无需上传服务器，免费且充分保护隐私。',
         },
         {
           q: '问：5x7 照片的宽高比是多少？',
@@ -854,13 +854,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   fr: {
     seo: {
-      title: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI (13x18 cm en pixels) | PrécisionPrint',
+      title: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI (13x18 cm en pixels) | 4x6photosize',
       description:
         'Convertisseur et redimensionneur gratuit de format photo 5x7 (13x18 cm). Obtenez les dimensions exactes en cm (12,70 × 17,78 cm), mm (127,0 × 177,8 mm) et pixels (1500 × 2100 px @ 300 DPI). 100% privé dans votre navigateur.',
-      ogTitle: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI | PrécisionPrint',
+      ogTitle: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertisseur en ligne gratuit pour format photo 5x7. Dimensions exactes en cm, mm et pixels (1500 × 2100 px @ 300 DPI). 100% local sans envoi serveur.',
-      twitterTitle: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI | PrécisionPrint',
+      twitterTitle: 'Convertisseur Format Photo 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Convertisseur en ligne gratuit pour format photo 5x7. Dimensions exactes en cm, mm et pixels (1500 × 2100 px @ 300 DPI). 100% local sans envoi serveur.',
     },
@@ -989,7 +989,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'Q : Existe-t-il un convertisseur 5x7 en ligne gratuit ?',
-          a: 'R : Oui. PrécisionPrint propose un convertisseur 5x7 gratuit 100% local dans le navigateur, sans envoi d’images sur serveur.',
+          a: 'R : Oui. 4x6photosize propose un convertisseur 5x7 gratuit 100% local dans le navigateur, sans envoi d’images sur serveur.',
         },
         {
           q: 'Q : Quel est le ratio d’aspect d’une photo 5x7 ?',
@@ -1040,13 +1040,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   de: {
     seo: {
-      title: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI (13x18 cm in Pixel & mm) | PräzisionPrint',
+      title: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI (13x18 cm in Pixel & mm) | 4x6photosize',
       description:
         'Kostenloser 5x7 Fotoformat-Konverter und Resizer (13x18 cm). Exakte Maße in cm (12,70 × 17,78 cm), mm (127,0 × 177,8 mm) und Pixeln (1500 × 2100 px @ 300 DPI). 100% privat im Browser, ohne Server-Upload.',
-      ogTitle: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI | PräzisionPrint',
+      ogTitle: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Kostenloser Online-Konverter für 5x7 Fotoformate. Maße in cm, mm und Pixeln (1500 × 2100 px @ 300 DPI). 100% lokal im Browser.',
-      twitterTitle: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI | PräzisionPrint',
+      twitterTitle: '5x7 Fotoformat Konverter — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Kostenloser Online-Konverter für 5x7 Fotoformate. Maße in cm, mm und Pixeln (1500 × 2100 px @ 300 DPI). 100% lokal im Browser.',
     },
@@ -1175,7 +1175,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'F: Gibt es einen kostenlosen Online-Konverter für 5x7?',
-          a: 'A: Ja. PräzisionPrint bietet einen kostenlosen 5x7-Konverter, der zu 100% lokal im Browser ohne Server-Upload läuft.',
+          a: 'A: Ja. 4x6photosize bietet einen kostenlosen 5x7-Konverter, der zu 100% lokal im Browser ohne Server-Upload läuft.',
         },
         {
           q: 'F: Welches Seitenverhältnis hat ein 5x7 Foto?',
@@ -1226,13 +1226,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   pt: {
     seo: {
-      title: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI (13x18 cm em pixels) | PrecisãoPrint',
+      title: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI (13x18 cm em pixels) | 4x6photosize',
       description:
         'Conversor e redimensionador gratuito de tamanho de foto 5x7 (13x18 cm). Obtenha as medidas exatas em cm (12,70 × 17,78 cm), mm (127,0 × 177,8 mm) e pixels (1500 × 2100 px @ 300 DPI). 100% privado no navegador.',
-      ogTitle: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisãoPrint',
+      ogTitle: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Conversor online gratuito de tamanho foto 5x7. Medidas exatas em cm, mm e pixels (1500 × 2100 px @ 300 DPI). 100% local sem envio ao servidor.',
-      twitterTitle: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisãoPrint',
+      twitterTitle: 'Conversor de Tamanho Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Conversor online gratuito de tamanho foto 5x7. Medidas exatas em cm, mm e pixels (1500 × 2100 px @ 300 DPI). 100% local sem envio ao servidor.',
     },
@@ -1361,7 +1361,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'P: Existe um conversor online gratuito de foto 5x7?',
-          a: 'R: Sim. O PrecisãoPrint oferece um conversor online 100% gratuito que roda localmente no navegador, sem envio para servidor.',
+          a: 'R: Sim. O 4x6photosize oferece um conversor online 100% gratuito que roda localmente no navegador, sem envio para servidor.',
         },
         {
           q: 'P: Qual é a proporção de uma foto 5x7?',
@@ -1412,13 +1412,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   ko: {
     seo: {
-      title: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI (5x7인치 cm/mm/픽셀) | 정밀프린트',
+      title: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI (5x7인치 cm/mm/픽셀) | 4x6photosize',
       description:
         '무료 5x7 사진 크기 변환 및 리사이즈 도구. 정확한 5x7인치 cm (12.70 × 17.78 cm), mm (127.0 × 177.8 mm), 픽셀 (1500 × 2100 px @ 300 DPI) 변환을 지원합니다. 서버 업로드 없는 100% 브라우저 로컬 처리.',
-      ogTitle: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI | 정밀프린트',
+      ogTitle: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         '무료 온라인 5x7 사진 크기 변환기. cm, mm, 픽셀(1500 × 2100 px @ 300 DPI)로 정확한 5x7 인화 규격을 맞추세요. 100% 로컬 처리.',
-      twitterTitle: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI | 정밀프린트',
+      twitterTitle: '5x7 사진 크기 변환기 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         '무료 온라인 5x7 사진 크기 변환기. cm, mm, 픽셀(1500 × 2100 px @ 300 DPI)로 정확한 5x7 인화 규격을 맞추세요. 100% 로컬 처리.',
     },
@@ -1547,7 +1547,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'Q: 무료 온라인 5x7 사진 크기 변환기가 있나요?',
-          a: 'A: 네. 정밀프린트는 서버 업로드 없이 100% 브라우저에서 동작하는 무료 5x7 변환기를 제공합니다.',
+          a: 'A: 네. 4x6photosize는 서버 업로드 없이 100% 브라우저에서 동작하는 무료 5x7 변환기를 제공합니다.',
         },
         {
           q: 'Q: 5x7 사진의 화면 비율은 무엇인가요?',
@@ -1598,13 +1598,13 @@ export const dict: Record<Lang, Photo5x7Copy> = {
 
   it: {
     seo: {
-      title: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI (13x18 cm in pixel) | PrecisionPrint',
+      title: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI (13x18 cm in pixel) | 4x6photosize',
       description:
         'Convertitore e ridimensionatore gratuito per formato foto 5x7 (13x18 cm). Ottieni le dimensioni esatte in cm (12,70 × 17,78 cm), mm (127,0 × 177,8 mm) e pixel (1500 × 2100 px @ 300 DPI). 100% privato nel browser.',
-      ogTitle: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisionPrint',
+      ogTitle: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       ogDescription:
         'Convertitore online gratuito per formato foto 5x7. Dimensioni esatte in cm, mm e pixel (1500 × 2100 px @ 300 DPI). 100% locale nel browser.',
-      twitterTitle: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: 'Convertitore Formato Foto 5x7 — 1500x2100 px @ 300 DPI | 4x6photosize',
       twitterDescription:
         'Convertitore online gratuito per formato foto 5x7. Dimensioni esatte in cm, mm e pixel (1500 × 2100 px @ 300 DPI). 100% locale nel browser.',
     },
@@ -1733,7 +1733,7 @@ export const dict: Record<Lang, Photo5x7Copy> = {
         },
         {
           q: 'D: Esiste un convertitore online gratuito per foto 5x7?',
-          a: 'R: Sì. PrecisionPrint offre un convertitore 5x7 gratuito che funziona al 100% nel browser senza inviare file a nessun server.',
+          a: 'R: Sì. 4x6photosize offre un convertitore 5x7 gratuito che funziona al 100% nel browser senza inviare file a nessun server.',
         },
         {
           q: 'D: Qual è il rapporto d’aspetto di una foto 5x7?',

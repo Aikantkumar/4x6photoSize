@@ -62,11 +62,11 @@ export interface PhotoPassportCopy {
 export const dict: Record<Lang, PhotoPassportCopy> = {
   en: {
     meta: {
-      title: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI (2x2 inch photo size in pixels) | PrecisionPrint',
+      title: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI (2x2 inch photo size in pixels) | 4x6photosize',
       description: 'Free 2x2 passport photo size converter and maker. Get exact 2x2 inch photo size in cm (5.08 × 5.08 cm), mm (51 × 51 mm), and pixels (600 × 600 px @ 300 DPI). Online 2x2 photo size converter — private, in-browser, no server upload. Make passport photos for US, India, UK, Schengen, Canada, Australia.',
-      ogTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | PrecisionPrint',
+      ogTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Free online 2x2 passport photo size converter. 2x2 inch photo size in cm, mm, and pixels. Resize to exact 2x2 print dimensions (600 × 600 px @ 300 DPI). 100% private in-browser — no server upload.',
-      twitterTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | PrecisionPrint',
+      twitterTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Free online 2x2 passport photo size converter. 2x2 inch photo size in cm, mm, and pixels. Resize to exact 2x2 print dimensions (600 × 600 px @ 300 DPI). 100% private in-browser.',
     },
     standardsEyebrow: 'OFFICIAL US STATE DEPT & ICAO STANDARDS',
@@ -147,7 +147,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'Q: What is 2x2 photo size in pixels?', a: 'A: At the standard 300 DPI print resolution, 2x2 photo size in pixels is 600 × 600 px. For high-resolution digital submissions, use 1200 × 1200 px at 600 DPI.' },
       { q: 'Q: What is 2x2 photo size in cm?', a: 'A: 2x2 photo size in cm is 5.08 × 5.08 cm. In millimeters, that is 51 × 51 mm.' },
-      { q: 'Q: Is there a free 2x2 photo size converter online?', a: 'A: Yes. PrecisionPrint offers a free 2x2 photo size online converter that runs 100% in-browser. No images are uploaded to a server.' },
+      { q: 'Q: Is there a free 2x2 photo size converter online?', a: 'A: Yes. 4x6photosize offers a free 2x2 photo size online converter that runs 100% in-browser. No images are uploaded to a server.' },
       { q: 'Q: What is the aspect ratio of a 2x2 passport photo?', a: 'A: A 2x2 passport photo has a 1:1 square aspect ratio. It must be perfectly square with equal width and height.' },
       { q: 'Q: Can I print 2x2 passport photos on 4x6 paper?', a: 'A: Yes. Our studio offers a "6-UP ON 4X6 SHEET" option that puts six 2x2 passport photos on one 1800 × 1200 px 4x6 sheet. Print it as a regular 4x6 photo for under $0.50 and cut them out at home — saving over 95% versus paying $16.99 at a pharmacy desk.' },
       { q: 'Q: What DPI should I use for 2x2 passport photos?', a: 'A: Use 300 DPI (600 × 600 px) for physical prints. Use 600 DPI (1200 × 1200 px) for digital passport and visa submissions that require higher resolution.' },
@@ -169,11 +169,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   es: {
     meta: {
-      title: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI (51x51 mm) | PrecisiónPrint',
+      title: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: 'Conversor y creador gratuito de fotos de pasaporte 2x2. Obtén el tamaño exacto de foto 2x2 pulgadas en cm (5,08 × 5,08 cm), mm (51 × 51 mm) y píxeles (600 × 600 px @ 300 DPI). 100% privado en el navegador, sin subir archivos.',
-      ogTitle: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI | PrecisiónPrint',
+      ogTitle: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Conversor online gratuito de tamaño foto pasaporte 2x2 en cm, mm y píxeles (600 × 600 px @ 300 DPI). Privado en tu navegador.',
-      twitterTitle: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI | PrecisiónPrint',
+      twitterTitle: 'Conversor de Foto Pasaporte 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Conversor online gratuito de tamaño foto pasaporte 2x2 en cm, mm y píxeles. 100% privado en tu navegador.',
     },
     standardsEyebrow: 'ESTÁNDARES OFICIALES DEL DEPTO. DE ESTADO DE EE. UU. E OACI',
@@ -254,7 +254,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'P: ¿Cuál es el tamaño de foto 2x2 en píxeles?', a: 'R: A 300 DPI estándar para impresión, una foto 2x2 mide 600 × 600 px. Para envíos digitales de alta resolución, usa 1200 × 1200 px a 600 DPI.' },
       { q: 'P: ¿Cuál es el tamaño de foto 2x2 en cm?', a: 'R: En centímetros mide 5.08 × 5.08 cm, y en milímetros equivale a 51 × 51 mm.' },
-      { q: 'P: ¿Hay un conversor gratuito de foto 2x2 en línea?', a: 'R: Sí. PrecisiónPrint ofrece un conversor gratuito 100% en el navegador sin subir imágenes a ningún servidor.' },
+      { q: 'P: ¿Hay un conversor gratuito de foto 2x2 en línea?', a: 'R: Sí. 4x6photosize ofrece un conversor gratuito 100% en el navegador sin subir imágenes a ningún servidor.' },
       { q: 'P: ¿Cuál es la proporción de una foto pasaporte 2x2?', a: 'R: Tiene una relación de aspecto cuadrada 1:1, con ancho y alto idénticos.' },
       { q: 'P: ¿Puedo imprimir fotos 2x2 en papel 4x6?', a: 'R: Sí. Con la opción "6 EN HOJA 4X6" obtienes seis fotos 2x2 en una lámina de 1800 × 1200 px para imprimirla como foto 4x6 normal y ahorrar más del 95%.' },
       { q: 'P: ¿Qué DPI debo usar para fotos de pasaporte 2x2?', a: 'R: Usa 300 DPI (600 × 600 px) para copias impresas y 600 DPI (1200 × 1200 px) para portales digitales.' },
@@ -276,11 +276,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   ja: {
     meta: {
-      title: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI (51x51 mm) | 精密プリント',
+      title: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: '無料の2x2パスポート写真サイズ変換ツール。2x2インチの正確なcm (5.08 × 5.08 cm)、mm (51 × 51 mm)、ピクセル (600 × 600 px @ 300 DPI) を出力。サーバー送信なしの完全ブラウザ処理で米国・日本・欧州などの証明写真を作成。',
-      ogTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 精密プリント',
+      ogTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: '無料の2x2パスポート写真サイズ変換。cm、mm、pxを正確にリサイズ。100%ブラウザ完結でプライバシー保護。',
-      twitterTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 精密プリント',
+      twitterTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: '無料の2x2パスポート写真サイズ変換。600×600 px @ 300 DPI に即座に変換。',
     },
     standardsEyebrow: '米国国務省 & ICAO 公式規格',
@@ -361,7 +361,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'Q: 2x2 写真のピクセルサイズはいくつですか？', a: 'A: 標準的な300 DPI印刷では 600 × 600 px です。高解像度のオンライン提出には600 DPIの 1200 × 1200 px をご使用ください。' },
       { q: 'Q: 2x2 写真はセンチメートルで何cmですか？', a: 'A: 5.08 × 5.08 cm（ミリメートルでは 51 × 51 mm）です。' },
-      { q: 'Q: 無料で使えるオンライン2x2変換ツールはありますか？', a: 'A: はい。精密プリントの2x2変換ツールは完全無料・サーバー送信なしでブラウザ内動作します。' },
+      { q: 'Q: 無料で使えるオンライン2x2変換ツールはありますか？', a: 'A: はい。4x6photosizeの2x2変換ツールは完全無料・サーバー送信なしでブラウザ内動作します。' },
       { q: 'Q: 2x2パスポート写真のアスペクト比は？', a: 'A: 縦横が同じ 1:1 の正方形です。' },
       { q: 'Q: 4x6用紙に2x2写真を複数枚並べて印刷できますか？', a: 'A: はい。「4x6シートに6面配置」機能を使えば1800×1200 pxの4x6画像に6枚配置でき、通常の4x6プリント料金で印刷可能です。' },
       { q: 'Q: 何DPIで保存すべきですか？', a: 'A: 印刷用は 300 DPI (600 × 600 px)、高解像度デジタル提出用は 600 DPI (1200 × 1200 px) を推奨します。' },
@@ -383,11 +383,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   zh: {
     meta: {
-      title: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI (51x51 mm) | 精准印艺',
+      title: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: '免费在线 2x2 护照照片尺寸转换器与生成器。获取精确的 2x2 英寸厘米尺寸 (5.08 × 5.08 cm)、毫米 (51 × 51 mm) 及像素 (600 × 600 px @ 300 DPI)。100% 浏览器本地处理，无需上传服务器。',
-      ogTitle: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI | 精准印艺',
+      ogTitle: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: '免费在线 2x2 护照照片尺寸转换器，支持 600×600 px @ 300 DPI 及 4x6 排版 6 张导出，完全本地处理保护隐私。',
-      twitterTitle: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI | 精准印艺',
+      twitterTitle: '2x2 护照照片尺寸转换器 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: '免费在线 2x2 护照照片尺寸转换器，精确输出 600×600 px @ 300 DPI。',
     },
     standardsEyebrow: '美国国务院 & 国际民航组织 (ICAO) 官方标准',
@@ -468,7 +468,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: '问：2x2 照片是多少像素？', a: '答：在标准 300 DPI 冲印分辨率下为 600 × 600 px；高分辨率在线提交可使用 600 DPI 下的 1200 × 1200 px。' },
       { q: '问：2x2 照片是多少厘米？', a: '答：精确尺寸为 5.08 × 5.08 厘米，即 51 × 51 毫米。' },
-      { q: '问：有免费的在线 2x2 照片尺寸转换器吗？', a: '答：有的。精准印艺提供完全免费且 100% 浏览器本地运行的 2x2 转换器，照片不会上传至任何服务器。' },
+      { q: '问：有免费的在线 2x2 照片尺寸转换器吗？', a: '答：有的。4x6photosize提供完全免费且 100% 浏览器本地运行的 2x2 转换器，照片不会上传至任何服务器。' },
       { q: '问：2x2 护照照片的宽高比是多少？', a: '答：宽高比为 1:1 正方形，宽度与高度必须完全相等。' },
       { q: '问：可以在 4x6 相纸上打印 2x2 护照照片吗？', a: '答：可以。选择“4x6 画布排版 6 张”即可在一张 1800 × 1200 px 的 4x6 相纸上排列 6 张 2x2 照片，冲印后自行裁切即可。' },
       { q: '问：2x2 护照照片应该用多少 DPI？', a: '答：实体冲印使用 300 DPI (600 × 600 px)，高清晰度数字提交使用 600 DPI (1200 × 1200 px)。' },
@@ -490,11 +490,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   fr: {
     meta: {
-      title: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI (51x51 mm) | PrécisionPrint',
+      title: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: 'Convertisseur gratuit de photo passeport 2x2 pouces (5,08 × 5,08 cm / 51 × 51 mm) en pixels (600 × 600 px @ 300 DPI). Traitement 100% local dans le navigateur sans envoi serveur.',
-      ogTitle: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI | PrécisionPrint',
+      ogTitle: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Convertisseur en ligne gratuit format passeport 2x2 en cm, mm et pixels (600 × 600 px @ 300 DPI). 100% privé dans votre navigateur.',
-      twitterTitle: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI | PrécisionPrint',
+      twitterTitle: 'Convertisseur Photo Passeport 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Convertisseur en ligne gratuit format passeport 2x2 (600 × 600 px @ 300 DPI). 100% privé.',
     },
     standardsEyebrow: 'NORMES OFFICIELLES DÉP. D’ÉTAT US & OACI',
@@ -575,7 +575,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'Q : Quelle est la taille d’une photo 2x2 en pixels ?', a: 'R : À 300 DPI standard, une photo 2x2 mesure 600 × 600 px. Pour le dépôt numérique haute résolution, utilisez 1200 × 1200 px à 600 DPI.' },
       { q: 'Q : Quelle est la taille d’une photo 2x2 en cm ?', a: 'R : Elle mesure 5,08 × 5,08 cm, soit 51 × 51 mm.' },
-      { q: 'Q : Existe-t-il un convertisseur 2x2 gratuit en ligne ?', a: 'R : Oui, PrécisionPrint propose un convertisseur 100% gratuit et local dans votre navigateur, sans envoi sur serveur.' },
+      { q: 'Q : Existe-t-il un convertisseur 2x2 gratuit en ligne ?', a: 'R : Oui, 4x6photosize propose un convertisseur 100% gratuit et local dans votre navigateur, sans envoi sur serveur.' },
       { q: 'Q : Quel est le ratio d’une photo passeport 2x2 ?', a: 'R : C’est un carré parfait au ratio 1:1.' },
       { q: 'Q : Peut-on imprimer des photos 2x2 sur papier 4x6 ?', a: 'R : Oui, notre option « 6 SUR PLANCHE 4X6 » place six photos 2x2 sur une feuille 1800 × 1200 px à imprimer comme un tirage 4x6 ordinaire.' },
       { q: 'Q : Quel DPI utiliser pour une photo passeport 2x2 ?', a: 'R : 300 DPI (600 × 600 px) pour l’impression et 600 DPI (1200 × 1200 px) pour les portails numériques.' },
@@ -597,11 +597,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   de: {
     meta: {
-      title: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI (51x51 mm) | PräzisionPrint',
+      title: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: 'Kostenloser 2x2 Passbild-Konverter. Exakte 2x2 Zoll Maße in cm (5,08 × 5,08 cm), mm (51 × 51 mm) und Pixel (600 × 600 px @ 300 DPI). 100% privat im Browser ohne Server-Upload.',
-      ogTitle: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI | PräzisionPrint',
+      ogTitle: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Kostenloser Online-Konverter für 2x2 Passbilder in cm, mm und Pixel (600 × 600 px @ 300 DPI). 100% lokal im Browser.',
-      twitterTitle: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI | PräzisionPrint',
+      twitterTitle: '2x2 Passbild-Format Konverter — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Kostenloser Online-Konverter für 2x2 Passbilder (600 × 600 px @ 300 DPI). 100% privat.',
     },
     standardsEyebrow: 'OFFIZIELLE US-AUSSENMINISTERIUM & ICAO-NORMEN',
@@ -682,7 +682,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'F: Wie groß ist ein 2x2 Foto in Pixeln?', a: 'A: Bei 300 DPI Druckauflösung entspricht es 600 × 600 px, bei 600 DPI 1200 × 1200 px.' },
       { q: 'F: Wie groß ist 2x2 in cm?', a: 'A: Exakt 5,08 × 5,08 cm bzw. 51 × 51 mm.' },
-      { q: 'F: Gibt es einen kostenlosen 2x2 Online-Konverter?', a: 'A: Ja, PräzisionPrint arbeitet kostenlos und 100% lokal im Browser ohne Server-Upload.' },
+      { q: 'F: Gibt es einen kostenlosen 2x2 Online-Konverter?', a: 'A: Ja, 4x6photosize arbeitet kostenlos und 100% lokal im Browser ohne Server-Upload.' },
       { q: 'F: Welches Seitenverhältnis hat ein 2x2 Passbild?', a: 'A: Ein exaktes 1:1 Quadrat.' },
       { q: 'F: Kann ich 2x2 Passbilder auf 4x6 Papier drucken?', a: 'A: Ja, unsere Option „6-FACH AUF 4X6-BOGEN“ platziert sechs 2x2 Fotos auf einem 1800 × 1200 px Blatt.' },
       { q: 'F: Welche DPI-Zahl sollte ich wählen?', a: 'A: 300 DPI (600 × 600 px) für Abzüge und 600 DPI (1200 × 1200 px) für digitale Einreichungen.' },
@@ -704,11 +704,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   pt: {
     meta: {
-      title: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI (51x51 mm) | PrecisãoPrint',
+      title: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: 'Conversor gratuito de foto de passaporte 2x2. Obtenha o tamanho exato em cm (5,08 × 5,08 cm), mm (51 × 51 mm) e pixels (600 × 600 px @ 300 DPI). 100% privado no navegador.',
-      ogTitle: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI | PrecisãoPrint',
+      ogTitle: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Conversor online gratuito de tamanho foto passaporte 2x2 em cm, mm e pixels (600 × 600 px @ 300 DPI). 100% privado.',
-      twitterTitle: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI | PrecisãoPrint',
+      twitterTitle: 'Conversor de Foto Passaporte 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Conversor online gratuito de foto passaporte 2x2 (600 × 600 px @ 300 DPI). 100% privado.',
     },
     standardsEyebrow: 'PADRÕES OFICIAIS DO DEP. DE ESTADO DOS EUA E OACI',
@@ -789,7 +789,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'P: Qual é o tamanho da foto 2x2 em pixels?', a: 'R: A 300 DPI padrão para impressão, é 600 × 600 px. Para envio digital em alta resolução, use 1200 × 1200 px a 600 DPI.' },
       { q: 'P: Qual é o tamanho da foto 2x2 em cm?', a: 'R: É 5,08 × 5,08 cm (51 × 51 mm).' },
-      { q: 'P: Existe um conversor gratuito de foto 2x2 online?', a: 'R: Sim, o PrecisãoPrint funciona 100% no navegador sem enviar imagens para servidores.' },
+      { q: 'P: Existe um conversor gratuito de foto 2x2 online?', a: 'R: Sim, o 4x6photosize funciona 100% no navegador sem enviar imagens para servidores.' },
       { q: 'P: Qual é a proporção de uma foto passaporte 2x2?', a: 'R: Proporção quadrada 1:1, com largura e altura iguais.' },
       { q: 'P: Posso imprimir fotos 2x2 em papel 4x6?', a: 'R: Sim, a opção "6 EM FOLHA 4X6" gera uma folha 1800 × 1200 px com seis fotos 2x2 para impressão comum.' },
       { q: 'P: Qual DPI devo usar?', a: 'R: 300 DPI (600 × 600 px) para impressão física e 600 DPI (1200 × 1200 px) para envios digitais.' },
@@ -811,11 +811,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   ko: {
     meta: {
-      title: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI (51x51 mm) | 정밀프린트',
+      title: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: '무료 2x2 여권 사진 크기 변환기. 정확한 2x2 인치 cm(5.08 × 5.08 cm), mm(51 × 51 mm) 및 픽셀(600 × 600 px @ 300 DPI) 변환. 서버 업로드 없이 브라우저에서 100% 비공개 처리.',
-      ogTitle: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI | 정밀프린트',
+      ogTitle: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: '무료 온라인 2x2 여권 사진 크기 변환기. cm, mm, 픽셀(600 × 600 px @ 300 DPI) 정확히 변환.',
-      twitterTitle: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI | 정밀프린트',
+      twitterTitle: '2x2 여권 사진 크기 변환기 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: '무료 온라인 2x2 여권 사진 크기 변환기 (600 × 600 px @ 300 DPI).',
     },
     standardsEyebrow: '미국 국무부 및 ICAO 공식 규격',
@@ -896,7 +896,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'Q: 2x2 사진의 픽셀 크기는 얼마인가요?', a: 'A: 표준 300 DPI 인화 시 600 × 600 px이며, 고해상도 온라인 제출용은 600 DPI 기준 1200 × 1200 px입니다.' },
       { q: 'Q: 2x2 사진은 몇 cm인가요?', a: 'A: 5.08 × 5.08 cm이며 밀리미터로는 51 × 51 mm입니다.' },
-      { q: 'Q: 무료 온라인 2x2 사진 변환기가 있나요?', a: 'A: 네, 정밀프린트는 서버 업로드 없이 브라우저에서 100% 무료로 작동하는 2x2 변환기를 제공합니다.' },
+      { q: 'Q: 무료 온라인 2x2 사진 변환기가 있나요?', a: 'A: 네, 4x6photosize는 서버 업로드 없이 브라우저에서 100% 무료로 작동하는 2x2 변환기를 제공합니다.' },
       { q: 'Q: 2x2 여권 사진의 종횡비는 무엇인가요?', a: 'A: 가로와 세로가 같은 1:1 정사각형 비율입니다.' },
       { q: 'Q: 4x6 인화지에 2x2 여권 사진을 인쇄할 수 있나요?', a: 'A: 네. "4x6 시트에 6장 배치" 옵션으로 1800 × 1200 px 한 장에 6장을 배치해 저렴하게 인화할 수 있습니다.' },
       { q: 'Q: 몇 DPI를 사용해야 하나요?', a: 'A: 실물 인화는 300 DPI (600 × 600 px), 디지털 제출은 600 DPI (1200 × 1200 px)를 권장합니다.' },
@@ -918,11 +918,11 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
 
   it: {
     meta: {
-      title: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI (51x51 mm) | PrecisionePrint',
+      title: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
       description: 'Convertitore gratuito di foto passaporto 2x2. Ottieni le dimensioni esatte in cm (5,08 × 5,08 cm), mm (51 × 51 mm) e pixel (600 × 600 px @ 300 DPI). 100% privato nel browser senza caricamento su server.',
-      ogTitle: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI | PrecisionePrint',
+      ogTitle: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Convertitore online gratuito per foto passaporto 2x2 in cm, mm e pixel (600 × 600 px @ 300 DPI). 100% privato nel browser.',
-      twitterTitle: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI | PrecisionePrint',
+      twitterTitle: 'Convertitore Formato Foto Passaporto 2x2 — 600x600 px @ 300 DPI | 4x6photosize',
       twitterDescription: 'Convertitore online gratuito per foto passaporto 2x2 (600 × 600 px @ 300 DPI). 100% privato.',
     },
     standardsEyebrow: 'STANDARD UFFICIALI DIP. DI STATO USA E ICAO',
@@ -1003,7 +1003,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     faqs: [
       { q: 'D: Qual è la dimensione di una foto 2x2 in pixel?', a: 'R: A 300 DPI standard per la stampa è 600 × 600 px. Per invii digitali ad alta risoluzione usa 1200 × 1200 px a 600 DPI.' },
       { q: 'D: Qual è la dimensione 2x2 in cm?', a: 'R: Misura 5,08 × 5,08 cm, pari a 51 × 51 mm.' },
-      { q: 'D: Esiste un convertitore gratuito 2x2 online?', a: 'R: Sì, PrecisionePrint offre un convertitore gratuito 100% nel browser senza inviare immagini ai server.' },
+      { q: 'D: Esiste un convertitore gratuito 2x2 online?', a: 'R: Sì, 4x6photosize offre un convertitore gratuito 100% nel browser senza inviare immagini ai server.' },
       { q: 'D: Qual è il rapporto d’aspetto di una foto passaporto 2x2?', a: 'R: È un quadrato perfetto 1:1.' },
       { q: 'D: Posso stampare foto 2x2 su carta 4x6?', a: 'R: Sì, l’opzione "6 SU FOGLIO 4X6" dispone sei foto 2x2 su un foglio 1800 × 1200 px.' },
       { q: 'D: Quale DPI usare per le foto passaporto 2x2?', a: 'R: 300 DPI (600 × 600 px) per la stampa fisica e 600 DPI (1200 × 1200 px) per i portali digitali.' },

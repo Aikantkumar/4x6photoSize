@@ -38,11 +38,11 @@ export interface PrintSizesCopy {
 export const dict: Record<Lang, PrintSizesCopy> = {
   en: {
     meta: {
-      title: 'Commercial Print Sizes & Bleed Calculator — PrecisionPrint',
+      title: 'Commercial Print Sizes & Bleed Calculator — 4x6photosize',
       description: 'Complete reference guide to commercial print sizes, trim dimensions, bleed specs, and safe margins. Business cards, postcards, flyers, brochures, posters, banners & EDDM. Free prepress measurement tools.',
-      ogTitle: 'Commercial Print Sizes & Bleed — PrecisionPrint',
+      ogTitle: 'Commercial Print Sizes & Bleed — 4x6photosize',
       ogDescription: 'Commercial print sizes, trim dimensions, bleed specs, and safe margins for prepress setup. Business cards, postcards, flyers, brochures, posters & EDDM.',
-      twitterTitle: 'Commercial Print Sizes & Bleed — PrecisionPrint',
+      twitterTitle: 'Commercial Print Sizes & Bleed — 4x6photosize',
       twitterDescription: 'Reference guide to commercial print sizes, bleed specifications, and prepress measurements. Business cards, postcards, flyers, posters & EDDM.',
     },
     eyebrow: 'COMMERCIAL PRINT SIZES',
@@ -73,11 +73,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   es: {
     meta: {
-      title: 'Tamaños de Impresión Comercial y Calculadora de Sangrado — PrecisiónPrint',
+      title: 'Tamaños de Impresión Comercial y Calculadora de Sangrado — 4x6photosize',
       description: 'Guía de referencia completa sobre tamaños de impresión comercial, dimensiones de corte, especificaciones de sangrado y márgenes seguros. Tarjetas de visita, postales, folletos, dípticos, pósters, pancartas y EDDM.',
-      ogTitle: 'Tamaños de Impresión Comercial y Sangrado — PrecisiónPrint',
+      ogTitle: 'Tamaños de Impresión Comercial y Sangrado — 4x6photosize',
       ogDescription: 'Tamaños de impresión comercial, dimensiones de corte, especificaciones de sangrado y márgenes seguros para preimpresión.',
-      twitterTitle: 'Tamaños de Impresión Comercial y Sangrado — PrecisiónPrint',
+      twitterTitle: 'Tamaños de Impresión Comercial y Sangrado — 4x6photosize',
       twitterDescription: 'Guía de referencia de tamaños de impresión comercial, especificaciones de sangrado y mediciones de preimpresión.',
     },
     eyebrow: 'TAMAÑOS DE IMPRESIÓN COMERCIAL',
@@ -108,11 +108,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   ja: {
     meta: {
-      title: '商業印刷サイズと塗り足し計算機 — 精密プリント',
+      title: '商業印刷サイズと塗り足し計算機 — 4x6photosize',
       description: '商業印刷サイズ、トリム寸法、塗り足し仕様、安全マージンの完全リファレンスガイド。名刺、ハガキ、チラシ、パンフレット、ポスター、バナー、EDDM。',
-      ogTitle: '商業印刷サイズと塗り足し — 精密プリント',
+      ogTitle: '商業印刷サイズと塗り足し — 4x6photosize',
       ogDescription: '商業印刷サイズ、トリム寸法、塗り足し仕様、安全マージンのプリプレス参照ガイド。',
-      twitterTitle: '商業印刷サイズと塗り足し — 精密プリント',
+      twitterTitle: '商業印刷サイズと塗り足し — 4x6photosize',
       twitterDescription: '商業印刷サイズ、塗り足し仕様、プリプレス測定のリファレンスガイド。',
     },
     eyebrow: '商業印刷サイズ',
@@ -143,11 +143,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   zh: {
     meta: {
-      title: '商业印刷尺寸与出血计算器 — 精准印艺',
+      title: '商业印刷尺寸与出血计算器 — 4x6photosize',
       description: '商业印刷尺寸、裁切尺寸、出血规格和安全边距的完整参考指南。名片、明信片、传单、折页、海报、横幅与EDDM。',
-      ogTitle: '商业印刷尺寸与出血 — 精准印艺',
+      ogTitle: '商业印刷尺寸与出血 — 4x6photosize',
       ogDescription: '商业印刷尺寸、裁切尺寸、出血规格和安全边距的印前参考指南。',
-      twitterTitle: '商业印刷尺寸与出血 — 精准印艺',
+      twitterTitle: '商业印刷尺寸与出血 — 4x6photosize',
       twitterDescription: '商业印刷尺寸、出血规格和印前测量的参考指南。',
     },
     eyebrow: '商业印刷尺寸',
@@ -178,11 +178,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   fr: {
     meta: {
-      title: 'Formats d’Impression Commercial et Calculateur de Fond Perdu — PrécisionPrint',
+      title: 'Formats d’Impression Commercial et Calculateur de Fond Perdu — 4x6photosize',
       description: 'Guide de référence complet des formats d’impression commercial, dimensions de coupe, spécifications de fond perdu et marges de sécurité. Cartes de visite, cartes postales, flyers, brochures, affiches, bannières & EDDM.',
-      ogTitle: 'Formats d’Impression Commercial et Fond Perdu — PrécisionPrint',
+      ogTitle: 'Formats d’Impression Commercial et Fond Perdu — 4x6photosize',
       ogDescription: 'Formats d’impression commercial, dimensions de coupe, spécifications de fond perdu et marges de sécurité pour la prépresse.',
-      twitterTitle: 'Formats d’Impression Commercial et Fond Perdu — PrécisionPrint',
+      twitterTitle: 'Formats d’Impression Commercial et Fond Perdu — 4x6photosize',
       twitterDescription: 'Guide de référence des formats d’impression commercial, spécifications de fond perdu et mesures prépresse.',
     },
     eyebrow: 'FORMATS D’IMPRESSION COMMERCIAL',
@@ -213,11 +213,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   de: {
     meta: {
-      title: 'Kommerzielle Druckformate & Beschnitt-Rechner — PräzisionPrint',
+      title: 'Kommerzielle Druckformate & Beschnitt-Rechner — 4x6photosize',
       description: 'Vollständiges Referenzhandbuch für kommerzielle Druckformate, Beschnittmaße, Sicherheitsränder und Vorstufenangaben. Visitenkarten, Postkarten, Flyer, Broschüren, Poster, Banner & EDDM.',
-      ogTitle: 'Kommerzielle Druckformate & Beschnitt — PräzisionPrint',
+      ogTitle: 'Kommerzielle Druckformate & Beschnitt — 4x6photosize',
       ogDescription: 'Kommerzielle Druckformate, Beschnittmaße und Sicherheitsränder für die Druckvorstufe.',
-      twitterTitle: 'Kommerzielle Druckformate & Beschnitt — PräzisionPrint',
+      twitterTitle: 'Kommerzielle Druckformate & Beschnitt — 4x6photosize',
       twitterDescription: 'Referenzhandbuch für kommerzielle Druckformate, Beschnittspezifikationen und Vorstufenmessungen.',
     },
     eyebrow: 'KOMMERZIELLE DRUCKFORMATE',
@@ -248,11 +248,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   pt: {
     meta: {
-      title: 'Tamanhos de Impressão Comercial e Calculadora de Sangria — PrecisãoPrint',
+      title: 'Tamanhos de Impressão Comercial e Calculadora de Sangria — 4x6photosize',
       description: 'Guia de referência completo sobre tamanhos de impressão comercial, dimensões de corte, especificações de sangria e margens seguras. Cartões de visita, postais, folhetos, catálogos, pôsteres, banners e EDDM.',
-      ogTitle: 'Tamanhos de Impressão Comercial e Sangria — PrecisãoPrint',
+      ogTitle: 'Tamanhos de Impressão Comercial e Sangria — 4x6photosize',
       ogDescription: 'Tamanhos de impressão comercial, dimensões de corte, especificações de sangria e margens seguras para pré-impressão.',
-      twitterTitle: 'Tamanhos de Impressão Comercial e Sangria — PrecisãoPrint',
+      twitterTitle: 'Tamanhos de Impressão Comercial e Sangria — 4x6photosize',
       twitterDescription: 'Guia de referência sobre tamanhos de impressão comercial, especificações de sangria e medições de pré-impressão.',
     },
     eyebrow: 'TAMANHOS DE IMPRESSÃO COMERCIAL',
@@ -283,11 +283,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   ko: {
     meta: {
-      title: '상업 인쇄 규격과 도련 계산기 — 정밀프린트',
+      title: '상업 인쇄 규격과 도련 계산기 — 4x6photosize',
       description: '상업 인쇄 규격, 재단 크기, 도련 여백, 안전 영역에 대한 전체 참조 가이드. 명함, 엽서, 전단지, 브로슈어, 포스터, 배너 및 EDDM.',
-      ogTitle: '상업 인쇄 규격과 도련 — 정밀프린트',
+      ogTitle: '상업 인쇄 규격과 도련 — 4x6photosize',
       ogDescription: '상업 인쇄 규격, 재단 크기, 도련 여백 및 안전 영역을 위한 프리프레스 참조 가이드.',
-      twitterTitle: '상업 인쇄 규격과 도련 — 정밀프린트',
+      twitterTitle: '상업 인쇄 규격과 도련 — 4x6photosize',
       twitterDescription: '상업 인쇄 규격, 도련 사양 및 프리프레스 측정 참조 가이드.',
     },
     eyebrow: '상업 인쇄 규격',
@@ -318,11 +318,11 @@ export const dict: Record<Lang, PrintSizesCopy> = {
   },
   it: {
     meta: {
-      title: 'Formati di Stampa Commerciale e Calcolatore di Abbondanza — PrecisionePrint',
+      title: 'Formati di Stampa Commerciale e Calcolatore di Abbondanza — 4x6photosize',
       description: 'Guida di riferimento completa per formati di stampa commerciale, dimensioni di taglio, specifiche di abbondanza e margini di sicurezza. Biglietti da visita, cartoline, volantini, brochure, poster, banner & EDDM.',
-      ogTitle: 'Formati di Stampa Commerciale e Abbondanza — PrecisionePrint',
+      ogTitle: 'Formati di Stampa Commerciale e Abbondanza — 4x6photosize',
       ogDescription: 'Formati di stampa commerciale, dimensioni di taglio, specifiche di abbondanza e margini di sicurezza per la prestampa.',
-      twitterTitle: 'Formati di Stampa Commerciale e Abbondanza — PrecisionePrint',
+      twitterTitle: 'Formati di Stampa Commerciale e Abbondanza — 4x6photosize',
       twitterDescription: 'Guida di riferimento per formati di stampa commerciale, specifiche di abbondanza e misurazioni prestampa.',
     },
     eyebrow: 'FORMATI DI STAMPA COMMERCIALE',

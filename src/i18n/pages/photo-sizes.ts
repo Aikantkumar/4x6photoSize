@@ -97,11 +97,11 @@ export interface PhotoSizesCopy {
 export const dict: Record<Lang, PhotoSizesCopy> = {
   en: {
     meta: {
-      title: 'Photo Sizes Reference Library: Dimensions, Pixels & Aspect Ratios | PrecisionPrint',
+      title: 'Photo Sizes Reference Library: Dimensions, Pixels & Aspect Ratios | 4x6photosize',
       description: 'Authoritative, verified photo print size reference guide. Exact pixel dimensions at 300, 150, and 600 DPI, sensor aspect ratio compatibility (3:2 vs 4:3), and ICAO biometric standards.',
-      ogTitle: 'Photo Sizes Reference Library — PrecisionPrint',
+      ogTitle: 'Photo Sizes Reference Library — 4x6photosize',
       ogDescription: 'Verified photo print sizes with exact pixel dimensions at 300, 150, and 600 DPI, sensor crop analysis, and biometric passport standards.',
-      twitterTitle: 'Photo Sizes Reference Library — PrecisionPrint',
+      twitterTitle: 'Photo Sizes Reference Library — 4x6photosize',
       twitterDescription: 'Complete photo size reference: dimensions, pixels at 300/150/600 DPI, aspect ratios, and sensor crop behavior.',
     },
     eyebrow: 'CANONICAL REFERENCE • STANDARDS AUDITED 2026',
@@ -200,11 +200,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   es: {
     meta: {
-      title: 'Biblioteca de Referencia de Tamaños de Foto: Dimensiones, Píxeles y Relaciones de Aspecto | PrecisiónPrint',
+      title: 'Biblioteca de Referencia de Tamaños de Foto: Dimensiones, Píxeles y Relaciones de Aspecto | 4x6photosize',
       description: 'Guía de referencia autoritativa y verificada de tamaños de impresión fotográfica. Dimensiones exactas en píxeles a 300, 150 y 600 DPI, compatibilidad de relación de aspecto del sensor (3:2 vs 4:3) y estándares biométricos ICAO.',
-      ogTitle: 'Biblioteca de Referencia de Tamaños de Foto — PrecisiónPrint',
+      ogTitle: 'Biblioteca de Referencia de Tamaños de Foto — 4x6photosize',
       ogDescription: 'Tamaños de impresión fotográfica verificados con dimensiones exactas en píxeles a 300, 150 y 600 DPI, análisis de recorte de sensor y estándares biométricos de pasaporte.',
-      twitterTitle: 'Biblioteca de Referencia de Tamaños de Foto — PrecisiónPrint',
+      twitterTitle: 'Biblioteca de Referencia de Tamaños de Foto — 4x6photosize',
       twitterDescription: 'Referencia completa de tamaño de foto: dimensiones, píxeles a 300/150/600 DPI, relaciones de aspecto y comportamiento de recorte de sensor.',
     },
     eyebrow: 'REFERENCIA CANÓNICA • ESTÁNDARES AUDITADOS 2026',
@@ -303,11 +303,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   ja: {
     meta: {
-      title: '写真サイズリファレンスライブラリ: 寸法、ピクセル、アスペクト比 | 精密プリント',
+      title: '写真サイズリファレンスライブラリ: 寸法、ピクセル、アスペクト比 | 4x6photosize',
       description: '権威ある検証済みの写真プリントサイズリファレンスガイド。300, 150, 600 DPIの正確なピクセル寸法、センサーアスペクト比互換性 (3:2 vs 4:3)、ICAOバイオメトリック基準。',
-      ogTitle: '写真サイズリファレンスライブラリ — 精密プリント',
+      ogTitle: '写真サイズリファレンスライブラリ — 4x6photosize',
       ogDescription: '検証済みの写真プリントサイズ。300, 150, 600 DPIの正確なピクセル寸法、センサー切り抜き分析、バイオメトリックパスポート基準。',
-      twitterTitle: '写真サイズリファレンスライブラリ — 精密プリント',
+      twitterTitle: '写真サイズリファレンスライブラリ — 4x6photosize',
       twitterDescription: '写真サイズの完全なリファレンス：寸法、300/150/600 DPIのピクセル数、アスペクト比、センサー切り抜き動作。',
     },
     eyebrow: '正規リファレンス • 2026年監査済み規格',
@@ -406,11 +406,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   zh: {
     meta: {
-      title: '照片尺寸参考库: 尺寸、像素与宽高比 | 精准印艺',
+      title: '照片尺寸参考库: 尺寸、像素与宽高比 | 4x6photosize',
       description: '权威、已验证的照片印刷尺寸参考指南。300、150、600 DPI的精确像素尺寸、传感器宽高比兼容性 (3:2 vs 4:3)、ICAO生物识别标准。',
-      ogTitle: '照片尺寸参考库 — 精准印艺',
+      ogTitle: '照片尺寸参考库 — 4x6photosize',
       ogDescription: '已验证的照片印刷尺寸，支持300、150、600 DPI的精确像素尺寸、传感器裁切分析与生物识别护照标准。',
-      twitterTitle: '照片尺寸参考库 — 精准印艺',
+      twitterTitle: '照片尺寸参考库 — 4x6photosize',
       twitterDescription: '照片尺寸完整参考：尺寸、300/150/600 DPI像素、宽高比与传感器裁切行为。',
     },
     eyebrow: '标准参考 • 2026年已审计标准',
@@ -509,11 +509,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   fr: {
     meta: {
-      title: 'Bibliothèque de Référence des Formats Photo : Dimensions, Pixels & Rapports d’Aspect | PrécisionPrint',
+      title: 'Bibliothèque de Référence des Formats Photo : Dimensions, Pixels & Rapports d’Aspect | 4x6photosize',
       description: 'Guide de référence faisant autorité, taille photo vérifiée. Dimensions en pixels exactes à 300, 150 et 600 DPI, compatibilité du rapport d’aspect capteur (3:2 vs 4:3), et normes biométriques ICAO.',
-      ogTitle: 'Bibliothèque de Référence des Formats Photo — PrécisionPrint',
+      ogTitle: 'Bibliothèque de Référence des Formats Photo — 4x6photosize',
       ogDescription: 'Formats photo imprimés vérifiés avec dimensions en pixels exactes à 300, 150 et 600 DPI, analyse de recadrage capteur et standards biométriques de passeport.',
-      twitterTitle: 'Bibliothèque de Référence des Formats Photo — PrécisionPrint',
+      twitterTitle: 'Bibliothèque de Référence des Formats Photo — 4x6photosize',
       twitterDescription: 'Référence complète des formats photo : dimensions, pixels à 300/150/600 DPI, rapports d’aspect et comportement de recadrage capteur.',
     },
     eyebrow: 'RÉFÉRENCE CANONIQUE • NORMES AUDITÉES 2026',
@@ -612,11 +612,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   de: {
     meta: {
-      title: 'Fotoformat-Referenzbibliothek: Maße, Pixel & Seitenverhältnisse | PräzisionPrint',
+      title: 'Fotoformat-Referenzbibliothek: Maße, Pixel & Seitenverhältnisse | 4x6photosize',
       description: 'Maßgeblicher, geprüfter Referenzleitfaden für Fotoabzugsformate. Exakte Pixelmaße bei 300, 150 und 600 DPI, Kamerasensor-Seitenverhältniskompatibilität (3:2 vs 4:3) und ICAO-Biometrienormen.',
-      ogTitle: 'Fotoformat-Referenzbibliothek — PräzisionPrint',
+      ogTitle: 'Fotoformat-Referenzbibliothek — 4x6photosize',
       ogDescription: 'Geprüfte Fotoabzugsformate mit exakten Pixelmaßen bei 300, 150 und 600 DPI, Sensor-Beschnittanalyse und biometrische Passnormen.',
-      twitterTitle: 'Fotoformat-Referenzbibliothek — PräzisionPrint',
+      twitterTitle: 'Fotoformat-Referenzbibliothek — 4x6photosize',
       twitterDescription: 'Komplette Fotoformat-Referenz: Maße, Pixel bei 300/150/600 DPI, Seitenverhältnisse und Sensor-Beschnittverhalten.',
     },
     eyebrow: 'KANANISCHES REFERENZWERK • 2026 GEPRÜFTE NORMEN',
@@ -715,11 +715,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   pt: {
     meta: {
-      title: 'Biblioteca de Referência de Tamanhos de Foto: Dimensões, Pixels e Proporções | PrecisãoPrint',
+      title: 'Biblioteca de Referência de Tamanhos de Foto: Dimensões, Pixels e Proporções | 4x6photosize',
       description: 'Guia de referência autoritativo e verificado de tamanhos de impressão fotográfica. Dimensões exatas em pixels a 300, 150 e 600 DPI, compatibilidade de proporção do sensor (3:2 vs 4:3) e padrões biométricos ICAO.',
-      ogTitle: 'Biblioteca de Referência de Tamanhos de Foto — PrecisãoPrint',
+      ogTitle: 'Biblioteca de Referência de Tamanhos de Foto — 4x6photosize',
       ogDescription: 'Tamanhos de impressão fotográfica verificados com dimensões exatas em pixels a 300, 150 e 600 DPI, análise de corte do sensor e padrões biométricos de passaporte.',
-      twitterTitle: 'Biblioteca de Referência de Tamanhos de Foto — PrecisãoPrint',
+      twitterTitle: 'Biblioteca de Referência de Tamanhos de Foto — 4x6photosize',
       twitterDescription: 'Referência completa de tamanho de foto: dimensões, pixels a 300/150/600 DPI, proporções e comportamento de corte do sensor.',
     },
     eyebrow: 'REFERÊNCIA CANÔNICA • PADRÕES AUDITADOS 2026',
@@ -818,11 +818,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   ko: {
     meta: {
-      title: '사진 크기 참조 라이브러리: 치수, 픽셀 및 비율 | 정밀프린트',
+      title: '사진 크기 참조 라이브러리: 치수, 픽셀 및 비율 | 4x6photosize',
       description: '권위 있는 검증된 사진 인화 크기 참조 가이드. 300, 150, 600 DPI의 정확한 픽셀 치수, 카메라 센서 비율 호환성 (3:2 vs 4:3), ICAO 생체 인식 표준.',
-      ogTitle: '사진 크기 참조 라이브러리 — 정밀프린트',
+      ogTitle: '사진 크기 참조 라이브러리 — 4x6photosize',
       ogDescription: '검증된 사진 인화 크기. 300, 150, 600 DPI의 정확한 픽셀 치수, 센서 크롭 분석 및 여권 생체 인식 표준.',
-      twitterTitle: '사진 크기 참조 라이브러리 — 정밀프린트',
+      twitterTitle: '사진 크기 참조 라이브러리 — 4x6photosize',
       twitterDescription: '사진 크기 완전 참조: 치수, 300/150/600 DPI 픽셀, 비율 및 센서 크롭 동작.',
     },
     eyebrow: '정규 참조 • 2026년 감사 완료 표준',
@@ -921,11 +921,11 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
   },
   it: {
     meta: {
-      title: 'Biblioteca di Riferimento Formati Foto: Dimensioni, Pixel & Rapporti | PrecisionePrint',
+      title: 'Biblioteca di Riferimento Formati Foto: Dimensioni, Pixel & Rapporti | 4x6photosize',
       description: 'Guida di riferimento autorevole e verificata per formati di stampa fotografica. Dimensioni pixel esatte a 300, 150 e 600 DPI, compatibilità rapporto sensore (3:2 vs 4:3) e standard biometrici ICAO.',
-      ogTitle: 'Biblioteca di Riferimento Formati Foto — PrecisionePrint',
+      ogTitle: 'Biblioteca di Riferimento Formati Foto — 4x6photosize',
       ogDescription: 'Formati di stampa fotografica verificati con dimensioni pixel esatte a 300, 150 e 600 DPI, analisi ritaglio sensore e standard biometrici per passaporto.',
-      twitterTitle: 'Biblioteca di Riferimento Formati Foto — PrecisionePrint',
+      twitterTitle: 'Biblioteca di Riferimento Formati Foto — 4x6photosize',
       twitterDescription: 'Referenza completa formati foto: dimensioni, pixel a 300/150/600 DPI, rapporti e comportamento di ritaglio sensore.',
     },
     eyebrow: 'RIFERIMENTO CANONICO • STANDARD VERIFICATI 2026',
