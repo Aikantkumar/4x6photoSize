@@ -4,6 +4,7 @@ export const getStaticPaths = getLocaleStaticPaths;
 import { getLangFromUrl, getDict } from '../../../i18n/utils';
 import { dict as photoSizesDict } from '../../../i18n/pages/photo-sizes';
 import Layout from '../../../layouts/Layout.astro';
+import { passports } from '../../../data/passports';
 
 const lang = getLangFromUrl(Astro.url);
 const copy = getDict(photoSizesDict, lang);
@@ -375,13 +376,13 @@ const sensorAspectRatios = [
     name: '3:2 (1.50)',
     cameras: '35mm Film, Full-Frame DSLRs (Sony, Canon, Nikon), APS-C Cameras',
     perfectFit: '4x6, 12x18, 16x24, 20x30, 24x36',
-    cropNote: 'Fits 4x6 without 1 single pixel cropped. Loses 16.7% height on 8x10 prints.'
+    cropNote: 'Fits 4x6 without 1 single pixel cropped. Loses 16.7% of the long side on 8x10 prints.'
   },
   {
     name: '4:3 (1.33)',
     cameras: 'Apple iPhone, iPad, Android Phones (default), Micro Four Thirds (Olympus, Panasonic)',
-    perfectFit: '4D (4x5.33 in), 8.5x11, 18x24 (Arch C)',
-    cropNote: 'Needs ~11.1% crop on 4x6 snapshot prints. Nearly identical to 8x10 (only 6.25% crop).'
+    perfectFit: '4D (4x5.33 in), 18x24 (Arch C)',
+    cropNote: 'Needs ~11.1% crop on 4x6 snapshot prints. Nearly identical to 8x10 (only 6.25% crop). US Letter (8.5×11 in, 1:1.294) is not 4:3 (1:1.333); needs ~3% crop.'
   },
   {
     name: '16:9 (1.78)',
@@ -397,11 +398,20 @@ const sensorAspectRatios = [
   }
 ];
 
+/** Optical acuity limit: DPI ≈ 3438 ÷ viewing distance (inches).
+    Returns a range string "high – low DPI" for a distance span, or a single value.
+    Nearer distance => higher required DPI. */
+function opticalLimit(inches: number | { lo: number; hi: number }): string {
+  const dpi = (d: number) => Math.round(3438 / d);
+  if (typeof inches === 'number') return `${dpi(inches)} DPI`;
+  return `${dpi(inches.lo)} – ${dpi(inches.hi)} DPI`;
+}
+
 const viewingDistances = [
-  { distance: '10 – 12 inches (25 – 30 cm)', context: 'Handheld photo album, 4x6 snapshot, smartphone screen', minDPI: '300 DPI', targetPPI: '300 – 600 PPI' },
-  { distance: '2 – 3 feet (0.6 – 1.0 m)', context: 'Tabletop framed photo, 8x10 desk portrait, desktop monitor', minDPI: '180 DPI', targetPPI: '200 – 300 PPI' },
-  { distance: '4 – 6 feet (1.2 – 1.8 m)', context: 'Living room wall art, 16x20 & 24x36 framed prints', minDPI: '120 DPI', targetPPI: '150 – 200 PPI' },
-  { distance: '10+ feet (3.0+ m)', context: 'Large exhibition prints, commercial canvas murals, billboards', minDPI: '60 DPI', targetPPI: '75 – 100 PPI' },
+  { distance: '10 – 12 inches (25 – 30 cm)', inches: { lo: 10, hi: 12 }, context: 'Handheld photo album, 4x6 snapshot, smartphone screen', ruleOfThumb: '300 DPI', targetPPI: '300 – 600 PPI', opticalLimit: opticalLimit({ lo: 10, hi: 12 }) },
+  { distance: '2 – 3 feet (0.6 – 1.0 m)', inches: { lo: 24, hi: 36 }, context: 'Tabletop framed photo, 8x10 desk portrait, desktop monitor', ruleOfThumb: '180 DPI', targetPPI: '200 – 300 PPI', opticalLimit: opticalLimit({ lo: 24, hi: 36 }) },
+  { distance: '4 – 6 feet (1.2 – 1.8 m)', inches: { lo: 48, hi: 72 }, context: 'Living room wall art, 16x20 & 24x36 framed prints', ruleOfThumb: '120 DPI', targetPPI: '150 – 200 PPI', opticalLimit: opticalLimit({ lo: 48, hi: 72 }) },
+  { distance: '10+ feet (3.0+ m)', inches: 120, context: 'Large exhibition prints, commercial canvas murals, billboards', ruleOfThumb: '60 DPI', targetPPI: '75 – 100 PPI', opticalLimit: opticalLimit(120) },
 ];
 ---
 
@@ -645,7 +655,7 @@ const viewingDistances = [
             <span set:html={copy.goldenRuleHeading} />
           </h3>
         <p class="text-xs text-[#969696] mt-2 leading-relaxed font-sans">
-          A 4×6 photo has a ratio of <span class="text-white font-mono font-bold">2:3 (1:1.50)</span>, which exactly matches 35mm film and digital SLR/mirrorless sensors. However, an 8×10 photo has a ratio of <span class="text-white font-mono font-bold">4:5 (1:1.25)</span>. When you take an uncropped 35mm camera shot and send it to print as an 8×10, the lab is mathematically forced to slice off <strong class="text-[#FFC000]">16.7%</strong> of the total image width (800 pixels off a 2400×3600 px image). Always frame wider during shooting if planning 8×10 wall portraits.
+          A 4×6 photo has a ratio of <span class="text-white font-mono font-bold">2:3 (1:1.50)</span>, which exactly matches 35mm film and digital SLR/mirrorless sensors. However, an 8×10 photo has a ratio of <span class="text-white font-mono font-bold">4:5 (1:1.25)</span>. When you take an uncropped 35mm camera shot and send it to print as an 8×10,     the lab is mathematically forced to slice off <strong class="text-[#FFC000]">16.7%</strong> of the long side (600 pixels off a 2400×3600 px image). Always frame wider during shooting if planning 8×10 wall portraits.
         </p>
       </div>
     </div>
@@ -670,6 +680,7 @@ const viewingDistances = [
               <th class="p-3.5">{copy.distanceTableHeaders.context}</th>
               <th class="p-3.5 text-[#FFC000]">{copy.distanceTableHeaders.minDpi}</th>
               <th class="p-3.5 text-[#29ABE2]">{copy.distanceTableHeaders.targetPpi}</th>
+              <th class="p-3.5 text-[#FFC000]">{copy.distanceTableHeaders.opticalLimit}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#202020]">
@@ -677,8 +688,9 @@ const viewingDistances = [
               <tr class="hover:bg-[#202020]/60 transition-colors">
                 <td class="p-3.5 font-bold text-white">{d.distance}</td>
                 <td class="p-3.5 text-[#969696] font-sans">{d.context}</td>
-                <td class="p-3.5 text-[#FFC000] font-bold">{d.minDPI}</td>
+                <td class="p-3.5 text-[#FFC000] font-bold">{d.ruleOfThumb}</td>
                 <td class="p-3.5 text-[#29ABE2] font-bold">{d.targetPPI}</td>
+                <td class="p-3.5 text-[#FFC000] font-bold">{d.opticalLimit}</td>
               </tr>
             ))}
           </tbody>
@@ -691,6 +703,7 @@ const viewingDistances = [
         </div>
         <div class="text-[11px] text-[#7D7D7D]">
           Example: At 36 inches (3 ft viewing distance), required DPI = 3438 / 36 = 95.5 DPI.
+          <p class="mt-1 text-xs">The optical limit is the physical acuity ceiling (DPI ≈ 3438 ÷ viewing distance); the practical rule of thumb keeps a working margin for real print jobs.</p>
         </div>
       </div>
     </div>
@@ -708,59 +721,61 @@ const viewingDistances = [
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- US Standard -->
-        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryUs}</h3>
-            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryUsBadge}</span>
-          </div>
-          <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">2.0 × 2.0 in (51 × 51 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">600 × 600 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">1.0 – 1.375 in (25 – 35 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.eyeLine}</span> <span class="text-white">1.125 – 1.375 in (28 – 35 mm)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Plain White / Off-white</span></div>
-          </div>
-          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
-            Applies to US Passports, Green Cards, Visas, and Naturalization. Spectacles/glasses prohibited since 2016.
-          </p>
-        </div>
-
-        <!-- UK / Schengen Standard -->
-        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryEu}</h3>
-            <span class="text-[9px] bg-[#29ABE2] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryEuBadge}</span>
-          </div>
-          <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">35 × 45 mm (1.38 × 1.77 in)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">413 × 531 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">32 – 36 mm (70% – 80%)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.topMargin}</span> <span class="text-white">Minimum 3 mm above hair</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Light Grey / Cream</span></div>
-          </div>
-          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
-            Standard for UK HMPO, 29 European Schengen nations, India (Passport & OCI), Australia, and New Zealand.
-          </p>
-        </div>
-
-        <!-- Canada Standard -->
-        <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-[#202020] pb-3">
-            <h3 class="text-sm font-bold text-white uppercase font-mono">{copy.countryCa}</h3>
-            <span class="text-[9px] bg-[#FFC000] text-black font-extrabold px-1.5 py-0.2 font-mono">{copy.countryCaBadge}</span>
-          </div>
-          <div class="space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span> <span class="text-white font-bold">50 × 70 mm (1.97 × 2.76 in)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span> <span class="text-[#29ABE2] font-bold">591 × 827 px</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span> <span class="text-white">31 – 36 mm (chin to crown)</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.reverseStamp}</span> <span class="text-white">Studio name & date required</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span> <span class="text-white">Plain White or Light color</span></div>
-          </div>
-          <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
-            Must be taken in person by a commercial photographer with date stamped and guarantor signature on reverse.
-          </p>
-        </div>
+        {passports.map((p) => {
+          let sourceUrl: URL | null = null;
+          try {
+            sourceUrl = new URL(p.sourceUrl);
+          } catch {
+            sourceUrl = null;
+          }
+          return (
+            <div class="bg-[#181818] border border-[#202020] p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#202020] pb-3">
+                <h3 class="text-sm font-bold text-white uppercase font-mono">{p.country}</h3>
+                <span class="text-[9px] text-[#7D7D7D] font-mono uppercase">{p.route}</span>
+              </div>
+              <div class="space-y-1.5 font-mono text-xs">
+                <div class="flex justify-between">
+                  <span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span>
+                  <span class="text-white font-bold">{p.sizeMm.w} × {p.sizeMm.h} mm ({p.sizeIn.w} × {p.sizeIn.h} in)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span>
+                  <span class="text-[#29ABE2] font-bold">{p.px300.w} × {p.px300.h} px</span>
+                </div>
+                {p.headMm && (
+                  <div class="flex justify-between">
+                    <span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span>
+                    <span class="text-white">{p.headMm.min}–{p.headMm.max} mm</span>
+                  </div>
+                )}
+                {p.eyesMm && (
+                  <div class="flex justify-between">
+                    <span class="text-[#7D7D7D]">{copy.sizeLabels.eyeLine}</span>
+                    <span class="text-white">{p.eyesMm.min}–{p.eyesMm.max} mm</span>
+                  </div>
+                )}
+                <div class="flex justify-between">
+                  <span class="text-[#7D7D7D]">{copy.sizeLabels.background}</span>
+                  <span class="text-white">{p.background}</span>
+                </div>
+              </div>
+              <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed">
+                {p.useCases}
+              </p>
+              {sourceUrl && (
+                <a
+                  href={sourceUrl.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-1 block text-[10px] text-[#29ABE2] font-mono hover:underline"
+                >
+                  Source: {sourceUrl.hostname} →
+                </a>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
 
@@ -822,7 +837,7 @@ const viewingDistances = [
         </div>
 
         <div class="text-[11px] text-[#7D7D7D] font-mono border-t border-[#202020] pt-4 leading-relaxed">
-          <strong class="text-white">{copy.methodologyNote}</strong>
+          <strong class="text-white" set:html={copy.methodologyNote} />
         </div>
       </div>
     </div>

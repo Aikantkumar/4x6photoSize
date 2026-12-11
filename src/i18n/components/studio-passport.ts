@@ -70,6 +70,8 @@ export interface StudioPassportDict {
   btnDownloadPng: string;
   footerPrintNote: string;
   footerExifNote: string;
+  authorityNote: string;
+  sheetPrintNote: string;
 
   // JS-rendered messages
   js: {
@@ -149,6 +151,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'LOSSLESS PNG',
     footerPrintNote: '✓ Print on standard 4×6 photo paper at Walgreens / CVS / Walmart for $0.39!',
     footerExifNote: 'EXIF 300 DPI METADATA INCLUDED',
+    authorityNote: 'Size guide only. Always confirm with the issuing authority.',
+    sheetPrintNote: 'Home-printed or cut 2×2 photos are accepted for US applications only on photo-quality paper; the UK requires professionally printed photos.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 PHOTOS ON 4×6")',
@@ -226,6 +230,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'PNG SIN PÉRDIDA',
     footerPrintNote: '✓ ¡Imprime en papel foto estándar 4×6 (10×15 cm) en cualquier laboratorio!',
     footerExifNote: 'METADATOS EXIF 300 DPI INCLUIDOS',
+    authorityNote: 'Solo guía de tamaño. Siempre confirma con la autoridad emisora.',
+    sheetPrintNote: 'Las fotos 2×2 caseras o recortadas se aceptan para solicitudes de EE. UU. solo en papel fotográfico de calidad; el Reino Unido requiere fotos impresas profesionalmente.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 FOTOS EN 4×6")',
@@ -303,6 +309,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: '可逆圧縮 PNG',
     footerPrintNote: '✓ 標準の4×6（KG判）写真用紙にそのままプリント可能！',
     footerExifNote: 'EXIF 300 DPI メタデータ付与',
+    authorityNote: 'サイズガイドのみです。発行機関に必ずご確認ください。',
+    sheetPrintNote: '自宅印刷またはカットした2×2写真は、写真用紙を使用した場合のみ米国の申請で受け付けられます。英国はプロによるプリントが必要です。',
 
     js: {
       metaResSheet: '{w} × {h} PX (4×6" に 6枚)',
@@ -380,6 +388,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: '无损 PNG',
     footerPrintNote: '✓ 可直接在标准 4×6（6寸）相纸上冲印，沿虚线裁剪即可！',
     footerExifNote: '包含 EXIF 300 DPI 元数据',
+    authorityNote: '仅供尺寸参考，请务必向签发机构确认。',
+    sheetPrintNote: '美国仅接受在相纸上自行打印或裁剪的2×2照片；英国要求专业冲印照片。',
 
     js: {
       metaResSheet: '{w} × {h} PX (4×6" 排版 6 张)',
@@ -457,6 +467,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'PNG SANS PERTE',
     footerPrintNote: '✓ Imprimez sur papier photo standard 4×6 (10×15 cm) en borne ou labo !',
     footerExifNote: 'MÉTADONNÉES EXIF 300 DPI INCLUSES',
+    authorityNote: 'Guide de taille uniquement. Confirmez toujours auprès de l\'autorité compétente.',
+    sheetPrintNote: 'Les photos 2×2 imprimées ou découpées à la maison sont acceptées pour les demandes américaines uniquement sur papier photo de qualité ; le Royaume-Uni exige des photos imprimées professionnellement.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 PHOTOS SUR 4×6")',
@@ -534,6 +546,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'VERLUSTFREIES PNG',
     footerPrintNote: '✓ Auf Standard 4×6 Fotopapier (10×15 cm) in jedem Fotolabor drucken!',
     footerExifNote: 'EXIF 300 DPI METADATEN ENTHALTEN',
+    authorityNote: 'Nur Größenratgeber. Bestätigen Sie stets bei der ausstellenden Behörde.',
+    sheetPrintNote: 'Selbst ausgedruckte oder zugeschnittene 2×2-Fotos werden für US-Anträge nur auf Fotopapier akzeptiert; das Vereinigte Königreich erfordert professionell gedruckte Fotos.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 FOTOS AUF 4×6")',
@@ -611,6 +625,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'PNG SEM PERDAS',
     footerPrintNote: '✓ Imprima em papel fotográfico padrão 4×6 (10×15 cm) em qualquer laboratório!',
     footerExifNote: 'METADADOS EXIF 300 DPI INCLUÍDOS',
+    authorityNote: 'Apenas guia de tamanho. Confirme sempre com a autoridade emissora.',
+    sheetPrintNote: 'Fotos 2×2 caseiras ou recortadas são aceitas para solicitações dos EUA apenas em papel fotográfico de qualidade; o Reino Unido exige fotos impressas profissionalmente.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 FOTOS EM 4×6")',
@@ -688,6 +704,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: '무손실 PNG',
     footerPrintNote: '✓ 표준 4×6 인화지에 바로 출력하고 점선을 따라 자르세요!',
     footerExifNote: 'EXIF 300 DPI 메타데이터 포함',
+    authorityNote: '사이즈 가이드일 뿐입니다. 발급 기관에 반드시 확인하세요.',
+    sheetPrintNote: '미국 신청 시 사진 용지에 인쇄하거나 자른 2×2 사진만 허용되며, 영국은 전문 인화 사진이 필요합니다.',
 
     js: {
       metaResSheet: '{w} × {h} PX (4×6" 에 6컷)',
@@ -765,6 +783,8 @@ export const studioPassportDict: Record<Lang, StudioPassportDict> = {
     btnDownloadPng: 'PNG SENZA PERDITA',
     footerPrintNote: '✓ Stampa su carta fotografica standard 4×6 (10×15 cm) in qualsiasi laboratorio!',
     footerExifNote: 'METADATI EXIF 300 DPI INCLUSI',
+    authorityNote: 'Solo guida alle dimensioni. Conferma sempre con l\'autorità emissore.',
+    sheetPrintNote: 'Le foto 2×2 stampate o ritagliate in casa sono accettate per le domande USA solo su carta fotografica; il Regno Unito richiede foto stampate professionalmente.',
 
     js: {
       metaResSheet: '{w} × {h} PX (6 FOTO SU 4×6")',

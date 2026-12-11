@@ -13,15 +13,7 @@ const copy = getDict(studioPassportDict, lang);
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="flex items-center gap-2 mb-3">
-            <span class="bg-[#FFC000] text-black text-[10px] font-black px-2 py-0.5 tracking-widest uppercase">
-              {copy.badgeBiometric}
-            </span>
-            <span class="text-[#29ABE2] font-mono text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 bg-[#29ABE2] animate-pulse"></span>
-              {copy.badgeCompliant}
-            </span>
-          </div>
+
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white font-['Chakra_Petch',sans-serif]">
             {copy.heroTitleStart}<span class="text-[#FFC000]">{copy.heroTitleAccent}</span>{copy.heroTitleEnd}
           </h1>
@@ -144,6 +136,10 @@ const copy = getDict(studioPassportDict, lang);
             </button>
           </div>
 
+          <div class="border-t border-[#202020] pt-3 space-y-1 font-mono text-[10px] text-[#969696] leading-relaxed">
+            <p>{copy.sheetPrintNote}</p>
+          </div>
+
           <!-- Zoom & Biometric Head Scale Slider -->
           <div class="border-t border-[#202020] pt-3 space-y-3 font-mono text-xs">
             <div>
@@ -192,8 +188,7 @@ const copy = getDict(studioPassportDict, lang);
             <select id="country-select-passport" class="w-full bg-[#202020] border border-[#313131] text-white text-xs p-2.5 font-mono">
               <option value="us" selected>{copy.countryUs}</option>
               <option value="india">{copy.countryIndia}</option>
-              <option value="uk">{copy.countryUk}</option>
-              <option value="canada">{copy.countryCanada}</option>
+
             </select>
           </div>
 
@@ -208,6 +203,10 @@ const copy = getDict(studioPassportDict, lang);
               <span class="text-white">{copy.dpi600Label}</span>
             </label>
           </div>
+
+          <p class="text-[10px] text-[#969696] mt-2 font-mono leading-relaxed">
+            {copy.authorityNote}
+          </p>
         </div>
 
       </div>
@@ -244,10 +243,7 @@ const copy = getDict(studioPassportDict, lang);
               </span>
             </div>
             
-            <div class="flex items-center gap-2 px-2.5 py-1 bg-[#000000] border border-[#313131] text-[11px] font-mono">
-              <span class="text-[#7D7D7D]">{copy.statusLabel}</span>
-              <span class="text-[#29ABE2] font-bold">{copy.statusValue}</span>
-            </div>
+
           </div>
 
           <!-- Canvas Container -->

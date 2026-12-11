@@ -3,6 +3,7 @@ import { getLocaleStaticPaths } from '../../../../i18n/utils';
 export const getStaticPaths = getLocaleStaticPaths;
 import { getLangFromUrl, getDict } from '../../../../i18n/utils';
 import { dict as photoPassportDict } from '../../../../i18n/pages/photo-passport';
+import { passports } from '../../../../data/passports';
 import Layout from '../../../../layouts/Layout.astro';
 import PhotoStudioPassport from '../../../../components/PhotoStudioPassport.astro';
 
@@ -88,20 +89,43 @@ const internationalStandards = copy.internationalStandards;
         </div>
 
         <div class="bg-[#181818] border border-[#202020] divide-y divide-[#202020]">
-          {internationalStandards.map((item) => (
-            <div class="p-3.5 hover:bg-[#1f1f1f] transition-colors">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-white uppercase">{item.country}</span>
-                <span class="text-[10px] font-mono bg-[#000000] px-2 py-0.5 text-[#FFC000]">
-                  {item.pixels300}
-                </span>
+          {passports.map((p) => {
+            let sourceUrl: URL | null = null;
+            try {
+              sourceUrl = new URL(p.sourceUrl);
+            } catch {
+              sourceUrl = null;
+            }
+            return (
+              <div class="p-3.5 hover:bg-[#1f1f1f] transition-colors">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-white uppercase">{p.country}</span>
+                  {p.route && (
+                    <span class="text-[10px] text-[#7D7D7D] font-mono">{p.route}</span>
+                  )}
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[10px] text-[#7D7D7D] font-mono mb-2">
+                  <span>{p.sizeMm.w} × {p.sizeMm.h} mm</span>
+                  <span>({p.sizeIn.w} × {p.sizeIn.h} in)</span>
+                  <span>{p.px300.w} × {p.px300.h} px @ 300 DPI</span>
+                  {p.headMm && (
+                    <span>{p.headMm.min}–{p.headMm.max} mm head height</span>
+                  )}
+                </div>
+                <div class="text-[10px] text-[#969696]">{p.background}</div>
+                {sourceUrl && (
+                  <a
+                    href={sourceUrl.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1.5 text-[10px] text-[#29ABE2] font-mono hover:underline"
+                  >
+                    Source: {sourceUrl.hostname} →
+                  </a>
+                )}
               </div>
-              <div class="text-[11px] text-[#29ABE2] font-mono">
-                {item.dimensions} ({item.ratio})
-              </div>
-              <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.notes}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div class="p-4 bg-[#181818] border border-[#202020] flex items-center justify-between">

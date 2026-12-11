@@ -320,7 +320,7 @@ export const dict: Partial<Record<Lang, Partial<ToolCopy>>> & { en: ToolCopy } =
     companionPixelDesc: 'Measure exact distances in your bleed-inclusive design to verify safe zone compliance.',
     companionKdpTitle: 'KDP COVER CALCULATOR',
     companionKdpDesc: 'Full Amazon KDP cover dimensions including spine, bleed, and wrap calculations for paperback/hardcover.',
-    launchTool: 'LAUNCH TOOL &rarr;',
+    launchTool: 'LAUNCH TOOL →',
     ctaBadge: 'READY TO CALCULATE BLEED?',
     ctaHeading: 'USE THE <span class="text-[#FFC000]">PRINT BLEED CALCULATOR</span>',
     ctaButton: 'OPEN CALCULATOR',

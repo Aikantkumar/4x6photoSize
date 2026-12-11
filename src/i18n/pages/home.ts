@@ -1,4 +1,5 @@
 import type { Lang } from '../ui';
+import { printSizeSpecs } from '../../data/sizes';
 
 export interface HomePageCopy {
   meta: {
@@ -181,7 +182,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 in', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Desk frames, greeting cards, portraits', active: false },
       { size: '8 x 10 in', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Wall art, formal portraits, diploma framing', active: false },
       { size: '2 x 3 in (Wallet)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Wallet keepsakes, mini photo gifts', active: false },
-      { size: '11 x 14 in', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Gallery prints, medium wall displays', active: false },
+      { size: '11 x 14 in',       ...printSizeSpecs['11x14'], bestFor: 'Gallery prints, medium wall displays', active: false },
     ],
     toolsSection: {
       badge: 'SUITE OF PRECISION INSTRUMENTS',
@@ -418,7 +419,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 in (13x18 cm)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Marcos de escritorio, tarjetas, retratos', active: false },
       { size: '8 x 10 in (20x25 cm)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Cuadros de pared, diplomas, retratos', active: false },
       { size: '2 x 3 in (Cartera)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Fotos de cartera, mini recuerdos', active: false },
-      { size: '11 x 14 in', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Galería, cuadros medianos', active: false },
+      { size: '11 x 14 in',       ...printSizeSpecs['11x14'], bestFor: 'Galería, cuadros medianos', active: false },
     ],
     toolsSection: {
       badge: 'SUITE DE INSTRUMENTOS DE PRECISIÓN',
@@ -640,7 +641,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 in (2L相当)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'フォトフレーム、グリーティングカード', active: false },
       { size: '8 x 10 in (六切)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: '壁掛け、記念写真、賞状額', active: false },
       { size: '2 x 3 in (カード)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: '財布用ミニ写真、ギフト', active: false },
-      { size: '11 x 14 in', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'ギャラリー展示、中型パネル', active: false },
+      { size: '11 x 14 in',       ...printSizeSpecs['11x14'], bestFor: 'ギャラリー展示、中型パネル', active: false },
     ],
     toolsSection: {
       badge: '精密計測ツール群',
@@ -831,7 +832,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 英寸 (7寸)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: '桌面相框、贺卡、人像', active: false },
       { size: '8 x 10 英寸 (10寸)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: '墙面挂画、证书、正式人像', active: false },
       { size: '2 x 3 英寸 (钱包照)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: '随身纪念照、迷你礼物', active: false },
-      { size: '11 x 14 英寸', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: '画廊展览、中型挂画', active: false },
+      { size: '11 x 14 英寸',       ...printSizeSpecs['11x14'], bestFor: '画廊展览、中型挂画', active: false },
     ],
     toolsSection: {
       badge: '精密测量工具套件',
@@ -1022,7 +1023,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 po (13x18 cm)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Cadres de bureau, cartes, portraits', active: false },
       { size: '8 x 10 po (20x25 cm)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Tableaux muraux, diplômes, portraits', active: false },
       { size: '2 x 3 po (Portefeuille)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Mini souvenirs, cadeaux photo', active: false },
-      { size: '11 x 14 po', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Tirages galerie, cadres moyens', active: false },
+      { size: '11 x 14 po',       ...printSizeSpecs['11x14'], bestFor: 'Tirages galerie, cadres moyens', active: false },
     ],
     toolsSection: {
       badge: 'SUITE D’INSTRUMENTS DE PRÉCISION',
@@ -1213,7 +1214,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 Zoll (13x18)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Tischrahmen, Grußkarten, Porträts', active: false },
       { size: '8 x 10 Zoll (20x25)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Wandbilder, Urkunden, Porträts', active: false },
       { size: '2 x 3 Zoll (Brieftasche)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Mini-Erinnerungen, Geschenke', active: false },
-      { size: '11 x 14 Zoll', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Galeriedrucke, mittlere Wandbilder', active: false },
+      { size: '11 x 14 Zoll',       ...printSizeSpecs['11x14'], bestFor: 'Galeriedrucke, mittlere Wandbilder', active: false },
     ],
     toolsSection: {
       badge: 'PRÄZISIONSINSTRUMENTE',
@@ -1404,7 +1405,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 pol (13x18 cm)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Porta-retratos, cartões, retratos', active: false },
       { size: '8 x 10 pol (20x25 cm)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Quadros de parede, diplomas, retratos', active: false },
       { size: '2 x 3 pol (Carteira)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Fotos de carteira, mini lembranças', active: false },
-      { size: '11 x 14 pol', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Impressões de galeria, quadros médios', active: false },
+      { size: '11 x 14 pol',       ...printSizeSpecs['11x14'], bestFor: 'Impressões de galeria, quadros médios', active: false },
     ],
     toolsSection: {
       badge: 'SUÍTE DE INSTRUMENTOS DE PRECISÃO',
@@ -1595,7 +1596,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 in (5x7)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: '탁상용 액자, 카드, 인물 사진', active: false },
       { size: '8 x 10 in (8x10)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: '벽걸이 액자, 상장, 기념 사진', active: false },
       { size: '2 x 3 in (지갑용)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: '미니 기념 사진, 선물', active: false },
-      { size: '11 x 14 in', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: '갤러리 전시, 중형 액자', active: false },
+      { size: '11 x 14 in',       ...printSizeSpecs['11x14'], bestFor: '갤러리 전시, 중형 액자', active: false },
     ],
     toolsSection: {
       badge: '정밀 계측 도구 모음',
@@ -1786,7 +1787,7 @@ export const dict: Record<Lang, HomePageCopy> = {
       { size: '5 x 7 pol (13x18 cm)', px300: '1500 x 2100 px', ratio: '5:7 (1:1.4)', bestFor: 'Cornici da tavolo, biglietti, ritratti', active: false },
       { size: '8 x 10 pol (20x25 cm)', px300: '2400 x 3000 px', ratio: '4:5 (1:1.25)', bestFor: 'Quadri da parete, diplomi, ritratti', active: false },
       { size: '2 x 3 pol (Portafoglio)', px300: '600 x 900 px', ratio: '2:3 (1:1.5)', bestFor: 'Mini ricordi, regali fotografici', active: false },
-      { size: '11 x 14 pol', px300: '4200 x 3300 px', ratio: '14:11 (1.27:1)', bestFor: 'Stampe da galleria, quadri medi', active: false },
+      { size: '11 x 14 pol',       ...printSizeSpecs['11x14'], bestFor: 'Stampe da galleria, quadri medi', active: false },
     ],
     toolsSection: {
       badge: 'SUITE DI STRUMENTI DI PRECISIONE',

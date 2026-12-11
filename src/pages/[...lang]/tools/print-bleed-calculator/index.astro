@@ -117,7 +117,7 @@ const copy = getDict(bleedDict, lang);
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">{copy.overallSizeLabel}</span>
               <span id="out-overall-in" class="text-xl text-white font-bold">4.25 &times; 6.25 in</span>
-              <span id="out-overall-mm" class="text-[10px] text-[#7D7D7D] block mt-1">158.8 &times; 108.0 mm</span>
+              <span id="out-overall-mm" class="text-[10px] text-[#7D7D7D] block mt-1">108.0 &times; 158.8 mm</span>
             </div>
 
             <div class="bg-[#202020] p-4">
@@ -161,9 +161,7 @@ const copy = getDict(bleedDict, lang);
       <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
         {copy.seoEyebrow}
       </span>
-      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4">
-        {copy.seoHeading}
-      </h2>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4" set:html={copy.seoHeading} />
       <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4" set:html={copy.seoIntroP1} />
       <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl" set:html={copy.seoIntroP2} />
     </div>
@@ -223,9 +221,7 @@ const copy = getDict(bleedDict, lang);
 
     <!-- Standard Print Bleed Sizes Reference -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
-      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        {copy.referenceTableHeading}
-      </h3>
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.referenceTableHeading} />
       <p class="text-[#969696] text-sm leading-relaxed mb-6" set:html={copy.referenceTableIntro} />
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs font-mono">
@@ -303,9 +299,7 @@ const copy = getDict(bleedDict, lang);
     <!-- Bleed vs Safe Zone vs Trim -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
       <div class="bg-[#181818] border border-[#202020] p-8">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          {copy.bleedBoxOuter}
-        </h3>
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.bleedBoxOuter} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.bleedBoxDescP1} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.bleedBoxDescP2} />
         <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
@@ -316,9 +310,7 @@ const copy = getDict(bleedDict, lang);
       </div>
 
       <div class="bg-[#181818] border border-[#202020] p-8">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          {copy.trimLineCutEdgeHeading}
-        </h3>
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.trimLineCutEdgeHeading} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.trimLineDescP1} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.trimLineDescP2} />
         <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
@@ -328,24 +320,44 @@ const copy = getDict(bleedDict, lang);
       </div>
 
       <div class="bg-[#181818] border border-[#202020] p-8">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
-          {copy.safeZoneInner}
-        </h3>
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.safeZoneInner} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.safeZoneDescP1} />
         <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.safeZoneDescP2} />
-        <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
-          <div class="text-white font-bold mb-2">{copy.safeZoneFormulaTitle}</div>
-          <div class="text-[#969696]">{copy.safeZoneFormulaWidth}</div>
-          <div class="text-[#969696]">{copy.safeZoneFormulaHeight}</div>
-        </div>
+          <div class="bg-[#202020] border border-[#313131] p-4 font-mono text-xs">
+            <div class="text-white font-bold mb-2">{copy.safeZoneFormulaTitle}</div>
+            <div class="text-[#969696]">{copy.safeZoneFormulaWidth}</div>
+            <div class="text-[#969696]">{copy.safeZoneFormulaHeight}</div>
+            <div class="mt-4">
+              <div class="text-white font-bold mb-1 text-[10px] uppercase">SAFE ZONE RULE BY PRODUCT CLASS</div>
+              <table class="w-full text-[10px] font-mono border border-[#313131]">
+                <thead>
+                  <tr>
+                    <th class="p-1 text-left text-[#7D7D7D]">PRODUCT CLASS</th>
+                    <th class="p-1 text-left text-[#7D7D7D]">SAFE ZONE INSIDE TRIM</th>
+                    <th class="p-1 text-left text-[#7D7D7D]">EXAMPLE</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#313131]">
+                  <tr>
+                    <td class="p-1 text-white">Small print (cards, postcards, flyers)</td>
+                    <td class="p-1 text-[#FFC000] font-bold">0.125 in per side</td>
+                    <td class="p-1 text-[#969696]">4×6 postcard → safe area 3.75 × 5.75 in</td>
+                  </tr>
+                  <tr>
+                    <td class="p-1 text-white">Large format (posters, banners)</td>
+                    <td class="p-1 text-[#29ABE2] font-bold">0.25–0.5 in per side</td>
+                    <td class="p-1 text-[#969696]">24×36 poster → safe area 23.5 × 35.5 in</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
       </div>
     </div>
 
     <!-- Common Print Bleed Mistakes -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
-        <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-          {copy.mistakesHeading}
-        </h3>
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.mistakesHeading} />
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
           <div class="bg-[#202020] border border-[#313131] p-5">
             <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">{copy.mistake1Label}</span>
@@ -376,9 +388,7 @@ const copy = getDict(bleedDict, lang);
 
     <!-- Software Setup Guides -->
     <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
-      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
-        {copy.softwareSetupHeading}
-      </h3>
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.softwareSetupHeading} />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[#969696] text-sm leading-relaxed">
         <div class="bg-[#202020] border border-[#313131] p-5">
           <h4 class="text-white font-bold uppercase text-sm mb-3">{copy.indesignTitle}</h4>
@@ -508,9 +518,7 @@ const copy = getDict(bleedDict, lang);
         <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">
           {copy.ctaBadge}
         </span>
-        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]">
-          {copy.ctaHeading}
-        </h3>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]" set:html={copy.ctaHeading} />
       </div>
       <a href="/tools/print-bleed-calculator/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
         {copy.ctaButton}
@@ -519,7 +527,9 @@ const copy = getDict(bleedDict, lang);
   </section>
 </Layout>
 
-<script>
+<script type="module">
+  import { computeBleed } from '../../../../lib/bleed';
+
   const trimW = document.getElementById('trim-w');
   const trimH = document.getElementById('trim-h');
   const bleedSide = document.getElementById('bleed-side');
@@ -538,20 +548,16 @@ const copy = getDict(bleedDict, lang);
     const b = parseFloat(bleedSide.value) || 0;
     const dpi = parseFloat(bleedDpi.value) || 300;
 
-    const totalW = tw + (b * 2);
-    const totalH = th + (b * 2);
+    const { overallIn, overallMm, overallPx } = computeBleed({ trimW: tw, trimH: th, bleedSide: b, dpi });
 
-    const pxW = Math.round(totalW * dpi);
-    const pxH = Math.round(totalH * dpi);
+    const mmW = overallMm.w.toFixed(1);
+    const mmH = overallMm.h.toFixed(1);
 
-    const mmW = (totalW * 25.4).toFixed(1);
-    const mmH = (totalH * 25.4).toFixed(1);
-
-    outOverallIn.textContent = `${totalW.toFixed(3)}" × ${totalH.toFixed(3)}"`;
+    outOverallIn.textContent = `${overallIn.w.toFixed(3)}" × ${overallIn.h.toFixed(3)}"`;
     outOverallMm.textContent = `${mmW} × ${mmH} mm`;
-    outOverallPx.textContent = `${pxW} × ${pxH} px`;
+    outOverallPx.textContent = `${overallPx.w} × ${overallPx.h} px`;
 
-    diagBleedText.textContent = `${totalW.toFixed(2)}" × ${totalH.toFixed(2)}"`;
+    diagBleedText.textContent = `${overallIn.w.toFixed(2)}" × ${overallIn.h.toFixed(2)}"`;
     diagTrimText.textContent = `${tw.toFixed(2)}" × ${th.toFixed(2)}"`;
   }
 

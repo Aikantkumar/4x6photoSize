@@ -62,6 +62,7 @@ export interface PhotoSizesCopy {
     context: string;
     minDpi: string;
     targetPpi: string;
+    opticalLimit: string;
   };
   opticalFormula: string;
   biometricEyebrow: string;
@@ -155,8 +156,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'VIEWING DISTANCE',
       context: 'COMMON REAL-WORLD USE CASE',
-      minDpi: 'MINIMUM ACCEPTABLE DPI',
-      targetPpi: 'OPTIMAL RETINA TARGET'
+      minDpi: 'PRACTICAL RULE OF THUMB',
+      targetPpi: 'OPTIMAL RETINA TARGET',
+      opticalLimit: 'OPTICAL LIMIT (3438 ÷ distance)'
     },
     opticalFormula: 'OPTICAL FORMULA: DPI ≈ 3438 ÷ (Distance in inches)',
     biometricEyebrow: 'GOVERNMENT & TRAVEL SPECIFICATIONS',
@@ -258,8 +260,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'DISTANCIA DE VISUALIZACIÓN',
       context: 'CASO DE USO REAL COMÚN',
-      minDpi: 'DPI MÍNIMO ACEPTABLE',
-      targetPpi: 'OBJETIVO RETINA ÓPTIMO'
+      minDpi: 'REGLA PRÁCTICA GENERAL',
+      targetPpi: 'OBJETIVO RETINA ÓPTIMO',
+      opticalLimit: 'LÍMITE ÓPTICO (3438 ÷ distancia)'
     },
     opticalFormula: 'FÓRMULA ÓPTICA: DPI ≈ 3438 ÷ (Distancia en pulgadas)',
     biometricEyebrow: 'ESPECIFICACIONES GUBERNAMENTALES Y DE VIAJE',
@@ -361,8 +364,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: '観賞距離',
       context: '一般的な実世界での用途',
-      minDpi: '許容最小DPI',
-      targetPpi: '最適網膜目標'
+      minDpi: '実用的な目安',
+      targetPpi: '最適網膜目標',
+      opticalLimit: '光学限界 (3438 ÷ 距離)'
     },
     opticalFormula: '光学式: DPI ≈ 3438 ÷ (距離 (インチ))',
     biometricEyebrow: '政府 & 旅行規格',
@@ -464,8 +468,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: '观看距离',
       context: '常见实际应用场景',
-      minDpi: '最低可接受DPI',
-      targetPpi: '最佳视网膜目标'
+      minDpi: '实用经验法则',
+      targetPpi: '最佳视网膜目标',
+      opticalLimit: '光学极限 (3438 ÷ 距离)'
     },
     opticalFormula: '光学公式: DPI ≈ 3438 ÷ (距离 (英寸))',
     biometricEyebrow: '政府 & 旅行规格',
@@ -567,8 +572,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'DISTANCE DE VISION',
       context: "CAS D'UTILISATION RÉEL COURANT",
-      minDpi: 'DPI MINIMUM ACCEPTABLE',
-      targetPpi: 'CIBLE RÉTINA OPTIMALE'
+      minDpi: 'RÈGLE PRATIQUE POUCE',
+      targetPpi: 'CIBLE RÉTINA OPTIMALE',
+      opticalLimit: 'LIMITE OPTIQUE (3438 ÷ distance)'
     },
     opticalFormula: 'FORMULE OPTIQUE: DPI ≈ 3438 ÷ (Distance en pouces)',
     biometricEyebrow: 'SPÉCIFICATIONS GOUVERNEMENTALES & VOYAGE',
@@ -670,8 +676,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'SEHENTFERNUNG',
       context: 'GEWÖHNLICHER REALER ANWENDUNGSFALL',
-      minDpi: 'MINDESTENS AKZEPTABLE DPI',
-      targetPpi: 'OPTIMALES RETINA-ZIEL'
+      minDpi: 'PRAKTISCHE FAUSTREGEL',
+      targetPpi: 'OPTIMALES RETINA-ZIEL',
+      opticalLimit: 'OPTISCHE GRENZE (3438 ÷ Entfernung)'
     },
     opticalFormula: 'OPTISCHE FORMEL: DPI ≈ 3438 ÷ (Entfernung in Zoll)',
     biometricEyebrow: 'STAATLICHE & REISESPEZIFIKATIONEN',
@@ -773,8 +780,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'DISTÂNCIA DE VISUALIZAÇÃO',
       context: 'CASO DE USO REAL COMUM',
-      minDpi: 'DPI MÍNIMO ACEITÁVEL',
-      targetPpi: 'ALVO DE RETINA ÓTIMO'
+      minDpi: 'REGRA PRÁTICA GERAL',
+      targetPpi: 'ALVO DE RETINA ÓTIMO',
+      opticalLimit: 'LIMITE ÓPTICO (3438 ÷ distância)'
     },
     opticalFormula: 'FÓRMULA ÓPTICA: DPI ≈ 3438 ÷ (Distância em polegadas)',
     biometricEyebrow: 'ESPECIFICAÇÕES GOVERNAMENTAIS E DE VIAGEM',
@@ -876,8 +884,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: '관람 거리',
       context: '일반적인 실제 사용 사례',
-      minDpi: '최소 허용 DPI',
-      targetPpi: '최적 망막 목표'
+      minDpi: '실용적인 경험 법칙',
+      targetPpi: '최적 망막 목표',
+      opticalLimit: '광학적 한계 (3438 ÷ 거리)'
     },
     opticalFormula: '광학 공식: DPI ≈ 3438 ÷ (거리 (인치))',
     biometricEyebrow: '정부 & 여행 사양',
@@ -979,8 +988,9 @@ export const dict: Record<Lang, PhotoSizesCopy> = {
     distanceTableHeaders: {
       distance: 'DISTANZA DI VISIONE',
       context: "CASO D'USO REALE COMUNE",
-      minDpi: 'DPI MINIMO ACCETTABILE',
-      targetPpi: 'OBIETTIVO RETINA OTTIMALE'
+      minDpi: 'REGOLA PRATICA GENERALE',
+      targetPpi: 'OBIETTIVO RETINA OTTIMALE',
+      opticalLimit: 'LIMITE OTTICO (3438 ÷ distanza)'
     },
     opticalFormula: 'FORMULA OTTICA: DPI ≈ 3438 ÷ (Distanza in pollici)',
     biometricEyebrow: 'SPECIFICHE GOVERNATIVE E DI VIAGGIO',

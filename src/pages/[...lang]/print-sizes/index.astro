@@ -126,7 +126,7 @@ const printSizes = [
     bleedPixels: '1875 × 3375 px',
     safeArea: '5.75 × 10.75 in',
     ratio: '6:11 (1:1.833)',
-    prepressNotes: 'Maximum visual length allowed under EDDM flats classification. Towering mailbox presence.',
+    prepressNotes: 'Popular oversized EDDM format under USPS DMM flats classification (dimensions TODO-VERIFY against USPS DMM). Towering mailbox presence.',
     useCases: 'Luxury real estate listings, multi-service contractor promotions, automotive dealership flyers.'
   },
   {
@@ -283,7 +283,7 @@ const printSizes = [
     trimInches: '36.0 × 72.0 in (3 × 6 ft)',
     trimMm: '914.4 × 1828.8 mm',
     bleedInches: '38.0 × 74.0 in (+1.0" hem allowance per side)',
-    bleedPixels: '5400 × 10800 px @ 150 DPI',
+    bleedPixels: '5700 × 11100 px @ 150 DPI',
     safeArea: 'Keep critical text 2.5" away from outer edge to clear brass grommets and welded hems.',
     ratio: '1:2 (1:2.00)',
     prepressNotes: 'Wide format output: 150 DPI is standard commercial resolution; brass grommets placed every 2 ft.',
@@ -562,12 +562,12 @@ const cmykFormulas = [
           </div>
           <div class="space-y-2 text-xs font-mono">
             <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">QUALIFYING RULE:</span> <span class="text-white font-bold">Must meet "Commercial Flat" spec</span></div>
-            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">DIMENSION 1:</span> <span class="text-[#FFC000] font-bold">> 10.5" long OR > 6.125" high</span></div>
+            <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">DIMENSION 1:</span> <span class="text-[#FFC000] font-bold">> 10.5" long OR > 6.125" high</span> <span class="text-[#FFC000]/80 text-[10px]">(TODO-VERIFY vs USPS DMM)</span></div>
             <div class="flex justify-between border-b border-[#202020] pb-1"><span class="text-[#7D7D7D]">POPULAR EDDM SIZES:</span> <span class="text-white">6.5×9 in, 6×11 in, 8.5×11 in</span></div>
-            <div class="flex justify-between"><span class="text-[#7D7D7D]">MAX WEIGHT:</span> <span class="text-white">3.3 ounces per mailpiece</span></div>
+            <div class="flex justify-between"><span class="text-[#7D7D7D]">MAX WEIGHT:</span> <span class="text-white">3.3 ounces per mailpiece</span> <span class="text-[#FFC000]/80 text-[10px]">(TODO-VERIFY vs USPS DMM)</span></div>
           </div>
           <p class="text-xs text-[#969696] pt-2 border-t border-[#202020] leading-relaxed font-sans">
-            EDDM allows local businesses to saturate carrier routes for a fraction of standard direct-mail costs. To qualify as an EDDM "Flat", the mailpiece must exceed 10.5" length OR 6.125" height. A 6.5×9" postcard qualifies because 6.5" > 6.125".
+            EDDM allows local businesses to saturate carrier routes for a fraction of standard direct-mail costs. To qualify as an EDDM "Flat", the mailpiece must exceed 10.5" length OR 6.125" height. A 6.5×9" postcard qualifies because 6.5" > 6.125". <span class="text-[#FFC000]/80 text-[10px]">(EDDM flat limits and maximum weight: TODO-VERIFY against USPS DMM.)</span>
           </p>
         </div>
       </div>

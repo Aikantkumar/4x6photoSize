@@ -23,6 +23,7 @@ export interface SizeLibraryCopy {
     badge: string;
     accentColor: string;
     stats: string;
+    href: string;
     summary: string;
     highlights: string[];
     cta: string;
@@ -64,7 +65,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">SIZE LIBRARY</span>',
     intro: 'The authoritative, open-access technical encyclopedia of physical and digital dimensions. Three specialized reference libraries covering photographic formats, commercial print prepress, and international paper engineering standards.',
     statsTotal: 'TOTAL FORMATS',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'CORE DOMAINS',
     statsDomainsValue: '3 HUBS',
     statsAccuracy: 'ACCURACY',
@@ -75,6 +76,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'PHOTOGRAPHY',
         accentColor: '#FFC000',
         stats: '22 Verified Formats • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Master dimensional index for standard snapshots, desk frames, wall galleries, and international passport biometrics.',
         highlights: [
           'Standard Snapshots: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -89,13 +91,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'COMMERCIAL PRINT SIZES',
         badge: 'PREPRESS & PRESS',
         accentColor: '#29ABE2',
-        stats: '18 Commercial Standards • Bleed & Safe Zones',
+        stats: '22 Commercial Standards • Bleed & Safe Zones',
+            href: '/print-sizes/#print-table-section',
         summary: 'The prepress standard for business cards, brochures, direct mail postcards, posters, banners, and USPS EDDM postal mailers.',
         highlights: [
           'Business Cards: US 3.5×2 in, UK/EU 85×55 mm, Square 2.5×2.5 in',
           'Postcards & EDDM: 4×6 First-Class, 6.5×9 & 6×11 EDDM Flats',
           'Flyers & Collateral: US Letter 8.5×11, Half-Page 5.5×8.5, A4',
-          'Folded Brochures: Tri-Fold panel math, Z-Fold, Bi-Fold 11×17',
+          'Folded Brochures: Tri-Fold panel math, Bi-Fold 11×17',
           '0.125" Bleed Rules, Safe Areas, and CMYK Rich Black ink formulas'
         ],
         cta: 'EXPLORE PRINT SIZES'
@@ -104,11 +107,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'PAPER SIZES REFERENCE',
         badge: 'GLOBAL STANDARDS',
         accentColor: '#FFFFFF',
-        stats: '35 Global Standards • ISO 216 & ASME Y14.1',
+        stats: '37 Global Standards • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Comprehensive metric and imperial paper catalog across ISO A-Series, B-Series, US Office, ANSI Engineering, Arch blueprints, and envelopes.',
         highlights: [
           'ISO 216 A-Series: A0 through A10 (Lichtenberg 1:√2 Ratio)',
-          'ISO 216 B-Series: B0 to B5 Poster & Textbook Formats',
+          'ISO 216 B-Series: B0, B1, B2, B3, B4, B5 Poster & Textbook Formats',
           'North American Office: Letter (8.5×11), Legal, Tabloid, Junior Legal',
           'Engineering & Blueprints: ANSI A–E & Architectural Arch A–E1',
           'Envelopes: ISO 269 (DL, C4, C5, C6) & US Commercial No. 10'
@@ -157,7 +161,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">BIBLIOTECA DE TAMAÑOS</span>',
     intro: 'Enciclopedia técnica de acceso abierto y autoritativa de dimensiones físicas y digitales. Tres bibliotecas de referencia especializadas que cubren formatos fotográficos, preimpresión comercial de imprenta y estándares de ingeniería de papel internacionales.',
     statsTotal: 'FORMATOS TOTALES',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'DOMINIOS PRINCIPALES',
     statsDomainsValue: '3 HUB',
     statsAccuracy: 'PRECISIÓN',
@@ -168,6 +172,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'FOTOGRAFÍA',
         accentColor: '#FFC000',
         stats: '22 Formatos Verificados • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Índice dimensional maestro para copias estándar, marcos de escritorio, galerías de pared y pasaportes biométricos internacionales.',
         highlights: [
           'Copias Estándar: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -182,13 +187,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'TAMAÑOS DE IMPRESIÓN COMERCIAL',
         badge: 'PREIMPRESIÓN & PRENSA',
         accentColor: '#29ABE2',
-        stats: '18 Estándares Comerciales • Sangrado & Zonas Seguras',
+        stats: '22 Estándares Comerciales • Sangrado & Zonas Seguras',
+            href: '/print-sizes/#print-table-section',
         summary: 'El estándar de preimpresión para tarjetas de visita, dípticos, tarjetas postales de correo directo, pósters, lonas y envíos postales EDDM de USPS.',
         highlights: [
           'Tarjetas de Visita: EE. UU. 3.5×2 pulgadas, UE/Reino Unido 85×55 mm, Cuadrado 2.5×2.5 pulgadas',
           'Tarjetas Postales & EDDM: 4×6 Primera Clase, 6.5×9 & 6×11 EDDM Planas',
           'Volantes & Material Colateral: Carta EE. UU. 8.5×11, Media Página 5.5×8.5, A4',
-          'Dípticos Plegados: Matemática de Tri-Doblado, Z-Doblado, Bi-Doblado 11×17',
+          'Dípticos Plegados: Matemática de Tri-Doblado, Bi-Doblado 11×17',
           'Reglas de Sangrado de 0,125", Áreas Seguras y fórmulas de tinta CMYK Rich Black'
         ],
         cta: 'EXPLORAR TAMAÑOS DE IMPRESIÓN'
@@ -197,11 +203,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'TAMAÑOS DE PAPEL',
         badge: 'ESTÁNDARES GLOBALES',
         accentColor: '#FFFFFF',
-        stats: '35 Estándares Globales • ISO 216 & ASME Y14.1',
+        stats: '37 Estándares Globales • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Catálogo completo de papel métrico e imperial en la Serie A de ISO 216, Serie B, Oficina EE. UU., Ingeniería ANSI, planos Arch y sobres.',
         highlights: [
           'Serie A de ISO 216: A0 a A10 (Relación de Lichtenberg 1:√2)',
-          'Serie B de ISO 216: B0 a B5 Formatos de Póster y Libro de Texto',
+          'Serie B de ISO 216: B0, B1, B2, B3, B4, B5 Formatos de Póster y Libro de Texto',
           'Oficina de América del Norte: Carta (8.5×11), Legal, Tabloide, Carta Junior',
           'Ingeniería y Planos: ANSI A–E & Arch A–E1',
           'Sobres: ISO 269 (DL, C4, C5, C6) & Comercial No. 10 de EE. UU.'
@@ -250,7 +257,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">サイズライブラリ</span>',
     intro: '物理およびデジタル寸法の権威あるオープンアクセス技術事典。写真フォーマット、商業印刷プリプレス、国際用紙エンジニアリング規格を網羅する3つの専門リファレンスライブラリ。',
     statsTotal: '総フォーマット数',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'コアドメイン',
     statsDomainsValue: '3ハブ',
     statsAccuracy: '精度',
@@ -261,6 +268,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: '写真',
         accentColor: '#FFC000',
         stats: '22検証済みフォーマット • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: '標準スナップ、フォトフレーム、ウォールギャラリー、国際パスポートバイオメトリを網羅する尺寸リファレンス。',
         highlights: [
           '標準スナップ: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -275,13 +283,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '商業印刷サイズ',
         badge: 'プリプレス & プレス',
         accentColor: '#29ABE2',
-        stats: '18商業標準 • 塗り足し & 安全マージン',
+        stats: '22商業標準 • 塗り足し & 安全マージン',
+            href: '/print-sizes/#print-table-section',
         summary: '名刺、パンフレット、ダイレクトメールはがき、ポスター、バナー、USPS EDDM郵便メーラーのためのプリプレス標準。',
         highlights: [
           '名刺: 米国 3.5×2インチ, 英国/EU 85×55mm, 正方形 2.5×2.5インチ',
           'はがき & EDDM: 4×6 ファーストクラス, 6.5×9 & 6×11 EDDM 平面',
           'チラシ & 資材: 米国レター 8.5×11, 半ページ 5.5×8.5, A4',
-          '折りたたみパンフレット: トリフォールド, Zフォールド, 二つ折り 11×17',
+          '折りたたみパンフレット: トリフォールド, 二つ折り 11×17',
           '0.125" 塗り足しルール, セーフエリア, CMYK リッチブラックインク処方'
         ],
         cta: '印刷サイズを見る'
@@ -290,11 +299,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '用紙サイズ',
         badge: '国際規格',
         accentColor: '#FFFFFF',
-        stats: '35グローバル標準 • ISO 216 & ASME Y14.1',
+        stats: '37グローバル標準 • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'ISO Aシリーズ, Bシリーズ, 米国オフィス, ANSIエンジニアリング, Arch 設計図, 封筒を網羅するメートル法とヤードポンド法の用紙カタログ。',
         highlights: [
           'ISO 216 Aシリーズ: A0 から A10 (リヒテンベルク 1:√2 比)',
-          'ISO 216 Bシリーズ: B0 から B5 ポスター & 教科書フォーマット',
+          'ISO 216 Bシリーズ: B0, B1, B2, B3, B4, B5 ポスター & 教科書フォーマット',
           '北米オフィス: レター (8.5×11), リーガル, タブロイド, ジュニアリーガル',
           'エンジニアリング & 設計図: ANSI A–E & Arch A–E1',
           '封筒: ISO 269 (DL, C4, C5, C6) & 米国商業 No. 10'
@@ -343,7 +353,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">尺寸库</span>',
     intro: '权威、开放获取的物理与数字尺寸技术百科全书。涵盖照片格式、商业印刷前期与国际纸张工程标准的三个专业参考库。',
     statsTotal: '格式总数',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: '核心领域',
     statsDomainsValue: '3个枢纽',
     statsAccuracy: '准确度',
@@ -354,6 +364,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: '摄影',
         accentColor: '#FFC000',
         stats: '22种已验证格式 • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: '涵盖标准快照、书桌相框、墙面画廊与国际护照生物识别的尺寸参考索引。',
         highlights: [
           '标准快照: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -368,13 +379,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '商业印刷尺寸',
         badge: '印前 & 印刷',
         accentColor: '#29ABE2',
-        stats: '18种商业标准 • 出血与安全边距',
+        stats: '22种商业标准 • 出血与安全边距',
+            href: '/print-sizes/#print-table-section',
         summary: '名片、宣传册、直邮明信片、海报、横幅与USPS EDDM直邮的印前标准。',
         highlights: [
           '名片: 美国 3.5×2 英寸, 英国/EU 85×55 mm, 正方形 2.5×2.5 英寸',
           '明信片 & EDDM: 4×6 一等邮件, 6.5×9 & 6×11 EDDM 平张',
           '传单 & 辅料: 美国信纸 8.5×11, 半页 5.5×8.5, A4',
-          '折页手册: 三折面板计算, Z折, 二折 11×17',
+          '折页手册: 三折面板计算, 二折 11×17',
           '0.125" 出血规则, 安全区域与 CMYK 深黑油墨配方'
         ],
         cta: '浏览印刷尺寸'
@@ -383,11 +395,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '纸张尺寸',
         badge: '国际标准',
         accentColor: '#FFFFFF',
-        stats: '35种全球标准 • ISO 216 & ASME Y14.1',
+        stats: '37种全球标准 • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: '涵盖ISO A系列、B系列、美式办公、ANSI工程、Arch蓝图与信封的公制与英制纸张全目录。',
         highlights: [
           'ISO 216 A系列: A0 至 A10 (Lichtenberg 1:√2 比例)',
-          'ISO 216 B系列: B0 至 B5 海报与教科书格式',
+          'ISO 216 B系列: B0, B1, B2, B3, B4, B5 海报与教科书格式',
           '北美办公: 信纸 (8.5×11), Legal, Tabloid, Junior Legal',
           '工程与蓝图: ANSI A–E & Arch A–E1',
           '信封: ISO 269 (DL, C4, C5, C6) & 美国商业 No. 10'
@@ -436,7 +449,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">Bibliothèque de Tailles</span>',
     intro: 'Encyclopédie technique faisant autorité, en libre accès, des dimensions physiques et numériques. Trois bibliothèques de référence spécialisées couvrant les formats photographiques, le prépresse d’impression commerciale et les normes d’ingénierie papier internationales.',
     statsTotal: 'TOTAL DES FORMATS',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'DOMAINES PRINCIPAUX',
     statsDomainsValue: '3 HUBS',
     statsAccuracy: 'PRÉCISION',
@@ -447,6 +460,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'PHOTOGRAPHIE',
         accentColor: '#FFC000',
         stats: '22 Formats Vérifiés • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Index dimensionnel maître pour tirages standards, cadres de bureau, galeries murales et standards biométriques internationaux de passeport.',
         highlights: [
           'Tirages Standards: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -461,13 +475,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'FORMATS D’IMPRESSION COMMERCIAUX',
         badge: 'PRÉPRESSE & IMPRIMERIE',
         accentColor: '#29ABE2',
-        stats: '18 Standards Commerciaux • Fond Perdu & Zones de Sécurité',
+        stats: '22 Standards Commerciaux • Fond Perdu & Zones de Sécurité',
+            href: '/print-sizes/#print-table-section',
         summary: 'La norme prépresse pour cartes de visite, brochures, publipostage, affiches, banderoles et envois postaux EDDM USPS.',
         highlights: [
           'Cartes de Visite: US 3.5×2 po, UE/Royaume-Uni 85×55 mm, Carré 2.5×2.5 po',
           'Cartes Postales & EDDM: 4×6 Prioritaire, 6.5×9 & 6×11 EDDM à plat',
           'Flyers & Supports: Lettre US 8.5×11, Demi-page 5.5×8.5, A4',
-          'Brochures Pliées: Mathématique Tri-pli, Z-pli, Bi-pli 11×17',
+          'Brochures Pliées: Mathématique Tri-pli, Bi-pli 11×17',
           'Règles de Fond Perdu 0,125", Zones de Sécurité et formules d’encre CMYK Rich Black'
         ],
         cta: 'EXPLORER LES FORMATS D’IMPRESSION'
@@ -476,11 +491,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'FORMATS PAPIER',
         badge: 'NORMES MONDIALES',
         accentColor: '#FFFFFF',
-        stats: '35 Standards Mondiaux • ISO 216 & ASME Y14.1',
+        stats: '37 Standards Mondiaux • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Catalogue complet de papier métrique et impérial couvrant la série A ISO 216, série B, bureau US, ingénierie ANSI, plans ARCH et enveloppes.',
         highlights: [
           'Série A ISO 216: A0 à A10 (Ratio de Lichtenberg 1:√2)',
-          'Série B ISO 216: B0 à B5 Formats Poster & Manuels',
+          'Série B ISO 216: B0, B1, B2, B3, B4, B5 Formats Poster & Manuels',
           'Bureau Nord-Américain: Lettre (8.5×11), Legal, Tabloid, Junior Legal',
           'Ingénierie & Plans: ANSI A–E & Arch A–E1',
           'Enveloppes: ISO 269 (DL, C4, C5, C6) & US Commercial No. 10'
@@ -529,7 +545,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">Größenbibliothek</span>',
     intro: 'Das maßgebliche, frei zugängliche technische Nachschlagewerk für physische und digitale Abmessungen. Drei spezialisierte Referenzbibliotheken für Fotoformate, kommerziellen Druckvorstufen und internationale Papiernormen.',
     statsTotal: 'GESAMTZAHL DER FORMATE',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'KERNBEREICHE',
     statsDomainsValue: '3 HUBS',
     statsAccuracy: 'GENAUIGKEIT',
@@ -540,6 +556,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'FOTOGRAFIE',
         accentColor: '#FFC000',
         stats: '22 Geprüfte Formate • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Masterdimensionalindex für Standard-Schnappschüsse, Tischrahmen, Wandgalerien und internationale biometrische Passstandards.',
         highlights: [
           'Standardabzüge: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -554,13 +571,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'KOMMERZIELLE DRUCKFORMATE',
         badge: 'DRUCKVORSTUFE & DRUCKEREI',
         accentColor: '#29ABE2',
-        stats: '18 Kommerzielle Standards • Beschnitt & Sicherheitsränder',
+        stats: '22 Kommerzielle Standards • Beschnitt & Sicherheitsränder',
+            href: '/print-sizes/#print-table-section',
         summary: 'Der Druckvorstufenstandard für Visitenkarten, Broschüren, Direktwerbung, Poster, Banner und USPS EDDM-Postsendungen.',
         highlights: [
           'Visitenkarten: US 3.5×2 in, UK/EU 85×55 mm, Quadrat 2.5×2.5 in',
           'Postkarten & EDDM: 4×6 Erstklassig, 6.5×9 & 6×11 EDDM Flach',
           'Flyer & Begleitmaterial: US Letter 8.5×11, Halbe Seite 5.5×8.5, A4',
-          'Gefalzte Broschüren: Tri-Fold Panel-Mathematik, Z-Fold, Bi-Fold 11×17',
+          'Gefalzte Broschüren: Tri-Fold Panel-Mathematik, Bi-Fold 11×17',
           '0,125" Beschnittregeln, Sicherheitsbereiche und CMYK Rich Black Tintenformeln'
         ],
         cta: 'DRUCKFORMATE ENTDECKEN'
@@ -569,11 +587,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'PAPIERFORMATE',
         badge: 'WELTWEITE NORMEN',
         accentColor: '#FFFFFF',
-        stats: '35 Weltweite Standards • ISO 216 & ASME Y14.1',
+        stats: '37 Weltweite Standards • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Umfassender metrischer und imperiale Papierkatalog über ISO A-Serie, B-Serie, US-Büro, ANSI-Engineering, Arch-Blueprints und Umschläge.',
         highlights: [
           'ISO 216 A-Serie: A0 bis A10 (Lichtenberg 1:√2 Verhältnis)',
-          'ISO 216 B-Serie: B0 bis B5 Plakat- & Lehrbuchformate',
+          'ISO 216 B-Serie: B0, B1, B2, B3, B4, B5 Plakat- & Lehrbuchformate',
           'Nordamerikanisches Büro: Letter (8.5×11), Legal, Tabloid, Junior Legal',
           'Engineering & Pläne: ANSI A–E & Arch A–E1',
           'Umschläge: ISO 269 (DL, C4, C5, C6) & US Commercial No. 10'
@@ -622,7 +641,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">Biblioteca de Tamanhos</span>',
     intro: 'Enciclopédia técnica autoritativa de acesso aberto sobre dimensões físicas e digitais. Três bibliotecas de referência especializadas que abrangem formatos fotográficos, pré-impressão comercial e padrões internacionais de engenharia de papel.',
     statsTotal: 'TOTAL DE FORMATOS',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'DOMÍNIOS PRINCIPAIS',
     statsDomainsValue: '3 HUBS',
     statsAccuracy: 'PRECISÃO',
@@ -633,6 +652,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'FOTOGRAFIA',
         accentColor: '#FFC000',
         stats: '22 Formatos Verificados • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Índice dimensional mestre para cópias padrão, porta-retratos de mesa, galerias de parede e padrões biométricos internacionais de passaporte.',
         highlights: [
           'Cópias Padrão: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -647,13 +667,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'TAMANHOS DE IMPRESSÃO COMERCIAL',
         badge: 'PRÉ-IMPRESSÃO & IMPRESSÃO',
         accentColor: '#29ABE2',
-        stats: '18 Padrões Comerciais • Sangria & Zonas Seguras',
+        stats: '22 Padrões Comerciais • Sangria & Zonas Seguras',
+            href: '/print-sizes/#print-table-section',
         summary: 'O padrão de pré-impressão para cartões de visita, catálogos, mala direta, pôsteres, banners e envios postais EDDM dos EUA.',
         highlights: [
           'Cartões de Visita: EUA 3.5×2 in, UE/Reino Unido 85×55 mm, Quadrado 2.5×2.5 in',
           'Postais & EDDM: 4×6 Primeira Classe, 6.5×9 & 6×11 EDDM Planos',
           'Flyers & Materiais: Carta EUA 8.5×11, Meia Página 5.5×8.5, A4',
-          'Folos Dobrados: Matemática de Tri-Dobro, Z-Dobro, Bi-Dobro 11×17',
+          'Folos Dobrados: Matemática de Tri-Dobro, Bi-Dobro 11×17',
           'Regras de Sangria de 0,125", Áreas Seguras e fórmulas de tinta CMYK Rich Black'
         ],
         cta: 'EXPLORAR TAMANHOS DE IMPRESSÃO'
@@ -662,11 +683,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'TAMANHOS DE PAPEL',
         badge: 'NORMAS GLOBAIS',
         accentColor: '#FFFFFF',
-        stats: '35 Normas Globais • ISO 216 & ASME Y14.1',
+        stats: '37 Normas Globais • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Catálogo completo de papel métrico e imperial sobre a Série A ISO 216, Série B, Escritório dos EUA, Engenharia ANSI, Plantas Arch e Envelopes.',
         highlights: [
           'Série A ISO 216: A0 a A10 (Proporção de Lichtenberg 1:√2)',
-          'Série B ISO 216: B0 a B5 Formatos de Pôster e Livro Didático',
+          'Série B ISO 216: B0, B1, B2, B3, B4, B5 Formatos de Pôster e Livro Didático',
           'Escritório Norte-Americano: Carta (8.5×11), Legal, Tabloid, Junior Legal',
           'Engenharia e Plantas: ANSI A–E & Arch A–E1',
           'Envelopes: ISO 269 (DL, C4, C5, C6) & Comercial No. 10 dos EUA'
@@ -715,7 +737,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">사이즈 라이브러리</span>',
     intro: '물리적 및 디지털 치수에 대한 권위 있는 오픈 액세스 기술 백과사전. 사진 형식, 상업 인쇄 프리프레스, 국제 용지 엔지니어링 표준을 다루는 3개의 전문 참조 라이브러리.',
     statsTotal: '총 형식 수',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: '핵심 영역',
     statsDomainsValue: '3개 허브',
     statsAccuracy: '정확도',
@@ -726,6 +748,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: '사진',
         accentColor: '#FFC000',
         stats: '22개 검증된 형식 • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: '표준 스냅샷, 탁상용 액자, 벽면 갤러리 및 국제 여권 생체 정보를 다루는 치수 참조 인덱스.',
         highlights: [
           '표준 인화: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -740,13 +763,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '상업 인쇄 규격',
         badge: '프리프레스 & 인쇄',
         accentColor: '#29ABE2',
-        stats: '18개 상업 표준 • 도련(Bleed) 및 안전 여백',
+        stats: '22개 상업 표준 • 도련(Bleed) 및 안전 여백',
+            href: '/print-sizes/#print-table-section',
         summary: '명함, 브로셔, 다이렉트 메일 엽서, 포스터, 배너 및 USPS EDDM 우편물용 프리프레스 표준.',
         highlights: [
           '명함: 미국 3.5×2 인치, 영국/EU 85×55 mm, 정사각형 2.5×2.5 인치',
           '엽서 및 EDDM: 4×6 일등 우편, 6.5×9 및 6×11 EDDM 평판',
           '전단지 및 자료: 미국 편지 용지 8.5×11, 반쪽 페이지 5.5×8.5, A4',
-          '접지 브로셔: 삼단접기 패널 계산, Z-접기, 이단접기 11×17',
+          '접지 브로셔: 삼단접기 패널 계산, 이단접기 11×17',
           '0.125" 도련 규칙, 안전 영역 및 CMYK 리치 블랙 잉크 공식'
         ],
         cta: '인쇄 규격 보기'
@@ -755,11 +779,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: '용지 규격',
         badge: '글로벌 표준',
         accentColor: '#FFFFFF',
-        stats: '35개 글로벌 표준 • ISO 216 & ASME Y14.1',
+        stats: '37개 글로벌 표준 • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'ISO A 시리즈, B 시리즈, 미국 사무실, ANSI 엔지니어링, Arch 청사진 및 봉투를 포괄하는 미터법 및 야드파운드법 용지 전체 카탈로그.',
         highlights: [
           'ISO 216 A 시리즈: A0부터 A10까지 (리히텐베르크 1:√2 비율)',
-          'ISO 216 B 시리즈: B0부터 B5까지 포스터 및 교과서 형식',
+          'ISO 216 B 시리즈: B0, B1, B2, B3, B4, B5 포스터 및 교과서 형식',
           '북미 사무실: 레터 (8.5×11), 리걸, 타블로이드, 주니어 리걸',
           '엔지니어링 및 청사진: ANSI A–E & Arch A–E1',
           '봉투: ISO 269 (DL, C4, C5, C6) & 미국 상업용 No. 10'
@@ -808,7 +833,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
     heading: '4x6photosize <span class="text-[#FFC000]">Biblioteca Dimensioni</span>',
     intro: 'Enciclopedia tecnica autorevole ad accesso aperto sulle dimensioni fisiche e digitali. Tre biblioteche di riferimento specializzate che coprono formati fotografici, prestampa commerciale e standard internazionali di ingegneria della carta.',
     statsTotal: 'TOTALE FORMATI',
-    statsTotalValue: '75+',
+    statsTotalValue: '81',
     statsDomains: 'DOMINI PRINCIPALI',
     statsDomainsValue: '3 HUB',
     statsAccuracy: 'PRECISIONE',
@@ -819,6 +844,7 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         badge: 'FOTOGRAFIA',
         accentColor: '#FFC000',
         stats: '22 Formati Verificati • 300 / 150 / 600 DPI',
+            href: '/photo-sizes/#master-table',
         summary: 'Indice dimensionale master per stampe standard, cornici da scrivania, gallerie a parete e standard biometrici internazionali per passaporto.',
         highlights: [
           'Stampe Standard: 4×6 (4R), 5×7 (5R), 8×10 (8R)',
@@ -833,13 +859,14 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'DIMENSIONI DI STAMPA COMMERCIALI',
         badge: 'PRESTAMPA & STAMPA',
         accentColor: '#29ABE2',
-        stats: '18 Standard Commerciali • Sanguatura & Zone di Sicurezza',
+        stats: '22 Standard Commerciali • Sanguatura & Zone di Sicurezza',
+            href: '/print-sizes/#print-table-section',
         summary: 'Lo standard di prestampa per biglietti da visita, brochure, posta diretta, poster, banner e invii postali EDDM USPS.',
         highlights: [
           'Biglietti da Visita: USA 3.5×2 in, UK/UE 85×55 mm, Quadrato 2.5×2.5 in',
           'Cartoline & EDDM: 4×6 Prima Classe, 6.5×9 & 6×11 EDDM Planari',
           'Volantini & Materiale: Lettera USA 8.5×11, Mezza Pagina 5.5×8.5, A4',
-          'Brochure Piegate: Matematica Tri-Piega, Z-Piega, Bi-Piega 11×17',
+          'Brochure Piegate: Matematica Tri-Piega, Bi-Piega 11×17',
           'Regole di Sanguatura 0,125", Zone di Sicurezza e formule inchiostro CMYK Rich Black'
         ],
         cta: 'ESPLORA DIMENSIONI DI STAMPA'
@@ -848,11 +875,12 @@ export const dict: Record<Lang, SizeLibraryCopy> = {
         title: 'FORMATI CARTA',
         badge: 'STANDARD GLOBALI',
         accentColor: '#FFFFFF',
-        stats: '35 Standard Globali • ISO 216 & ASME Y14.1',
+        stats: '37 Standard Globali • ISO 216 & ASME Y14.1',
+            href: '/paper-sizes/#paper-table-section',
         summary: 'Catalogo completo di carta metrica e imperiale su Serie A ISO 216, Serie B, Ufficio USA, Ingegneria ANSI, Progetti Arch e Buste.',
         highlights: [
           'Serie A ISO 216: A0 fino a A10 (Rapporto di Lichtenberg 1:√2)',
-          'Serie B ISO 216: B0 fino a B5 Formati Poster e Libri di Testo',
+          'Serie B ISO 216: B0, B1, B2, B3, B4, B5 Formati Poster e Libri di Testo',
           'Ufficio Nord Americano: Lettera (8.5×11), Legale, Tabloid, Junior Legale',
           'Ingegneria e Progetti: ANSI A–E & Arch A–E1',
           'Buste: ISO 269 (DL, C4, C5, C6) & USA Commerciale No. 10'

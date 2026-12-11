@@ -63,7 +63,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
   en: {
     meta: {
       title: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI (2x2 inch photo size in pixels) | 4x6photosize',
-      description: 'Free 2x2 passport photo size converter and maker. Get exact 2x2 inch photo size in cm (5.08 × 5.08 cm), mm (51 × 51 mm), and pixels (600 × 600 px @ 300 DPI). Online 2x2 photo size converter — private, in-browser, no server upload. Make passport photos for US, India, UK, Schengen, Canada, Australia.',
+      description: 'Free 2x2 passport photo size converter and maker. Get exact 2x2 inch photo size in cm (5.08 × 5.08 cm), mm (51 × 51 mm), and pixels (600 × 600 px @ 300 DPI). Online 2x2 photo size converter — private, in-browser, no server upload. Make passport photos for the US and India.',
       ogTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: 'Free online 2x2 passport photo size converter. 2x2 inch photo size in cm, mm, and pixels. Resize to exact 2x2 print dimensions (600 × 600 px @ 300 DPI). 100% private in-browser — no server upload.',
       twitterTitle: '2x2 Passport Photo Size Converter — 600x600 px @ 300 DPI | 4x6photosize',
@@ -97,7 +97,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
     guideBadge: '2X2 PASSPORT PHOTO SIZE RESOURCE',
     guideHeadingPrefix: 'EVERYTHING YOU NEED TO KNOW ABOUT ',
     guideHeadingHighlight: '2X2 PASSPORT PHOTO SIZE',
-    guideP1: 'The 2x2 passport photo size is the official biometric photo standard for United States passports, visas, green cards, and naturalization certificates. Whether you are searching for 2x2 photo size in cm, 2x2 photo size in mm, or the exact 2x2 inch photo size in pixels, this complete reference guide walks you through every dimension, conversion, and government requirement you need — plus how to use our free 2x2 photo size converter online to make compliant passport photos in seconds.',
+    guideP1: 'The 2x2 passport photo size is the official biometric photo standard for United States passports, visas, green cards, and naturalization certificates. Whether you are searching for 2x2 photo size in cm, 2x2 photo size in mm, or the exact 2x2 inch photo size in pixels, this complete reference guide walks you through every dimension, conversion, and government requirement you need — plus how to use our free 2x2 photo size converter online to make valid passport photos in seconds.',
     guideP2Html: 'A 2x2 passport photo must be exactly square — <strong>2.0 × 2.0 inches</strong> — with strict biometric rules governing head size, eye placement, background color, and facial expression. Getting these details wrong is the #1 reason passport applications get delayed or rejected. Understanding the exact dimensions — in inches, centimeters, millimeters, and pixels — is the first step to making sure your passport photo is accepted on the first try.',
     whatIsTitle: 'WHAT IS 2X2 PASSPORT PHOTO SIZE?',
     whatIsDescHtml: 'A standard <strong>2x2 passport photo</strong> measures exactly <strong>2.0 × 2.0 inches</strong>. In metric terms, that is <strong>5.08 × 5.08 cm</strong> (<strong>2x2 photo size in cm</strong>) or <strong>51 × 51 mm</strong> (<strong>2x2 photo size in mm</strong>). The aspect ratio is <strong>1:1 square</strong>.',
@@ -277,7 +277,7 @@ export const dict: Record<Lang, PhotoPassportCopy> = {
   ja: {
     meta: {
       title: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI (51x51 mm) | 4x6photosize',
-      description: '無料の2x2パスポート写真サイズ変換ツール。2x2インチの正確なcm (5.08 × 5.08 cm)、mm (51 × 51 mm)、ピクセル (600 × 600 px @ 300 DPI) を出力。サーバー送信なしの完全ブラウザ処理で米国・日本・欧州などの証明写真を作成。',
+      description: '無料の2x2パスポート写真サイズ変換ツール。2x2インチの正確なcm (5.08 × 5.08 cm)、mm (51 × 51 mm)、ピクセル (600 × 600 px @ 300 DPI) を出力。サーバー送信なしの完全ブラウザ処理で米国とインドの証明写真を作成。',
       ogTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 4x6photosize',
       ogDescription: '無料の2x2パスポート写真サイズ変換。cm、mm、pxを正確にリサイズ。100%ブラウザ完結でプライバシー保護。',
       twitterTitle: '2x2 パスポート写真サイズ変換 — 600x600 px @ 300 DPI | 4x6photosize',
