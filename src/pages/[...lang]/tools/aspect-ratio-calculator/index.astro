@@ -4,7 +4,6 @@ export const getStaticPaths = getLocaleStaticPaths;
 import { getLangFromUrl, getDict, useTranslatedPath } from '../../../../i18n/utils';
 import { dict as aspectRatioDict } from '../../../../i18n/pages/tools/aspect-ratio-calculator';
 import Layout from '../../../../layouts/Layout.astro';
-import { fractionToDecimal } from '../../../../lib/exactDecimal';
 
 const lang = getLangFromUrl(Astro.url);
 const copy = getDict(aspectRatioDict, lang);
@@ -12,7 +11,8 @@ const translatePath = useTranslatedPath(lang);
 
 function decimalFor(ratio: string) {
   const [a, b] = ratio.split(':').map(Number);
-  return fractionToDecimal(BigInt(a), BigInt(b)).html;
+  const v = Number((a / b).toFixed(4));
+  return Number.isFinite(v) ? String(v) : '—';
 }
 
 const standardRatios = copy.standardRatios.map((item) => ({
@@ -20,15 +20,6 @@ const standardRatios = copy.standardRatios.map((item) => ({
   decimal: decimalFor(item.ratio),
 }));
 ---
-<style is:global>
-  .rep {
-    text-decoration: overline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: #FFC000;
-    text-underline-offset: 2px;
-  }
-</style>
-
 <Layout
   title={copy.meta.title}
   description={copy.meta.description}
@@ -168,7 +159,7 @@ const standardRatios = copy.standardRatios.map((item) => ({
 
             <div class="bg-[#202020] p-4">
               <span class="text-[#7D7D7D] block text-[10px] uppercase mb-1">{copy.decimalRatioLabel}</span>
-              <span id="output-decimal" class="text-[#29ABE2] font-black text-2xl">0.<span class="rep">6</span></span>
+              <span id="output-decimal" class="text-[#29ABE2] font-black text-2xl" data-copy-value="0.6667">0.6667</span>
               <span id="decimal-note" class="text-[#7D7D7D] block text-[10px] font-mono normal-case mt-1">{copy.decimalNoteInitial}</span>
             </div>
 
@@ -444,8 +435,6 @@ const standardRatios = copy.standardRatios.map((item) => ({
   const I18N = JSON.parse(document.getElementById('aspect-ratio-i18n')?.textContent || '{}');
   const DEC_RE = /^\d+(\.\d+)?$/;
   const MAX_CHARS = 20;
-  const DIGIT_WORDS = I18N.digits || ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-
   function gcdBig(a, b) {
     a = a < 0n ? -a : a;
     b = b < 0n ? -b : b;
@@ -479,53 +468,12 @@ const standardRatios = copy.standardRatios.map((item) => ({
     return { rw, rh, divisor };
   }
 
-  function fractionToDecimal(num, den, maxDigits = 40) {
-    const int = num / den;
-    let r = num % den;
-    const intStr = String(int);
-    if (r === 0n) {
-      return { text: intStr, html: intStr, int: intStr, prefix: '', repeat: '', repeating: false, truncated: false };
-    }
-    const digits = [];
-    const seen = new Map();
-    let cycleStart = -1;
-    let truncated = false;
-    let terminated = false;
-    while (r !== 0n) {
-      if (seen.has(r)) {
-        cycleStart = seen.get(r);
-        break;
-      }
-      if (digits.length >= maxDigits) {
-        truncated = true;
-        break;
-      }
-      seen.set(r, digits.length);
-      r = r * 10n;
-      digits.push(String(r / den));
-      r = r % den;
-    }
-    if (r === 0n) terminated = true;
-    if (truncated) {
-      const all = digits.join('');
-      const text = `${intStr}.${all}…`;
-      return { text, html: text, int: intStr, prefix: all, repeat: '', repeating: true, truncated: true };
-    }
-    if (terminated) {
-      const all = digits.join('');
-      const text = `${intStr}.${all}`;
-      const html = text;
-      return { text, html, int: intStr, prefix: all, repeat: '', repeating: false, truncated: false };
-    }
-    const prefix = digits.slice(0, cycleStart).join('');
-    const repeat = digits.slice(cycleStart).join('');
-    const text = `${intStr}.${prefix}(${repeat})`;
-    const html = `${intStr}.${prefix}<span class="rep">${repeat}</span>`;
-    return { text, html, int: intStr, prefix, repeat, repeating: true, truncated: false };
-  }
-
-  function formatMeasure(n, d) {
-    return fractionToDecimal(n, d).text;
+  /** Divide num by den, round half-up to 4 decimals, trim trailing zeros. */
+  function round4(num, den) {
+    const raw = Number(num) / Number(den);
+    if (!Number.isFinite(raw)) return { str: '—', exact: false };
+    const r = Number(raw.toFixed(4));
+    return { str: String(r), exact: raw === r };
   }
 
   function mul(f1, f2) {
@@ -538,34 +486,12 @@ const standardRatios = copy.standardRatios.map((item) => ({
     return { n: (f1.n * f2.d) / g, d: (f1.d * f2.n) / g };
   }
 
-  function digitWords(s) {
-    return s.split('').map((c) => DIGIT_WORDS[+c]).join(' ');
-  }
-
-  function decimalToAria(text) {
-    const pt = I18N.pointWord || 'point';
-    const rep = I18N.repeatingWord || 'repeating';
-    const m = text.match(/^(\d+)\.?(\d*)\((\d+)\)$/);
-    if (m) return `${digitWords(m[1])} ${pt} ${rep} ${digitWords(m[3])}`;
-    const m2 = text.match(/^(\d+)\.(\d+)…$/);
-    if (m2) return `${digitWords(m2[1])} ${pt} ${digitWords(m2[2])} ${rep}`;
-    const m3 = text.match(/^(\d+)\.(\d+)$/);
-    if (m3) return `${digitWords(m3[1])} ${pt} ${digitWords(m3[2])}`;
-    return digitWords(text);
-  }
-
-  function applyDecimal(el, text, html) {
-    const repeating = text.includes('(');
-    if (repeating) {
-      el.innerHTML = html;
-      el.title = `${text} ${I18N.repeatingTooltipSuffix || '(repeating digits are in the brackets)'}`;
-      el.setAttribute('aria-label', decimalToAria(text));
-    } else {
-      el.textContent = text;
-      el.title = '';
-      el.removeAttribute('aria-label');
-    }
-    const len = text.length;
+  function applyDecimalValue(el, str) {
+    el.textContent = str;
+    el.dataset.copyValue = str;
+    el.removeAttribute('title');
+    el.setAttribute('aria-label', str);
+    const len = str.length;
     el.className = `text-[#29ABE2] font-black${len <= 10 ? ' text-2xl' : len <= 18 ? ' text-xl' : ' text-sm break-all'}`;
   }
 
@@ -644,9 +570,9 @@ const standardRatios = copy.standardRatios.map((item) => ({
     if (!w || !h) {
       outputRatio.textContent = '—';
       outputDecimal.textContent = '—';
-      outputDecimal.innerHTML = '—';
+      outputDecimal.dataset.copyValue = '—';
       outputDecimal.className = 'text-[#29ABE2] font-black text-2xl';
-      outputDecimal.title = '';
+      outputDecimal.removeAttribute('title');
       outputDecimal.removeAttribute('aria-label');
       outputGcd.textContent = '—';
       if (decimalNote) decimalNote.textContent = '';
@@ -664,17 +590,17 @@ const standardRatios = copy.standardRatios.map((item) => ({
 
     const decNum = w.n * h.d;
     const decDen = h.n * w.d;
-    const decimal = fractionToDecimal(decNum, decDen);
-    applyDecimal(outputDecimal, decimal.text, decimal.html);
+    const decimal = round4(decNum, decDen);
+    applyDecimalValue(outputDecimal, decimal.str);
 
-    outputGcd.textContent = formatMeasure(divisor.n, divisor.d);
+    const gcd = round4(divisor.n, divisor.d);
+    outputGcd.textContent = gcd.str;
 
-    const noteSuffix = decimal.truncated
-      ? (I18N.noteTruncated || ' · digits cut off at 40, not rounded')
-      : decimal.repeating
-        ? (I18N.noteRepeating || ' · repeating')
-        : '';
-    if (decimalNote) decimalNote.textContent = `${rwStr} ÷ ${rhStr}${noteSuffix}`;
+    const sign = decimal.exact ? (I18N.signEq || '=') : (I18N.signApprox || '≈');
+    const suffix = decimal.exact
+      ? (I18N.noteExact || ' (exact)')
+      : (I18N.noteRounded || ' (rounded to 4 places)');
+    if (decimalNote) decimalNote.textContent = `${rwStr} ÷ ${rhStr} ${sign} ${decimal.str}${suffix}`;
 
     ratioBoxLabel.textContent = `${rwStr}:${rhStr} (${wStr}×${hStr})`;
     ratioBoxLabel.style.visibility = '';
@@ -692,19 +618,12 @@ const standardRatios = copy.standardRatios.map((item) => ({
   }
 
   function setTargetField(field, frac) {
-    const full = fractionToDecimal(frac.n, frac.d);
-    const d10 = fractionToDecimal(frac.n, frac.d, 10);
-    let fieldValue = d10.text.replace(/…$/, '');
-    field.value = fieldValue;
+    const { str } = round4(frac.n, frac.d);
+    field.value = str;
     const whole = Math.round(Number(frac.n) / Number(frac.d));
-    const showExact = full.repeating || full.truncated || full.text.length > 12;
     if (targetExact) {
-      if (showExact) {
-        targetExact.innerHTML = `${I18N.exactPrefix || 'EXACT:'} ${full.html}<br>${I18N.wholePixelsPrefix || 'WHOLE PIXELS (nearest):'} ${whole}`;
-        targetExact.classList.remove('hidden');
-      } else {
-        targetExact.classList.add('hidden');
-      }
+      targetExact.innerHTML = `${I18N.exactPrefix || 'EXACT:'} ${str}<br>${I18N.wholePixelsPrefix || 'WHOLE PIXELS (nearest):'} ${whole}`;
+      targetExact.classList.remove('hidden');
     }
   }
 

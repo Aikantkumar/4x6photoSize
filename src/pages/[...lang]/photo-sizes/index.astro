@@ -572,24 +572,24 @@ const viewingDistances = [
                   <div class="text-[10px] text-[#7D7D7D] mt-0.5">{item.tag}</div>
                 </td>
                 <td class="p-3.5 whitespace-nowrap">
-                  <div class="text-white font-bold">{item.inches}</div>
-                  <div class="text-[10px] text-[#7D7D7D]">{item.mm}</div>
+                  <div class="text-white font-bold"><span class="copyable-result">{item.inches}</span></div>
+                  <div class="text-[10px] text-[#7D7D7D]"><span class="copyable-result">{item.mm}</span></div>
                 </td>
                 <td class="p-3.5 whitespace-nowrap">
-                  <span class="text-[#FFC000] font-bold">{item.ratio}</span>
+                  <span class="text-[#FFC000] font-bold copyable-result">{item.ratio}</span>
                 </td>
                 <td class="p-3.5 whitespace-nowrap">
-                  <div class="text-[#29ABE2] font-bold text-sm">{item.px300}</div>
-                  <div class="text-[10px] text-[#7D7D7D]">~{item.megapixels} file size</div>
+                  <div class="text-[#29ABE2] font-bold text-sm"><span class="copyable-result">{item.px300}</span></div>
+                  <div class="text-[10px] text-[#7D7D7D]"><span class="copyable-result">~{item.megapixels} file size</span></div>
                 </td>
                 <td class="p-3.5 whitespace-nowrap text-[#969696]">
-                  {item.px150}
+                  <span class="copyable-result">{item.px150}</span>
                 </td>
                 <td class="p-3.5 whitespace-nowrap text-[#7D7D7D]">
-                  {item.px600}
+                  <span class="copyable-result">{item.px600}</span>
                 </td>
                 <td class="p-3.5 max-w-xs text-[11px] text-[#969696] font-sans">
-                  {item.sensorCrop}
+                  <span class="copyable-result">{item.sensorCrop}</span>
                 </td>
                 <td class="p-3.5 text-right whitespace-nowrap">
                   <button
@@ -737,22 +737,22 @@ const viewingDistances = [
               <div class="space-y-1.5 font-mono text-xs">
                 <div class="flex justify-between">
                   <span class="text-[#7D7D7D]">{copy.sizeLabels.size}</span>
-                  <span class="text-white font-bold">{p.sizeMm.w} × {p.sizeMm.h} mm ({p.sizeIn.w} × {p.sizeIn.h} in)</span>
+                  <span class="text-white font-bold copyable-result">{p.sizeMm.w} × {p.sizeMm.h} mm ({p.sizeIn.w} × {p.sizeIn.h} in)</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-[#7D7D7D]">{copy.sizeLabels.pixels}</span>
-                  <span class="text-[#29ABE2] font-bold">{p.px300.w} × {p.px300.h} px</span>
+                  <span class="text-[#29ABE2] font-bold copyable-result">{p.px300.w} × {p.px300.h} px</span>
                 </div>
                 {p.headMm && (
                   <div class="flex justify-between">
                     <span class="text-[#7D7D7D]">{copy.sizeLabels.headHeight}</span>
-                    <span class="text-white">{p.headMm.min}–{p.headMm.max} mm</span>
+                    <span class="text-white copyable-result">{p.headMm.min}–{p.headMm.max} mm</span>
                   </div>
                 )}
                 {p.eyesMm && (
                   <div class="flex justify-between">
                     <span class="text-[#7D7D7D]">{copy.sizeLabels.eyeLine}</span>
-                    <span class="text-white">{p.eyesMm.min}–{p.eyesMm.max} mm</span>
+                    <span class="text-white copyable-result">{p.eyesMm.min}–{p.eyesMm.max} mm</span>
                   </div>
                 )}
                 <div class="flex justify-between">

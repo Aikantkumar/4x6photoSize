@@ -4,16 +4,6 @@
 
 export interface ExactFraction { n: bigint; d: bigint }
 
-export interface DecimalResult {
-  text: string;      // plain-text rendering, e.g. "1.(7)" or "0.1234567890123456789012345678901234567890…"
-  html: string;      // html rendering with <span class="rep"> for the repeating part
-  int: string;       // integer part as string
-  prefix: string;    // non-repeating fractional digits
-  repeat: string;    // repeating cycle (empty when truncated)
-  repeating: boolean;
-  truncated: boolean;
-}
-
 const DEC_RE = /^\d+(\.\d+)?$/;
 const MAX_CHARS = 20;
 
@@ -64,57 +54,6 @@ export function exactRatio(w: ExactFraction, h: ExactFraction): { rw: bigint; rh
   // divisor = w / rw = w.n / (w.d * rw)
   const divisor = reduce({ n: w.n, d: w.d * rw });
   return { rw, rh, divisor };
-}
-
-/** Convert an exact fraction num/den to a decimal string with repeating-cycle detection.
-    Long division with a Map<remainder, index>. BigInt only, no rounding, no toFixed. */
-export function fractionToDecimal(num: bigint, den: bigint, maxDigits = 40): DecimalResult {
-  const int = num / den;
-  let r = num % den;
-  const intStr = int.toString();
-  if (r === 0n) {
-    return { text: intStr, html: intStr, int: intStr, prefix: '', repeat: '', repeating: false, truncated: false };
-  }
-  const digits: string[] = [];
-  const seen = new Map<bigint, number>();
-  let cycleStart = -1;
-  let truncated = false;
-  let terminated = false;
-  while (r !== 0n) {
-    if (seen.has(r)) {
-      cycleStart = seen.get(r)!;
-      break;
-    }
-    if (digits.length >= maxDigits) {
-      truncated = true;
-      break;
-    }
-    seen.set(r, digits.length);
-    r = r * 10n;
-    digits.push((r / den).toString());
-    r = r % den;
-  }
-  if (r === 0n) terminated = true;
-  if (truncated) {
-    const all = digits.join('');
-    const text = `${intStr}.${all}…`;
-    return { text, html: text, int: intStr, prefix: all, repeat: '', repeating: true, truncated: true };
-  }
-  if (terminated) {
-    const all = digits.join('');
-    const text = `${intStr}.${all}`;
-    return { text, html: text, int: intStr, prefix: all, repeat: '', repeating: false, truncated: false };
-  }
-  const prefix = digits.slice(0, cycleStart).join('');
-  const repeat = digits.slice(cycleStart).join('');
-  const text = `${intStr}.${prefix}(${repeat})`;
-  const html = `${intStr}.${prefix}<span class="rep">${repeat}</span>`;
-  return { text, html, int: intStr, prefix, repeat, repeating: true, truncated: false };
-}
-
-/** Plain-text rendering of a fraction (for converter hints). */
-export function formatMeasure(n: bigint, d: bigint): string {
-  return fractionToDecimal(n, d).text;
 }
 
 /** Multiply two exact fractions and reduce. */

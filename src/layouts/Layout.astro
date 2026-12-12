@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import '../styles/copy-results.css';
 import { defaultLang, localeList, localeMeta } from '../i18n/ui';
 import { getLangFromUrl, stripLangFromPath, useTranslatedPath, useTranslations } from '../i18n/utils';
 
@@ -110,6 +111,9 @@ const twitterImageFull = twitterImage.startsWith('http') ? twitterImage : siteOr
     <Footer activePath={basePath} />
     <script>
       import '../scripts/studio-layout.js';
+    </script>
+    <script type="module">
+      import '../scripts/copy-results.ts';
     </script>
   </body>
 </html>
