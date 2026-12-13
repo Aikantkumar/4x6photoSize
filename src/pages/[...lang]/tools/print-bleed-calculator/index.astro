@@ -90,13 +90,28 @@ const copy = getDict(bleedDict, lang);
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="text-[#7D7D7D] block mb-1">{copy.bleedPerSideLabel}</label>
-              <input type="number" step="0.025" id="bleed-side" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+              <label class="text-[#7D7D7D] block mb-1">{copy.bleedTopLabel}</label>
+              <input type="number" step="0.025" id="bleed-top" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
             </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">{copy.bleedBottomLabel}</label>
+              <input type="number" step="0.025" id="bleed-bottom" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">{copy.bleedLeftLabel}</label>
+              <input type="number" step="0.025" id="bleed-left" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+            <div>
+              <label class="text-[#7D7D7D] block mb-1">{copy.bleedRightLabel}</label>
+              <input type="number" step="0.025" id="bleed-right" value="0.125" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="text-[#7D7D7D] block mb-1">{copy.targetDpiLabel}</label>
               <input type="number" id="bleed-dpi" value="300" class="w-full bg-[#202020] border border-[#313131] text-white p-2.5 font-bold" />
             </div>
+            <div></div>
           </div>
           <p class="text-[10px] text-[#7D7D7D]">{copy.bleedNote}</p>
         </div>
@@ -129,19 +144,19 @@ const copy = getDict(bleedDict, lang);
 
           <!-- Prepress Diagram Visualization -->
           <div class="bg-[#000000] border border-[#313131] p-6 flex items-center justify-center min-h-[220px]">
-            <div class="border-2 border-dashed border-[#FFC000] bg-[#FFC000]/10 p-6 relative flex flex-col items-center justify-center">
+            <div id="diag-outer" class="border-2 border-dashed border-[#FFC000] bg-[#FFC000]/10 p-6 relative flex items-center justify-center w-[260px] h-[200px]">
               <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#FFC000] uppercase font-bold">
-                {copy.bleedBoxLabel} <span id="diag-bleed-text">4.25" &times; 6.25"</span>
+                {copy.bleedBoxLabel} <span id="diag-bleed-text">4.25" × 6.25"</span>
               </span>
 
               <!-- Trim Box -->
-              <div class="border-2 border-[#29ABE2] bg-[#29ABE2]/15 p-6 relative flex flex-col items-center justify-center">
-                <span class="absolute -top-3 left-3 bg-[#000000] px-1 text-[9px] text-[#29ABE2] uppercase font-bold">
-                  {copy.trimLineLabel} <span id="diag-trim-text">4.00" &times; 6.00"</span>
+              <div id="diag-trim" class="border-2 border-[#29ABE2] bg-[#29ABE2]/15 absolute flex flex-col items-center justify-center overflow-hidden">
+                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#000000] px-1 text-[9px] text-[#29ABE2] uppercase font-bold">
+                  {copy.trimLineLabel} <span id="diag-trim-text">4.00" × 6.00"</span>
                 </span>
 
                 <!-- Safe Area Box -->
-                <div class="border border-white/50 p-4 text-center">
+                <div class="border border-white/50 p-4 text-center w-full h-full flex items-center justify-center">
                   <span class="text-[10px] text-white block font-bold">{copy.safeZoneLabel}</span>
                   <span class="text-[9px] text-[#969696] block">{copy.keepContentNote}</span>
                 </div>
@@ -532,7 +547,10 @@ const copy = getDict(bleedDict, lang);
 
   const trimW = document.getElementById('trim-w');
   const trimH = document.getElementById('trim-h');
-  const bleedSide = document.getElementById('bleed-side');
+  const bleedTop = document.getElementById('bleed-top');
+  const bleedBottom = document.getElementById('bleed-bottom');
+  const bleedLeft = document.getElementById('bleed-left');
+  const bleedRight = document.getElementById('bleed-right');
   const bleedDpi = document.getElementById('bleed-dpi');
 
   const outOverallIn = document.getElementById('out-overall-in');
@@ -540,15 +558,20 @@ const copy = getDict(bleedDict, lang);
   const outOverallPx = document.getElementById('out-overall-px');
   const diagBleedText = document.getElementById('diag-bleed-text');
   const diagTrimText = document.getElementById('diag-trim-text');
+  const diagOuter = document.getElementById('diag-outer');
+  const diagTrim = document.getElementById('diag-trim');
   const presets = document.querySelectorAll('.bleed-preset');
 
   function update() {
     const tw = parseFloat(trimW.value) || 0;
     const th = parseFloat(trimH.value) || 0;
-    const b = parseFloat(bleedSide.value) || 0;
+    const bt = parseFloat(bleedTop.value) || 0;
+    const bb = parseFloat(bleedBottom.value) || 0;
+    const bl = parseFloat(bleedLeft.value) || 0;
+    const br = parseFloat(bleedRight.value) || 0;
     const dpi = parseFloat(bleedDpi.value) || 300;
 
-    const { overallIn, overallMm, overallPx } = computeBleed({ trimW: tw, trimH: th, bleedSide: b, dpi });
+    const { overallIn, overallMm, overallPx, bleedAddedW, bleedAddedH } = computeBleed({ trimW: tw, trimH: th, bleedTop: bt, bleedBottom: bb, bleedLeft: bl, bleedRight: br, dpi });
 
     const mmW = overallMm.w.toFixed(1);
     const mmH = overallMm.h.toFixed(1);
@@ -559,11 +582,28 @@ const copy = getDict(bleedDict, lang);
 
     diagBleedText.textContent = `${overallIn.w.toFixed(2)}" × ${overallIn.h.toFixed(2)}"`;
     diagTrimText.textContent = `${tw.toFixed(2)}" × ${th.toFixed(2)}"`;
+
+    // Position trim box within bleed box based on per-side bleed percentages.
+    if (diagOuter && diagTrim) {
+      const ow = diagOuter.clientWidth || 260;
+      const oh = diagOuter.clientHeight || 200;
+      const leftPct = (bl / overallIn.w) * 100;
+      const topPct = (bt / overallIn.h) * 100;
+      const widthPct = (tw / overallIn.w) * 100;
+      const heightPct = (th / overallIn.h) * 100;
+      diagTrim.style.left = `${leftPct}%`;
+      diagTrim.style.top = `${topPct}%`;
+      diagTrim.style.width = `${widthPct}%`;
+      diagTrim.style.height = `${heightPct}%`;
+    }
   }
 
   trimW.addEventListener('input', update);
   trimH.addEventListener('input', update);
-  bleedSide.addEventListener('input', update);
+  bleedTop.addEventListener('input', update);
+  bleedBottom.addEventListener('input', update);
+  bleedLeft.addEventListener('input', update);
+  bleedRight.addEventListener('input', update);
   bleedDpi.addEventListener('input', update);
 
   presets.forEach(p => {

@@ -23,7 +23,10 @@ export interface ToolCopy {
   preset8x10: string;
   presetBusinessCard: string;
   bleedAllowanceHeading: string;
-  bleedPerSideLabel: string;
+  bleedTopLabel: string;
+  bleedBottomLabel: string;
+  bleedLeftLabel: string;
+  bleedRightLabel: string;
   targetDpiLabel: string;
   bleedNote: string;
   finalCanvasHeading: string;
@@ -172,9 +175,12 @@ export const dict: Partial<Record<Lang, Partial<ToolCopy>>> & { en: ToolCopy } =
     preset8x10: '8x10 Art Print',
     presetBusinessCard: 'Business Card',
     bleedAllowanceHeading: 'BLEED ALLOWANCE & RESOLUTION',
-    bleedPerSideLabel: 'BLEED PER SIDE (IN)',
+    bleedTopLabel: 'BLEED TOP (IN)',
+    bleedBottomLabel: 'BLEED BOTTOM (IN)',
+    bleedLeftLabel: 'BLEED LEFT (IN)',
+    bleedRightLabel: 'BLEED RIGHT (IN)',
     targetDpiLabel: 'TARGET RESOLUTION (DPI)',
-    bleedNote: 'Standard commercial bleed is 0.125 inches (1/8") on all four outer margins.',
+    bleedNote: 'Enter bleed for each side independently. Standard commercial bleed is 0.125 inches (1/8") on all four outer margins. Canvas = trim + (left + right) wide and trim + (top + bottom) tall.',
     finalCanvasHeading: 'FINAL CANVAS REQUIREMENTS',
     fullBleedReady: 'FULL BLEED READY',
     overallSizeLabel: 'OVERALL SIZE WITH BLEED',
@@ -206,7 +212,7 @@ export const dict: Partial<Record<Lang, Partial<ToolCopy>>> & { en: ToolCopy } =
     howItWorks: 'HOW THE PRINT BLEED CALCULATOR WORKS',
     howItWorksP1: 'Our <strong>print bleed calculator</strong> solves the three key prepress dimensions in one step:',
     step1Label: '1. Overall Size with Bleed',
-    step1Formula: '<strong>Trim Width + (2 × Bleed)</strong> × <strong>Trim Height + (2 × Bleed)</strong>. For 4x6 at 0.125" bleed: 4.25" × 6.25".',
+    step1Formula: '<strong>Trim Width + (Bleed Left + Bleed Right)</strong> × <strong>Trim Height + (Bleed Top + Bleed Bottom)</strong>. For 4x6 at 0.125" all sides: 4.25" × 6.25".',
     step1Example: '',
     step2Label: '2. Canvas Pixels at Target DPI',
     step2Formula: '<strong>Overall Inches × DPI</strong>. For 4.25" × 6.25" at 300 DPI: 1275 × 1875 px. This is your Photoshop/Canva canvas size.',
