@@ -46,9 +46,61 @@ export interface ToolCopy {
   bleedNote: string;
   unitIn: string;
   unitPx: string;
+  seoEyebrow: string;
+  seoHeading: string;
+  seoIntroP1: string;
+  seoIntroP2: string;
+  whatIsKdpCover: string;
+  whatIsKdpP1: string;
+  whatIsKdpP2: string;
+  howItWorks: string;
+  howItWorksP1: string;
+  step1Label: string;
+  step1Formula: string;
+  step1Example: string;
+  step2Label: string;
+  step2Formula: string;
+  step2Example: string;
+  step3Label: string;
+  step3Desc: string;
+  howItWorksP2: string;
+  referenceTableHeading: string;
+  referenceTableIntro: string;
+  tableTrimSize: string;
+  tableBinding: string;
+  tablePageCount: string;
+  tableSpine: string;
+  tableOverallWidth: string;
+  tableOverallHeight: string;
+  tableCanvasPx: string;
+  tableCommonUse: string;
+  paperbackHardcoverHeading: string;
+  paperbackHardcoverP1: string;
+  paperbackHardcoverP2: string;
+  spineCalculationHeading: string;
+  spineCalculationP1: string;
+  spineCalculationP2: string;
+  bleedSafeZoneHeading: string;
+  bleedSafeZoneP1: string;
+  bleedSafeZoneP2: string;
+  commonMistakesHeading: string;
+  softwareSetupHeading: string;
+  faqHeading: string;
+  faqQ1: string;
+  faqA1: string;
+  faqQ2: string;
+  faqA2: string;
+  faqQ3: string;
+  faqA3: string;
+  faqQ4: string;
+  faqA4: string;
+  faqQ5: string;
+  faqA5: string;
+  faqQ6: string;
+  faqA6: string;
 }
 
-export const dict: Record<Lang, ToolCopy> = {
+export const dict: Partial<Record<Lang, Partial<ToolCopy>>> & { en: ToolCopy } = {
   en: {
     meta: { title: 'KDP Cover Calculator — Amazon KDP Paperback & Hardcover Cover Generator | 4x6photosize', description: 'Free online KDP cover calculator. Calculate full Amazon KDP paperback/hardcover cover dimensions, spine thickness, and bleed.', ogTitle: 'KDP Cover Calculator — Amazon KDP Cover Generator | 4x6photosize', ogDescription: 'KDP cover calculator for Amazon paperback and hardcover cover dimensions.', twitterTitle: 'KDP Cover Calculator — Amazon KDP Cover Generator | 4x6photosize', twitterDescription: 'Free online KDP cover calculator for Amazon paperback and hardcover.' },
     eyebrow: 'KDP COVER CALCULATOR',
@@ -88,6 +140,60 @@ export const dict: Record<Lang, ToolCopy> = {
     bleedNote: 'Includes standard 0.125" (1/8") outer perimeter bleed margin on all four sides.',
     unitIn: 'in',
     unitPx: 'px',
+    seoEyebrow: 'KDP COVER CALCULATOR RESOURCE',
+    seoHeading: 'EVERYTHING YOU NEED TO KNOW ABOUT <span class="text-[#FFC000]">KDP COVER CALCULATOR</span>',
+    seoIntroP1: 'A <strong>KDP cover calculator</strong> is an essential self-publishing tool for authors and designers preparing books for Amazon Kindle Direct Publishing (KDP). Our <strong>KDP cover size calculator</strong> helps you determine the exact wrap-around cover dimensions for paperback and hardcover books, including spine thickness, bleed margins, and final canvas pixel dimensions. Our free online <strong>amazon kdp cover calculator</strong> instantly computes the precise cover size you need based on your trim size, page count, paper type, and binding format.',
+    seoIntroP2: 'Amazon KDP has strict cover file requirements. The cover must be a single wrap-around PDF that includes the back cover, spine, and front cover in one continuous image, with 0.125" bleed on all four outer edges. Using an <strong>Amazon Cover Generator</strong> like our calculator ensures your cover meets KDP specifications the first time, avoiding costly rejections and delays in publishing your book on <strong>Amazon KDP</strong>.',
+    whatIsKdpCover: 'WHAT IS A KDP COVER CALCULATOR?',
+    whatIsKdpP1: 'A <strong>KDP cover calculator</strong> is a prepress tool built specifically for Amazon Kindle Direct Publishing. Unlike a standard print bleed calculator, a KDP cover must account for the spine width, which varies based on page count and paper stock. The calculator combines back cover width, spine thickness, front cover width, and bleed into one overall wrap-around dimension.',
+    whatIsKdpP2: 'The result is a full-spread cover template that you can use in Photoshop, Illustrator, Canva, or any design software. At 300 DPI, the pixel dimensions tell you exactly how large your canvas must be so your cover is crisp, print-ready, and accepted by Amazon KDP without revision.',
+    howItWorks: 'HOW THE KDP COVER SIZE CALCULATOR WORKS',
+    howItWorksP1: 'Our <strong>kdp cover calculator</strong> solves the key prepress dimensions in one step:',
+    step1Label: '1. Spine Thickness',
+    step1Formula: '<strong>Spine = Page Count × Paper Thickness per Page</strong>. For hardcover, add board allowance. A 200-page white paper paperback has a spine of roughly 0.450".',
+    step1Example: '',
+    step2Label: '2. Overall Wrap-Around Width',
+    step2Formula: '<strong>Width = Back Cover + Spine + Front Cover + (2 × Bleed)</strong>. For a 6×9 paperback with 0.125" bleed: 6.0 + 0.450 + 6.0 + 0.25 = 12.700" wide.',
+    step2Example: '',
+    step3Label: '3. Overall Height & Canvas Pixels',
+    step3Formula: '<strong>Height = Trim Height + (2 × Bleed)</strong>. Then multiply inches by 300 DPI for pixels. 9.25" × 300 = 2775 px tall.',
+    step3Example: '',
+    howItWorksP2: 'Enter your binding type, trim size, page count, and paper stock. The calculator returns spine thickness, overall width and height, and the exact 300 DPI pixel canvas size. The visual diagram updates in real time showing back cover, spine, and front cover proportions.',
+    referenceTableHeading: 'COMMON <span class="text-[#FFC000]">KDP COVER SIZE</span> REFERENCE TABLE',
+    referenceTableIntro: 'Quick reference for popular Amazon KDP trim sizes at 300 DPI with standard 0.125" bleed. Use our <strong>kdp cover size calculator</strong> for custom page counts and paper types.',
+    tableTrimSize: 'TRIM SIZE (FINISHED)',
+    tableBinding: 'BINDING',
+    tablePageCount: 'PAGE COUNT',
+    tableSpine: 'SPINE THICKNESS',
+    tableOverallWidth: 'OVERALL WIDTH',
+    tableOverallHeight: 'OVERALL HEIGHT',
+    tableCanvasPx: 'CANVAS PX @ 300 DPI',
+    tableCommonUse: 'COMMON USE',
+    paperbackHardcoverHeading: 'PAPERBACK VS HARDCOVER COVERS',
+    paperbackHardcoverP1: 'Paperback covers use a simple wrap: back cover + spine + front cover + 0.125" bleed on all four sides. Hardcover (case laminate) covers require additional wrap allowance around the boards (0.563" per side) plus a hinge allowance, making the overall canvas larger than a paperback of the same trim size.',
+    paperbackHardcoverP2: 'Always confirm your binding type before designing. A hardcover cover file will be rejected if submitted as a paperback wrap, and vice versa, because the spine and bleed geometry differ.',
+    spineCalculationHeading: 'SPINE THICKNESS CALCULATION',
+    spineCalculationP1: 'Spine thickness depends on your page count and paper stock. Thicker paper (cream, premium color) produces a thicker spine for the same page count. White paper is approximately 0.002252" per page, cream is 0.0025", standard color is 0.002252", and premium color is 0.002347".',
+    spineCalculationP2: 'For hardcovers, add approximately 0.06" for board thickness. The calculator applies these factors automatically so your spine aligns perfectly with your book block.',
+    bleedSafeZoneHeading: 'BLEED AND SAFE ZONE FOR KDP COVERS',
+    bleedSafeZoneP1: 'KDP requires 0.125" (1/8") of bleed on all four outer edges of the wrap-around cover. Background colors and images must extend to the bleed edge so that trimming does not leave white slivers. Critical text, logos, and barcodes should stay well inside the trim lines.',
+    bleedSafeZoneP2: 'The ISBN barcode typically goes on the back cover, about 0.75" from the bottom and right edges. Keep it out of the bleed zone so it scans correctly after printing.',
+    commonMistakesHeading: 'COMMON <span class="text-[#FFC000]">KDP COVER</span> MISTAKES TO AVOID',
+    softwareSetupHeading: 'SETTING UP <span class="text-[#FFC000]">KDP COVER</span> IN DESIGN SOFTWARE',
+    faqHeading: 'FREQUENTLY ASKED QUESTIONS ABOUT KDP COVER CALCULATOR',
+    faqQ1: 'Q: What is a KDP cover calculator?',
+    faqA1: 'A <strong>KDP cover calculator</strong> computes the exact wrap-around cover dimensions for Amazon KDP paperback and hardcover books, including spine thickness based on page count and paper type, plus 0.125" bleed and 300 DPI canvas pixels.',
+    faqQ2: 'Q: Do I need a different cover for paperback and hardcover?',
+    faqA2: 'Yes. Paperback and hardcover wraps use different spine and bleed geometry. Use our <strong>amazon kdp cover calculator</strong> and select the correct binding format before designing.',
+    faqQ3: 'Q: What resolution should my KDP cover be?',
+    faqA3: 'Amazon KDP requires 300 DPI for cover files. Our calculator gives you the exact pixel dimensions (overall inches × 300) so your cover is crisp and print-ready.',
+    faqQ4: 'Q: What trim sizes does KDP support?',
+    faqA4: 'Common sizes include 6×9, 5.5×8.5, 5×8, 8.5×11, and 8.5×8.5 inches. KDP supports many additional trim sizes; our calculator covers the most popular ones.',
+    faqQ5: 'Q: How is spine thickness calculated?',
+    faqQ5: '',
+    faqA5: 'Spine = page count × paper thickness per page. Paper types vary: white and standard color ≈ 0.002252"/page, cream ≈ 0.0025"/page, premium color ≈ 0.002347"/page. Hardcover adds board allowance.',
+    faqQ6: 'Q: Is this KDP cover calculator free?',
+    faqA6: 'Yes. It runs 100% in your browser. No data is sent to any server. Your book dimensions and specs never leave your device.',
   },
   es: {
     meta: { title: 'Calculadora de Portada KDP — Generador de Cubiertas Amazon KDP | 4x6photosize', description: 'Calculadora de portada KDP gratuita online. Calcula dimensiones completas de cubiertas Amazon KDP, grosor del lomo y sangrado.', ogTitle: 'Calculadora de Portada KDP — Amazon KDP | 4x6photosize', ogDescription: 'Calculadora de portada KDP para cubiertas de libros Amazon.', twitterTitle: 'Calculadora de Portada KDP — Amazon KDP | 4x6photosize', twitterDescription: 'Calculadora de portada KDP gratuita online.' },
@@ -128,6 +234,59 @@ export const dict: Record<Lang, ToolCopy> = {
     bleedNote: 'Incluye un margen de sangrado estándar de 0.125" (1/8") en todo el perímetro exterior por los cuatro lados.',
     unitIn: 'pulg',
     unitPx: 'px',
+    seoEyebrow: 'RECURSO DE CALCULADORA DE PORTADA KDP',
+    seoHeading: 'TODO LO QUE NECESITAS SABER SOBRE EL <span class="text-[#FFC000]">CALCULADOR DE PORTADA KDP</span>',
+    seoIntroP1: 'Un <strong>calculador de portada KDP</strong> es una herramienta esencial de autopublicación para autores y diseñadores que preparan libros para Amazon Kindle Direct Publishing (KDP). Nuestro <strong>calculador de tamaño de portada KDP</strong> te ayuda a determinar las dimensiones exactas de la cubierta envolvente para libros de tapa blanda y tapa dura, incluyendo el grosor del lomo, márgenes de sangrado y dimensiones finales en píxeles del lienzo. Nuestra calculadora gratuita <strong>de portada Amazon KDP</strong> calcula al instante el tamaño de cubierta preciso que necesitas basado en tu tamaño de corte, número de páginas, tipo de papel y formato de encuadernación.',
+    seoIntroP2: 'Amazon KDP tiene requisitos estrictos de archivo de portada. La portada debe ser un solo PDF envolvente que incluya la contraportada, lomo y portada en una imagen continua, con 0.125" de sangrado en los cuatro bordes exteriores. Usar un <strong>Generador de Portadas Amazon</strong> como nuestra calculadora asegura que tu portada cumpla con las especificaciones de KDP a la primera, evitando rechazos costosos y demoras en la publicación de tu libro en <strong>Amazon KDP</strong>.',
+    whatIsKdpCover: '¿QUÉ ES UN CALCULADOR DE PORTADA KDP?',
+    whatIsKdpP1: 'Un <strong>calculador de portada KDP</strong> es una herramienta de preimpresión diseñada específicamente para Amazon Kindle Direct Publishing. A diferencia de un calculador de sangrado de impresión estándar, una portada de KDP debe considerar el ancho del lomo, que varía según el número de páginas y el tipo de papel. El calculador combina el ancho de la contraportada, el grosor del lomo, el ancho de la portada y el sangrado en una dimensión envolvente total.',
+    whatIsKdpP2: 'El resultado es una plantilla de portada de página completa que puedes usar en Photoshop, Illustrator, Canva o cualquier software de diseño. A 300 DPI, las dimensiones en píxeles te dicen exactamente cuán grande debe ser tu lienzo para que tu portada sea nítida, lista para imprimir y sea aceptada por Amazon KDP sin revisiones.',
+    howItWorks: 'CÓMO FUNCIONA EL CALCULADOR DE TAMAÑO DE PORTADA KDP',
+    howItWorksP1: 'Nuestro <strong>calculador de tamaño de portada KDP</strong> resuelve las dimensiones clave de preimpresión en un paso:',
+    step1Label: '1. Grosor del Lomo',
+    step1Formula: '<strong>Lomo = Número de Páginas × Grosor del Papel por Página</strong>. Para tapa dura, añadir compensación de cartón. Una portada de tapa blanda de 200 páginas con papel blanco tiene un lomo de aproximadamente 0.450".',
+    step1Example: '',
+    step2Label: '2. Ancho Total Envolvente',
+    step2Formula: '<strong>Ancho = Contraportada + Lomo + Portada + (2 × Sangrado)</strong>. Para una portada de tapa blanda 6×9 con sangrado de 0.125": 6.0 + 0.450 + 6.0 + 0.25 = 12.700" de ancho.',
+    step2Example: '',
+    step3Label: '3. Altura Total y Píxeles del Lienzo',
+    step3Formula: '<strong>Altura = Altura de Corte + (2 × Sangrado)</strong>. Luego multiplica las pulgadas por 300 DPI para obtener píxeles. 9.25" × 300 = 2775 px de alto.',
+    step3Example: '',
+    howItWorksP2: 'Ingresa tu tipo de encuadernación, tamaño de corte, número de páginas y tipo de papel. El calculador devuelve el grosor del lomo, el ancho y alto total, y el tamaño exacto de lienzo de 300 DPI en píxeles. El diagrama visual se actualiza en tiempo real mostrando las proporciones de contraportada, lomo y portada.',
+    referenceTableHeading: 'TABLA DE REFERENCIA DE <span class="text-[#FFC000]">TAMAÑO DE PORTADA KDP</span> COMÚN',
+    referenceTableIntro: 'Referencia rápida para los tamaños de corte populares de Amazon KDP a 300 DPI con sangrado estándar de 0.125". Usa nuestro <strong>calculador de tamaño de portada KDP</strong> para números de página y tipos de papel personalizados.',
+    tableTrimSize: 'TAMAÑO DE CORTE (TERMINADO)',
+    tableBinding: 'ENCUADERNACIÓN',
+    tablePageCount: 'NÚMERO DE PÁGINAS',
+    tableSpine: 'GROSOR DEL LOMO',
+    tableOverallWidth: 'ANCHO TOTAL',
+    tableOverallHeight: 'ALTO TOTAL',
+    tableCanvasPx: 'PIXELES DEL LIENZO @ 300 DPI',
+    tableCommonUse: 'USO COMÚN',
+    paperbackHardcoverHeading: 'PORTADAS DE TAPA BLANDA VS TAPA DURA',
+    paperbackHardcoverP1: 'Las portadas de tapa blanda usan un envolvente simple: contraportada + lomo + portada + sangrado de 0.125" en los cuatro lados. Las portadas de tapa dura (cubierta laminada sobre cartón) requieren una compensación de envoltura adicional alrededor de las tablas (0.563" por lado) más un compensación de bisagra, haciendo que el lienzo total sea más grande que el de una portada de tapa blanda del mismo tamaño de corte.',
+    paperbackHardcoverP2: 'Confirma siempre tu tipo de encuadernación antes de diseñar. Un archivo de portada de tapa dura será rechazado si se envía como envoltura de tapa blanda, y viceversa, porque la geometría del lomo y el sangrado difieren.',
+    spineCalculationHeading: 'CÁLCULO DEL GROSOR DEL LOMO',
+    spineCalculationP1: 'El grosor del lomo depende de tu número de páginas y tipo de papel. El papel más grueso (crema, color premium) produce un lomo más grueso para el mismo número de páginas. El papel blanco es aproximadamente 0.002252" por página, crema es 0.0025", color estándar es 0.002252", y color premium es 0.002347".',
+    spineCalculationP2: 'Para tapas duras, añade aproximadamente 0.06" para el grosor de las tablas. El calculador aplica estos factores automáticamente para que tu lomo se alinee perfectamente con tu bloque de libro.',
+    bleedSafeZoneHeading: 'SANGRADO Y ZONA SEGURA PARA PORTADAS KDP',
+    bleedSafeZoneP1: 'KDP requiere 0.125" (1/8") de sangrado en los cuatro bordes exteriores de la cubierta envolvente. Los colores de fondo y las imágenes deben extenderse hasta el borde del sangrado para que el corte no deje costras blancas. El texto crítico, los logotipos y los códigos de barras deben mantenerse bien dentro de las líneas de corte.',
+    bleedSafeZoneP2: 'El código de barras ISBN generalmente va en la contraportada, aproximadamente a 0.75" de los bordes inferior y derecho. Manténlo fuera de la zona de sangrado para que escanee correctamente después de imprimir.',
+    commonMistakesHeading: 'ERRORES COMUNES DE <span class="text-[#FFC000]">PORTADA KDP</span> QUE DEBES EVITAR',
+    softwareSetupHeading: 'CONFIGURACIÓN DE <span class="text-[#FFC000]">PORTADA KDP</span> EN SOFTWARE DE DISEÑO',
+    faqHeading: 'PREGUNTAS FRECUENTES SOBRE EL CALCULADOR DE PORTADA KDP',
+    faqQ1: 'Q: ¿Qué es un calculador de portada KDP?',
+    faqA1: 'Un <strong>calculador de portada KDP</strong> calcula las dimensiones exactas de la cubierta envolvente para libros de tapa blanda y tapa dura de Amazon KDP, incluyendo el grosor del lomo basado en el número de páginas y tipo de papel, más sangrado de 0.125" y píxeles de lienzo a 300 DPI.',
+    faqQ2: 'Q: ¿Necesito una portada diferente para tapa blanda y tapa dura?',
+    faqA2: 'Sí. Las portadas de tapa blanda y dura usan geometría diferente de lomo y sangrado. Usa nuestro <strong>calculador de portada Amazon KDP</strong> y selecciona el formato de encuadernación correcto antes de diseñar.',
+    faqQ3: 'Q: ¿Qué resolución debe tener mi portada KDP?',
+    faqA3: 'Amazon KDP requiere 300 DPI para los archivos de portada. Nuestro calculador te da las dimensiones exactas en píxeles (pulgadas totales × 300) para que tu portada sea nítida y esté lista para imprimir.',
+    faqQ4: 'Q: ¿Qué tamaños de corte soporta KDP?',
+    faqA4: 'Tamaños comunes incluyen 6×9, 5.5×8.5, 5×8, 8.5×11 y 8.5×8.5 pulgadas. KDP soporta muchos tamaños de corte adicionales; nuestro calculador cubre los más populares.',
+    faqQ5: 'Q: ¿Cómo se calcula el grosor del lomo?',
+    faqA5: 'Lomo = número de páginas × grosor del papel por página. Los tipos de papel varían: blanco y color estándar ≈ 0.002252"/página, crema ≈ 0.0025"/página, color premium ≈ 0.002347"/página. Tapa dura añade compensación de cartón.',
+    faqQ6: 'Q: ¿Es gratuito este calculador de portada KDP?',
+    faqA6: 'Sí. Funciona 100% en tu navegador. No se envían datos a ningún servidor. Tus dimensiones y especificaciones de libro nunca salen de tu dispositivo.',
   },
   ja: {
     meta: { title: 'KDP 表紙計算機 — Amazon KDP ペーパーバック・ハードカバー表紙計算機 | 4x6photosize', description: 'Amazon KDP ペーパーバック・ハードカバーの表紙全体寸法、背表紙幅、塗り足しを計算する無料オンラインKDP表紙計算機。', ogTitle: 'KDP 表紙計算機 — Amazon KDP | 4x6photosize', ogDescription: 'Amazon KDP 表紙寸法を計算するKDP表紙計算機。', twitterTitle: 'KDP 表紙計算機 — Amazon KDP | 4x6photosize', twitterDescription: '無料オンラインKDP表紙計算機。' },
@@ -208,6 +367,59 @@ export const dict: Record<Lang, ToolCopy> = {
     bleedNote: '四边均包含标准 0.125" (1/8") 的外围出血边距。',
     unitIn: '英寸',
     unitPx: 'px',
+    seoEyebrow: 'KDP 封面计算器资源',
+    seoHeading: '关于 <span class="text-[#FFC000]">KDP 封面计算器</span> 的一切',
+    seoIntroP1: '<strong>KDP 封面计算器</strong>是作者和设计师为 Amazon Kindle Direct Publishing (KDP) 准备书籍的必备自出版工具。我们的 <strong>KDP 封面尺寸计算器</strong>可帮助您确定平装和精装书的精确环绕式封面尺寸，包括书脊厚度、出血边距和最终画布像素尺寸。我们免费的在线 <strong>Amazon KDP 封面计算器</strong>可根据您的裁剪尺寸、页数、纸张类型和装订格式立即计算所需的精确封面尺寸。',
+    seoIntroP2: 'Amazon KDP对封面文件有严格要求。封面必须是单一的环绕式PDF，在一个连续图像中包含封底、书脊和封面，四个外边缘均需 0.125" 出血。使用我们的 <strong>Amazon 封面生成器</strong>可确保您的封面第一次即符合 KDP 规格，避免在 <strong>Amazon KDP</strong> 上出版书籍时遭受昂贵的退回和延误。',
+    whatIsKdpCover: '什么是 KDP 封面计算器？',
+    whatIsKdpP1: '<strong>KDP 封面计算器</strong>是专为 Amazon Kindle Direct Publishing 构建的预印刷工具。与标准印刷出血计算器不同，KDP 封面必须考虑书脊宽度，书脊宽度取决于页数和纸张类型。计算器将封底宽度、书脊厚度、封面宽度和出血合并为一个环绕式总尺寸。',
+    whatIsKdpP2: '结果是一份可在 Photoshop、Illustrator、Canva 或任何设计软件中使用的全展开封面模板。在 300 DPI 下，像素尺寸会告诉您画布应有多大，以便封面清晰、印刷就绪，并被 Amazon KDP 接受而无需修改。',
+    howItWorks: 'KDP 封面尺寸计算器的工作原理',
+    howItWorksP1: '我们的 <strong>KDP 封面计算器</strong>一步解决关键的预印刷尺寸：',
+    step1Label: '1. 书脊厚度',
+    step1Formula: '<strong>书脊 = 页数 × 每页纸张厚度</strong>。精装需增加板厚补偿。200 页白纸平装书的书脊约为 0.450"。',
+    step1Example: '',
+    step2Label: '2. 总环绕宽度',
+    step2Formula: '<strong>宽度 = 封底 + 书脊 + 封面 + (2 × 出血)</strong>。0.125" 出血的 6×9 平装书：6.0 + 0.450 + 6.0 + 0.25 = 12.700" 宽。',
+    step2Example: '',
+    step3Label: '3. 总高度与画布像素',
+    step3Formula: '<strong>高度 = 裁剪高度 + (2 × 出血)</strong>。然后将英寸乘以 300 DPI 得到像素。9.25" × 300 = 2775 px 高。',
+    step3Example: '',
+    howItWorksP2: '输入您的装订类型、裁剪尺寸、页数和纸张类型。计算器将返回书脊厚度、总宽和总高，以及 300 DPI 的精确像素画布尺寸。可视化图表将实时更新，显示封底、书脊和封面比例。',
+    referenceTableHeading: '常见 <span class="text-[#FFC000]">KDP 封面尺寸</span> 参考表',
+    referenceTableIntro: '300 DPI、标准 0.125" 出血下热门 Amazon KDP 裁剪尺寸的快速参考。如需自定义页数和纸张类型，请使用我们的 <strong>KDP 封面尺寸计算器</strong>。',
+    tableTrimSize: '裁剪尺寸（完成）',
+    tableBinding: '装订格式',
+    tablePageCount: '页数',
+    tableSpine: '书脊厚度',
+    tableOverallWidth: '总宽度',
+    tableOverallHeight: '总高度',
+    tableCanvasPx: '画布像素 @ 300 DPI',
+    tableCommonUse: '常见用途',
+    paperbackHardcoverHeading: '平装与精装封面',
+    paperbackHardcoverP1: '平装封面采用简单的环绕式：封底 + 书脊 + 封面 + 四边各 0.125" 出血。精装（裱贴硬壳）封面需要板周围额外的环绕余量（每侧 0.563"）加上铰链余量，因此与相同裁剪尺寸的平装相比，总画布更大。',
+    paperbackHardcoverP2: '在设计前务必确认装订类型。如果将精装封面文件作为平装环绕式提交，或反之，将会被拒绝，因为书脊和出血几何结构不同。',
+    spineCalculationHeading: '书脊厚度计算',
+    spineCalculationP1: '书脊厚度取决于页数和纸张类型。较厚的纸张（米纸、高级彩色）在相同页数下会产生更厚的书脊。白纸约为 0.002252" 每页，米纸为 0.0025"，标准彩色为 0.002252"，高级彩色为 0.002347"。',
+    spineCalculationP2: '精装书需增加约 0.06" 用于板厚。计算器会自动应用这些因素，使书脊与书块完美对齐。',
+    bleedSafeZoneHeading: 'KDP 封面的出血与安全区',
+    bleedSafeZoneP1: 'KDP 要求环绕式封面四个外边缘均需 0.125"（1/8"）出血。背景色和图像必须延伸至出血边缘，以免修剪时留下白边。关键文本、徽标和条形码应保持在裁剪线内部。',
+    bleedSafeZoneP2: 'ISBN 条形码通常位于封底，距离底部和右边缘约 0.75"。将其置于出血区之外，以确保打印后能正确扫描。',
+    commonMistakesHeading: '应避免的常见 <span class="text-[#FFC000]">KDP 封面</span> 错误',
+    softwareSetupHeading: '在设计软件中设置 <span class="text-[#FFC000]">KDP 封面</span>',
+    faqHeading: '关于 KDP 封面计算器的常见问题',
+    faqQ1: 'Q: 什么是 KDP 封面计算器？',
+    faqA1: '<strong>KDP 封面计算器</strong>可计算 Amazon KDP 平装和精装书的精确环绕式封面尺寸，包括基于页数和纸张类型的书脊厚度，以及 0.125" 出血和 300 DPI 画布像素。',
+    faqQ2: 'Q: 平装和精装是否需要不同的封面？',
+    faqA2: '是的。平装和精装环绕式使用不同的书脊和出血几何结构。在设计前，请使用我们的 <strong>Amazon KDP 封面计算器</strong> 并选择正确的装订格式。',
+    faqQ3: 'Q: 我的 KDP 封面应使用什么分辨率？',
+    faqA3: 'Amazon KDP 要求封面文件为 300 DPI。我们的计算器会提供精确的像素尺寸（总英寸 × 300），使您的封面清晰且印刷就绪。',
+    faqQ4: 'Q: KDP 支持哪些裁剪尺寸？',
+    faqA4: '常见尺寸包括 6×9、5.5×8.5、5×8、8.5×11 和 8.5×8.5 英寸。KDP 支持更多额外裁剪尺寸；我们的计算器涵盖最常用的尺寸。',
+    faqQ5: 'Q: 书脊厚度如何计算？',
+    faqA5: '书脊 = 页数 × 每页纸张厚度。不同纸张类型：白纸和标准彩色 ≈ 0.002252"/页，米纸 ≈ 0.0025"/页，高级彩色 ≈ 0.002347"/页。精装增加板厚补偿。',
+    faqQ6: 'Q: 这个 KDP 封面计算器是免费的吗？',
+    faqA6: '是的。它 100% 在您的浏览器中运行。不会将任何数据发送到服务器。您的书籍尺寸和规格永远不会离开您的设备。',
   },
   fr: {
     meta: { title: 'Calculateur de Couverture KDP — Générateur de Couverture Amazon KDP | 4x6photosize', description: 'Calculateur de couverture KDP gratuit en ligne. Calculez les dimensions complètes de couverture Amazon KDP, l’épaisseur du dos et le fond perdu.', ogTitle: 'Calculateur de Couverture KDP — Amazon KDP | 4x6photosize', ogDescription: 'Calculateur de couverture KDP pour couvertures de livres Amazon.', twitterTitle: 'Calculateur de Couverture KDP — Amazon KDP | 4x6photosize', twitterDescription: 'Calculateur de couverture KDP gratuit en ligne.' },

@@ -161,6 +161,244 @@ const translatePath = useTranslatedPath(lang);
 
     </div>
   </div>
+
+  <!-- SEO Content: Comprehensive KDP Cover Calculator Guide -->
+  <section id="kdp-cover-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-[#202020]">
+    <div class="mb-12">
+      <span class="inline-block text-[10px] font-mono uppercase bg-[#181818] border border-[#313131] text-[#FFC000] px-2.5 py-0.5 tracking-wider mb-3">
+        {copy.seoEyebrow}
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-black uppercase text-white font-['Chakra_Petch',sans-serif] tracking-tight mb-4" set:html={copy.seoHeading} />
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl mb-4" set:html={copy.seoIntroP1} />
+      <p class="text-sm sm:text-base text-[#969696] leading-relaxed max-w-4xl" set:html={copy.seoIntroP2} />
+    </div>
+
+    <!-- What is KDP Cover Calculator -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.whatIsKdpCover}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.whatIsKdpP1} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-6" set:html={copy.whatIsKdpP2} />
+      </div>
+
+      <!-- How the Calculator Works -->
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">
+          {copy.howItWorks}
+        </h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.howItWorksP1} />
+        <div class="space-y-3 text-[#969696] text-sm mb-6">
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#FFC000]">
+            <span class="text-[#FFC000] font-bold text-xs uppercase block mb-1">{copy.step1Label}</span>
+            <strong set:html={copy.step1Formula} />
+          </div>
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">{copy.step2Label}</span>
+            <strong set:html={copy.step2Formula} />
+          </div>
+          <div class="bg-[#202020] p-3 border border-[#313131] border-l-2 border-[#29ABE2]">
+            <span class="text-[#29ABE2] font-bold text-xs uppercase block mb-1">{copy.step3Label}</span>
+            <strong set:html={copy.step3Formula} />
+          </div>
+        </div>
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.howItWorksP2} />
+      </div>
+    </div>
+
+    <!-- Reference Table -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.referenceTableHeading} />
+      <p class="text-[#969696] text-sm leading-relaxed mb-6" set:html={copy.referenceTableIntro} />
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-[#202020] text-[#7D7D7D] uppercase text-[11px] border-b border-[#313131]">
+            <tr>
+              <th class="p-3">{copy.tableTrimSize}</th>
+              <th class="p-3">{copy.tableBinding}</th>
+              <th class="p-3">{copy.tablePageCount}</th>
+              <th class="p-3">{copy.tableSpine}</th>
+              <th class="p-3">{copy.tableOverallWidth}</th>
+              <th class="p-3">{copy.tableOverallHeight}</th>
+              <th class="p-3 text-[#FFC000]">{copy.tableCanvasPx}</th>
+              <th class="p-3">{copy.tableCommonUse}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#202020]">
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">6 x 9 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">Paperback</td>
+              <td class="p-3 text-[#969696]">200</td>
+              <td class="p-3 text-[#969696]">0.450 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">12.700 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">9.250 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3810 × 2775 px</td>
+              <td class="p-3 text-[#969696]">Standard novel / nonfiction</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">5.5 x 8.5 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">Paperback</td>
+              <td class="p-3 text-[#969696]">200</td>
+              <td class="p-3 text-[#969696]">0.450 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">11.700 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">8.750 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3510 × 2625 px</td>
+              <td class="p-3 text-[#969696]">Trade paperback</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">8.5 x 11 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">Paperback</td>
+              <td class="p-3 text-[#969696]">200</td>
+              <td class="p-3 text-[#969696]">0.450 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">17.700 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">11.250 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">5310 × 3375 px</td>
+              <td class="p-3 text-[#969696]">Workbook / manual</td>
+            </tr>
+            <tr class="bg-[#FFC000]/10">
+              <td class="p-3 text-white font-bold">6 x 9 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">Hardcover</td>
+              <td class="p-3 text-[#969696]">200</td>
+              <td class="p-3 text-[#969696]">0.510 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">13.226 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">10.126 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">3968 × 3038 px</td>
+              <td class="p-3 text-[#969696]">Premium novel</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-white font-bold">8.5 x 8.5 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">Hardcover</td>
+              <td class="p-3 text-[#969696]">200</td>
+              <td class="p-3 text-[#969696]">0.510 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">17.626 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">9.126 in</td>
+              <td class="p-3 text-[#FFC000] font-bold">5288 × 2738 px</td>
+              <td class="p-3 text-[#969696]">Children's book</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Paperback vs Hardcover -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2" set:html={copy.paperbackHardcoverHeading} />
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.paperbackHardcoverP1} />
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.paperbackHardcoverP2} />
+      </div>
+
+      <div class="bg-[#181818] border border-[#202020] p-8">
+        <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">{copy.spineCalculationHeading}</h3>
+        <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.spineCalculationP1} />
+        <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.spineCalculationP2} />
+      </div>
+    </div>
+
+    <!-- Bleed and Safe Zone -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-4 border-b border-[#202020] pb-2">{copy.bleedSafeZoneHeading}</h3>
+      <p class="text-[#969696] text-sm leading-relaxed mb-4" set:html={copy.bleedSafeZoneP1} />
+      <p class="text-[#969696] text-sm leading-relaxed" set:html={copy.bleedSafeZoneP2} />
+    </div>
+
+    <!-- Common Mistakes -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.commonMistakesHeading} />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">Wrong Trim Size</span>
+          {copy.mistakeTrimLabel || 'Selecting a trim size KDP does not support for your chosen binding.'}
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">Ignoring Spine Thickness</span>
+          {copy.mistakeSpineLabel || 'Designing a flat cover without accounting for spine width causes misalignment.'}
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">Low Resolution</span>
+          {copy.mistakeResLabel || 'Using 72 PPI images. KDP requires 300 DPI for the entire wrap-around cover.'}
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">No Bleed</span>
+          {copy.mistakeBleedLabel || 'Ending backgrounds at the trim line. Always extend to 0.125" bleed edge.'}
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <span class="text-[#FFC000] font-bold text-xs uppercase block mb-2">Wrong Binding</span>
+          {copy.mistakeBindingLabel || 'Submitting a paperback wrap as hardcover or vice versa. Geometry differs.'}
+        </div>
+      </div>
+    </div>
+
+    <!-- Software Setup -->
+    <div class="bg-[#181818] border border-[#202020] p-8 mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2" set:html={copy.softwareSetupHeading} />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">Adobe Photoshop</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Create new document: Overall Width × Overall Height from calculator, 300 PPI</li>
+            <li>Add guides at bleed edge and trim lines (back, spine, front)</li>
+            <li>Keep critical text inside safe zone, away from trim</li>
+            <li>Export: PDF (Print) → High Quality Print</li>
+          </ol>
+        </div>
+        <div class="bg-[#202020] border border-[#313131] p-5">
+          <h4 class="text-white font-bold uppercase text-sm mb-3">Canva</h4>
+          <ol class="list-decimal list-inside space-y-2 text-xs">
+            <li>Custom dimensions: enter pixel values from calculator</li>
+            <li>Set background to cover full canvas including bleed</li>
+            <li>Keep text/logos inside trim guides</li>
+            <li>Download: PDF Print → Crop marks and bleed → ON</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="max-w-4xl mb-16">
+      <h3 class="text-xl font-bold text-white uppercase font-mono mb-6 border-b border-[#202020] pb-2">
+        {copy.faqHeading}
+      </h3>
+      <div class="space-y-4 text-[#969696] text-sm leading-relaxed">
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ1}</p>
+          <p class="text-[#969696]" set:html={copy.faqA1} />
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ2}</p>
+          <p class="text-[#969696]" set:html={copy.faqA2} />
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ3}</p>
+          <p class="text-[#969696]" set:html={copy.faqA3} />
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ4}</p>
+          <p class="text-[#969696]" set:html={copy.faqA4} />
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ5}</p>
+          <p class="text-[#969696]" set:html={copy.faqA5} />
+        </div>
+        <div class="bg-[#181818] border border-[#202020] p-5">
+          <p class="text-white font-bold mb-2">{copy.faqQ6}</p>
+          <p class="text-[#969696]" set:html={copy.faqA6} />
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-16 pt-10 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-mono text-[#FFC000] uppercase tracking-widest block mb-1">READY TO GENERATE YOUR KDP COVER?</span>
+        <h3 class="text-2xl font-black uppercase text-white font-['Chakra_Petch',sans-serif]" set:html={copy.seoHeading} />
+      </div>
+      <a href="/tools/kdp-cover-calculator/" class="bg-[#FFC000] hover:bg-[#917300] text-black font-extrabold uppercase text-sm tracking-wider py-4 px-8 transition-colors inline-block">
+        {copy.ctaButton || 'CALCULATE COVER'}
+      </a>
+    </div>
+  </section>
 </Layout>
 
 <script>
